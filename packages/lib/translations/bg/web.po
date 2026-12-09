@@ -16727,3 +16727,7 @@ msgstr "Изходен код (AGPL-3.0)"
 #: apps/remix/app/components/aftersign
 msgid "Send offers and contracts for electronic signature, with a full audit log on every signed PDF."
 msgstr "Изпращайте оферти и договори за електронен подпис, с пълен дневник на действията към всеки подписан PDF."
+
+#: apps/remix/app/components/forms/signup.tsx
+msgid "Your After account does not have access to AfterSign. Ask an administrator to enable it."
+msgstr "Вашият After акаунт няма достъп до AfterSign. Помолете администратор да ви го даде."

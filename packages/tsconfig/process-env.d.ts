@@ -16,6 +16,8 @@ declare namespace NodeJS {
     NEXT_PRIVATE_OIDC_PROVIDER_LABEL?: string;
     NEXT_PRIVATE_OIDC_SKIP_VERIFY?: string;
     NEXT_PRIVATE_OIDC_PUBLIC_CLIENT?: string;
+    NEXT_PRIVATE_SIGNIN_ACCESS_URL?: string;
+    NEXT_PRIVATE_SIGNIN_ACCESS_KEY?: string;
 
     // Derived in `createPublicEnv()`; do not set manually.
     NEXT_PUBLIC_GOOGLE_SSO_ENABLED?: 'true' | 'false';

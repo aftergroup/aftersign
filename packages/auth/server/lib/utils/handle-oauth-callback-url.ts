@@ -8,6 +8,7 @@ import {
 } from '@documenso/lib/constants/auth';
 import { formatEmbedAuthCompletePageUrl } from '@documenso/lib/constants/embed-auth';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import { isAllowedBySigninAccessCheck } from '@documenso/lib/server-only/aftersign/signin-access-check';
 import { getEmailBlocklistDomains } from '@documenso/lib/server-only/site-settings/get-email-blocklist-domains';
 import { onCreateUserHook } from '@documenso/lib/server-only/user/create-user';
 import { findUserByProvidedEmail } from '@documenso/lib/server-only/user/find-user-by-provided-email';
@@ -88,6 +89,11 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
     }
 
     return c.text('FORBIDDEN', 403);
+  }
+
+  // AfterSign: every "After account" sign-in must pass the Baserow access check, also for existing users.
+  if (clientOptions.id === 'oidc' && !(await isAllowedBySigninAccessCheck(email))) {
+    return redirectToSignInError(c, 'SIGNIN_NOT_ALLOWED');
   }
 
   // Find the account if possible.
