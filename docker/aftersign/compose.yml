@@ -1,0 +1,83 @@
+# AfterSign on Coolify (sv2). Secrets come from OpenBao via vault-provisioner (BAO_* env); nothing secret is set here.
+services:
+  secrets-init:
+    build:
+      context: ../..
+      dockerfile: docker/aftersign/Dockerfile.secrets
+    command: ['--write', 'POSTGRES_PASSWORD=/secrets/pgpass']
+    environment:
+      - BAO_LOGINS=${BAO_LOGINS}
+      - BAO_ENV_MAP=${BAO_ENV_MAP}
+      - BAO_WRITE_OWNER=70:70
+    volumes:
+      - pg-secret:/secrets
+    restart: 'no'
+
+  database:
+    image: postgres:15-alpine
+    depends_on:
+      secrets-init:
+        condition: service_completed_successfully
+    environment:
+      - POSTGRES_USER=aftersign
+      - POSTGRES_DB=aftersign
+      - POSTGRES_PASSWORD_FILE=/secrets/pgpass
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U aftersign -d aftersign']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - database:/var/lib/postgresql/data
+      - pg-secret:/secrets:ro
+    restart: unless-stopped
+
+  aftersign:
+    build:
+      context: ../..
+      dockerfile: docker/Dockerfile
+    depends_on:
+      database:
+        condition: service_healthy
+    command: ['node', '/app/aftersign/bao-env.mjs', '--exec', 'sh', 'start.sh']
+    environment:
+      - SERVICE_FQDN_AFTERSIGN_3000
+      - PORT=3000
+      - BAO_LOGINS=${BAO_LOGINS}
+      - BAO_ENV_MAP=${BAO_ENV_MAP}
+      - POSTGRES_USER=aftersign
+      - POSTGRES_DB=aftersign
+      - POSTGRES_HOST=database
+      - NEXT_PUBLIC_WEBAPP_URL=https://sign.aftergroup.org
+      - NEXT_PRIVATE_INTERNAL_WEBAPP_URL=http://localhost:3000
+      - NEXT_PRIVATE_SIGNING_TRANSPORT=local
+      - NEXT_PRIVATE_SIGNING_REASON=Signed with AfterSign
+      - NEXT_PUBLIC_SIGNING_CONTACT_INFO=https://sign.aftergroup.org
+      - NEXT_PUBLIC_UPLOAD_TRANSPORT=${NEXT_PUBLIC_UPLOAD_TRANSPORT:-database}
+      - NEXT_PRIVATE_UPLOAD_ENDPOINT=${NEXT_PRIVATE_UPLOAD_ENDPOINT:-}
+      - NEXT_PRIVATE_UPLOAD_FORCE_PATH_STYLE=${NEXT_PRIVATE_UPLOAD_FORCE_PATH_STYLE:-true}
+      - NEXT_PRIVATE_UPLOAD_REGION=${NEXT_PRIVATE_UPLOAD_REGION:-eu-central-1}
+      - NEXT_PRIVATE_UPLOAD_BUCKET=${NEXT_PRIVATE_UPLOAD_BUCKET:-}
+      - NEXT_PRIVATE_SMTP_TRANSPORT=smtp-auth
+      - NEXT_PRIVATE_SMTP_HOST=${NEXT_PRIVATE_SMTP_HOST:-mail.aftergroup.org}
+      - NEXT_PRIVATE_SMTP_PORT=${NEXT_PRIVATE_SMTP_PORT:-465}
+      - NEXT_PRIVATE_SMTP_SECURE=${NEXT_PRIVATE_SMTP_SECURE:-true}
+      - NEXT_PRIVATE_SMTP_USERNAME=sign@aftergroup.org
+      - NEXT_PRIVATE_SMTP_FROM_NAME=AfterSign
+      - NEXT_PRIVATE_SMTP_FROM_ADDRESS=sign@aftergroup.org
+      - NEXT_PUBLIC_DISABLE_SIGNUP=${NEXT_PUBLIC_DISABLE_SIGNUP:-false}
+      - NEXT_PRIVATE_ALLOWED_SIGNUP_DOMAINS=${NEXT_PRIVATE_ALLOWED_SIGNUP_DOMAINS:-aftergroup.org}
+      - NEXT_PRIVATE_OIDC_WELL_KNOWN=${NEXT_PRIVATE_OIDC_WELL_KNOWN:-}
+      - NEXT_PRIVATE_OIDC_PROVIDER_LABEL=${NEXT_PRIVATE_OIDC_PROVIDER_LABEL:-After account}
+      - DOCUMENSO_DISABLE_TELEMETRY=1
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:3000/api/v2/openapi.json || exit 1']
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped
+
+volumes:
+  database:
+  pg-secret:
