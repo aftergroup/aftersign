@@ -1,3 +1,4 @@
+import { IS_OIDC_PUBLIC_CLIENT } from '@documenso/lib/constants/auth';
 import { AdminRuleEngine } from '@documenso/ee/server-only/admin-rules/admin-rule-engine';
 import { formatPath, NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import {
@@ -224,7 +225,10 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
 export const validateOauth = async (options: HandleOAuthCallbackUrlOptions) => {
   const { c, clientOptions } = options;
 
-  if (!clientOptions.clientId || !clientOptions.clientSecret) {
+  // AfterSign: the OIDC client may be public (PKCE without a secret), see IS_OIDC_PUBLIC_CLIENT
+  const isPublicClient = clientOptions.id === 'oidc' && IS_OIDC_PUBLIC_CLIENT;
+
+  if (!clientOptions.clientId || (!clientOptions.clientSecret && !isPublicClient)) {
     throw new AppError(AppErrorCode.NOT_SETUP);
   }
 
@@ -232,7 +236,7 @@ export const validateOauth = async (options: HandleOAuthCallbackUrlOptions) => {
     requiredScopes: clientOptions.scope,
   });
 
-  const oAuthClient = new OAuth2Client(clientOptions.clientId, clientOptions.clientSecret, clientOptions.redirectUrl);
+  const oAuthClient = new OAuth2Client(clientOptions.clientId, clientOptions.clientSecret || null, clientOptions.redirectUrl);
 
   const code = c.req.query('code');
   const state = c.req.query('state');

@@ -1,3 +1,4 @@
+import { IS_OIDC_PUBLIC_CLIENT } from '@documenso/lib/constants/auth';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { CodeChallengeMethod, generateCodeVerifier, generateState, OAuth2Client } from 'arctic';
 import type { Context } from 'hono';
@@ -43,7 +44,10 @@ export const handleOAuthAuthorizeUrl = async (options: HandleOAuthAuthorizeUrlOp
 
   let prompt = options.prompt ?? 'login';
 
-  if (!clientOptions.clientId || !clientOptions.clientSecret) {
+  // AfterSign: the OIDC client may be public (PKCE without a secret), see IS_OIDC_PUBLIC_CLIENT
+  const isPublicClient = clientOptions.id === 'oidc' && IS_OIDC_PUBLIC_CLIENT;
+
+  if (!clientOptions.clientId || (!clientOptions.clientSecret && !isPublicClient)) {
     throw new AppError(AppErrorCode.NOT_SETUP);
   }
 
@@ -51,7 +55,7 @@ export const handleOAuthAuthorizeUrl = async (options: HandleOAuthAuthorizeUrlOp
     requiredScopes: clientOptions.scope,
   });
 
-  const oAuthClient = new OAuth2Client(clientOptions.clientId, clientOptions.clientSecret, clientOptions.redirectUrl);
+  const oAuthClient = new OAuth2Client(clientOptions.clientId, clientOptions.clientSecret || null, clientOptions.redirectUrl);
 
   const scopes = clientOptions.scope;
   const state = options.state ?? generateState();

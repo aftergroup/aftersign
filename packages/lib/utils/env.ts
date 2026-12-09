@@ -67,7 +67,7 @@ export const createPublicEnv = () => ({
   NEXT_PUBLIC_OIDC_SSO_ENABLED:
     process.env.NEXT_PRIVATE_OIDC_WELL_KNOWN &&
     process.env.NEXT_PRIVATE_OIDC_CLIENT_ID &&
-    process.env.NEXT_PRIVATE_OIDC_CLIENT_SECRET
+    (process.env.NEXT_PRIVATE_OIDC_CLIENT_SECRET || process.env.NEXT_PRIVATE_OIDC_PUBLIC_CLIENT === 'true')
       ? 'true'
       : 'false',
   NEXT_PUBLIC_OIDC_PROVIDER_LABEL: process.env.NEXT_PRIVATE_OIDC_PROVIDER_LABEL ?? '',
