@@ -104,12 +104,12 @@ msgstr "{0, plural, one {# активен} other {# активни}}"
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 #: apps/remix/app/components/forms/public-profile-form.tsx
 msgid "{0, plural, one {# character over the limit} other {# characters over the limit}}"
-msgstr ""
+msgstr "{0, plural, one {# знак над лимита} other {# знака над лимита}}"
 
 #. placeholder {0}: characterLimit - field.value.length
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 msgid "{0, plural, one {# character remaining} other {# characters remaining}}"
-msgstr ""
+msgstr "{0, plural, one {Остава # знак} other {Остават # знака}}"
 
 #. placeholder {0}: warnings.length
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.branding.tsx
@@ -537,11 +537,11 @@ msgstr ""
 
 #: apps/remix/app/components/general/direct-template/direct-template-page.tsx
 msgid "{recipientActionVerb} document"
-msgstr ""
+msgstr "{recipientActionVerb} документа"
 
 #: apps/remix/app/components/general/direct-template/direct-template-page.tsx
 msgid "{recipientActionVerb} the document to complete the process."
-msgstr ""
+msgstr "{recipientActionVerb} документа, за да приключите."
 
 #: apps/remix/app/components/general/document/document-certificate-qr-view.tsx
 #: apps/remix/app/components/general/document/document-certificate-qr-view.tsx
@@ -816,15 +816,15 @@ msgstr "{userAgent}"
 
 #: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
 msgid "{validationLength, plural, one {Select at least # option} other {Select at least # options}}"
-msgstr ""
+msgstr "{validationLength, plural, one {Изберете поне # опция} other {Изберете поне # опции}}"
 
 #: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
 msgid "{validationLength, plural, one {Select at most # option} other {Select at most # options}}"
-msgstr ""
+msgstr "{validationLength, plural, one {Изберете най-много # опция} other {Изберете най-много # опции}}"
 
 #: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
 msgid "{validationLength, plural, one {Select exactly # option} other {Select exactly # options}}"
-msgstr ""
+msgstr "{validationLength, plural, one {Изберете точно # опция} other {Изберете точно # опции}}"
 
 #: packages/ui/primitives/data-table-pagination.tsx
 msgid "{visibleRows, plural, one {Showing # result.} other {Showing # results.}}"
@@ -1278,7 +1278,7 @@ msgstr ""
 
 #: apps/remix/app/components/embed/embed-direct-template-client-page.tsx
 msgid "A valid email is required"
-msgstr ""
+msgstr "Нужен е валиден имейл"
 
 #: apps/remix/app/components/dialogs/team-email-add-dialog.tsx
 msgid "A verification email will be sent to the provided email."
@@ -3415,7 +3415,7 @@ msgstr ""
 #: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Confirm"
-msgstr ""
+msgstr "Потвърди"
 
 #: apps/remix/app/components/dialogs/admin-organisation-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
@@ -5589,7 +5589,7 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-email-dialog.tsx
 msgid "Email is required"
-msgstr ""
+msgstr "Имейлът е задължителен"
 
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "Email Options"
@@ -5848,7 +5848,7 @@ msgstr ""
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 msgid "Enter"
-msgstr ""
+msgstr "Въведи"
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Enter a document name"
@@ -5880,19 +5880,19 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-email-dialog.tsx
 msgid "Enter Email"
-msgstr ""
+msgstr "Въведете имейл"
 
 #: apps/remix/app/components/dialogs/sign-field-initials-dialog.tsx
 msgid "Enter Initials"
-msgstr ""
+msgstr "Въведете инициали"
 
 #: apps/remix/app/components/dialogs/sign-field-name-dialog.tsx
 msgid "Enter Name"
-msgstr ""
+msgstr "Въведете име"
 
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 msgid "Enter Number"
-msgstr ""
+msgstr "Въведете число"
 
 #: apps/remix/app/components/forms/2fa/two-factor-code-dialog.tsx
 msgid "Enter one of your backup codes to continue."
@@ -5900,7 +5900,7 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 msgid "Enter Text"
-msgstr ""
+msgstr "Въведете текст"
 
 #: apps/remix/app/components/forms/2fa/two-factor-code-dialog.tsx
 msgid "Enter the code from your authenticator app to continue."
@@ -5939,7 +5939,7 @@ msgstr "Въведете имейла си"
 
 #: apps/remix/app/components/general/direct-template/direct-template-configure-form.tsx
 msgid "Enter your email address to receive the completed document."
-msgstr ""
+msgstr "Въведете имейла си, за да получите подписания документ."
 
 #: apps/remix/app/components/general/claim-account.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-complete-dialog.tsx
@@ -5948,7 +5948,7 @@ msgstr "Въведете името си"
 
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 msgid "Enter your number here"
-msgstr ""
+msgstr "Въведете число"
 
 #: apps/remix/app/components/general/document-signing/document-signing-auth-dialog.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-password.tsx
@@ -6651,7 +6651,7 @@ msgstr "Име и фамилия"
 #: packages/lib/utils/settings-nav.ts
 #: packages/lib/utils/settings-nav.ts
 msgid "General"
-msgstr ""
+msgstr "Общи"
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
 msgid "General settings"
@@ -7224,7 +7224,7 @@ msgstr "Инициали"
 
 #: apps/remix/app/components/dialogs/sign-field-initials-dialog.tsx
 msgid "Initials are required"
-msgstr ""
+msgstr "Инициалите са задължителни"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 msgid "Initials Settings"
@@ -7245,7 +7245,7 @@ msgstr ""
 #: apps/remix/app/components/general/direct-template/direct-template-invalid-page.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-invalid-direct-template-alert.tsx
 msgid "Invalid direct link template"
-msgstr ""
+msgstr "Невалиден шаблон с директна връзка"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Invalid domains"
@@ -8209,7 +8209,7 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-name-dialog.tsx
 msgid "Name is required"
-msgstr ""
+msgstr "Името е задължително"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 msgid "Name Settings"
@@ -8590,7 +8590,7 @@ msgstr ""
 
 #: packages/lib/constants/document-auth.ts
 msgid "None (Overrides global settings)"
-msgstr ""
+msgstr "Без (замества общите настройки)"
 
 #: apps/remix/app/components/general/analytics/analytics-activity-table-card.tsx
 msgid "Not available"
@@ -8648,7 +8648,7 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 msgid "Number needs to be formatted as {numberFormat}"
-msgstr ""
+msgstr "Числото трябва да е във формат {numberFormat}"
 
 #: apps/remix/app/components/forms/subscription-claim-form.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
@@ -8802,7 +8802,7 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-dropdown-dialog.tsx
 msgid "Options"
-msgstr ""
+msgstr "Опции"
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 #: apps/remix/app/components/forms/signup.tsx
@@ -9419,11 +9419,11 @@ msgstr "Не затваряйте този раздел. Доставчикът 
 
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 msgid "Please enter a number"
-msgstr ""
+msgstr "Въведете число"
 
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 msgid "Please enter a valid number"
-msgstr ""
+msgstr "Въведете валидно число"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Please enter a valid URL"
@@ -9431,19 +9431,19 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 msgid "Please enter a value"
-msgstr ""
+msgstr "Въведете стойност"
 
 #: apps/remix/app/components/dialogs/sign-field-email-dialog.tsx
 msgid "Please enter your email address"
-msgstr ""
+msgstr "Въведете имейла си"
 
 #: apps/remix/app/components/dialogs/sign-field-name-dialog.tsx
 msgid "Please enter your full name"
-msgstr ""
+msgstr "Въведете трите си имена"
 
 #: apps/remix/app/components/dialogs/sign-field-initials-dialog.tsx
 msgid "Please enter your initials"
-msgstr ""
+msgstr "Въведете инициалите си"
 
 #: apps/remix/app/components/embed/embed-document-completed.tsx
 msgid "Please follow any instructions provided within the parent application."
@@ -9564,7 +9564,7 @@ msgstr ""
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Please upload a valid image file."
-msgstr ""
+msgstr "Качете валиден файл с изображение."
 
 #: apps/remix/app/components/forms/editor/editor-content-image-settings.tsx
 msgid "PNG, JPEG or WebP up to {APP_CONTENT_IMAGE_UPLOAD_SIZE_LIMIT} MB"
@@ -9618,7 +9618,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/direct-template/direct-template-page.tsx
 msgid "Preview and configure template."
-msgstr ""
+msgstr "Преглед и настройка на шаблона."
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-preview-page.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-preview-page.tsx
@@ -10009,7 +10009,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-invalid-direct-template-alert.tsx
 msgid "Recipients cannot use this direct link template because the following signers are missing a signature field"
-msgstr ""
+msgstr "Шаблонът с директна връзка не може да се ползва, защото тези подписващи нямат поле за подпис"
 
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "Recipients metrics"
@@ -10338,19 +10338,19 @@ msgstr ""
 
 #: packages/lib/constants/document-auth.ts
 msgid "Require 2FA"
-msgstr ""
+msgstr "Изисквай 2FA"
 
 #: packages/lib/constants/document-auth.ts
 msgid "Require account"
-msgstr ""
+msgstr "Изисквай акаунт"
 
 #: packages/lib/constants/document-auth.ts
 msgid "Require passkey"
-msgstr ""
+msgstr "Изисквай ключ за достъп (passkey)"
 
 #: packages/lib/constants/document-auth.ts
 msgid "Require password"
-msgstr ""
+msgstr "Изисквай парола"
 
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/checkbox-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
@@ -10849,7 +10849,7 @@ msgstr ""
 #: apps/remix/app/components/dialogs/sign-field-dropdown-dialog.tsx
 #: packages/ui/primitives/combobox.tsx
 msgid "Select an option"
-msgstr ""
+msgstr "Изберете опция"
 
 #: apps/remix/app/components/dialogs/admin-swap-subscription-dialog.tsx
 msgid "Select an organisation"
@@ -10920,7 +10920,7 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
 msgid "Select Options"
-msgstr ""
+msgstr "Изберете опции"
 
 #: apps/remix/app/components/general/default-recipients-multiselect-combobox.tsx
 msgid "Select or add recipients"
@@ -11401,7 +11401,7 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx
 msgid "Sign Signature Field"
-msgstr ""
+msgstr "Подпишете тук"
 
 #: apps/remix/app/components/embed/embed-direct-template-client-page.tsx
 #: apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
@@ -11458,7 +11458,7 @@ msgstr "ID на подписа"
 #: packages/ui/primitives/signature-pad/signature-pad-draw.tsx
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Signature is too small"
-msgstr ""
+msgstr "Подписът е твърде малък"
 
 #: apps/remix/app/components/forms/profile.tsx
 msgid "Signature Pad cannot be empty."
@@ -12516,7 +12516,7 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 msgid "Text is required"
-msgstr ""
+msgstr "Текстът е задължителен"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
@@ -12779,7 +12779,7 @@ msgstr "Следният екип е изтрит. Вече нямате дос�
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "The image could not be loaded. Please try again."
-msgstr ""
+msgstr "Изображението не се зареди. Опитайте отново."
 
 #: apps/remix/app/components/general/envelope-editor/content-image-upload-dialog.tsx
 msgid "The image could not be uploaded. Please try again."
@@ -12787,7 +12787,7 @@ msgstr ""
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "The image must be smaller than 5MB."
-msgstr ""
+msgstr "Изображението трябва да е под 5 MB."
 
 #: apps/remix/app/components/general/admin-license-card.tsx
 msgid "The license key has been copied to your clipboard"
@@ -13131,7 +13131,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/direct-template/direct-template-invalid-page.tsx
 msgid "This direct link template cannot be used because one or more image contents have no image attached. Please contact the sender to update the template."
-msgstr ""
+msgstr "Шаблонът с директна връзка не може да се ползва, защото на някое поле за изображение липсва изображение. Свържете се с изпращача, за да го поправи."
 
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "This direct link template cannot be used because one or more signers do not have a signature field assigned."
@@ -13139,7 +13139,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/direct-template/direct-template-invalid-page.tsx
 msgid "This direct link template cannot be used because one or more signers do not have a signature field assigned. Please contact the sender to update the template."
-msgstr ""
+msgstr "Шаблонът с директна връзка не може да се ползва, защото някой подписващ няма поле за подпис. Свържете се с изпращача, за да го поправи."
 
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "This document can no longer be signed. It may have been removed by the sender, or your signing access may have been revoked. Please contact the sender for a new signing link."
@@ -13339,7 +13339,7 @@ msgstr ""
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "This image is invalid, please upload a valid image file."
-msgstr ""
+msgstr "Изображението е невалидно. Качете валиден файл с изображение."
 
 #: apps/remix/app/components/general/envelope-editor/content-image-upload-dialog.tsx
 msgid "This image is larger than {APP_CONTENT_IMAGE_UPLOAD_SIZE_LIMIT} MB."
@@ -13860,7 +13860,7 @@ msgstr ""
 
 #: packages/ui/primitives/signature-pad/signature-pad-type.tsx
 msgid "Type your signature"
-msgstr ""
+msgstr "Напишете подписа си"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Typed signature"
@@ -13960,7 +13960,7 @@ msgstr "Подписването не може да започне"
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Unable to upload image"
-msgstr ""
+msgstr "Изображението не можа да се качи"
 
 #: apps/remix/app/components/general/document-signing/document-signing-auth-2fa.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-passkey.tsx
@@ -14299,7 +14299,7 @@ msgstr ""
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Upload New Image"
-msgstr ""
+msgstr "Качи ново изображение"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Upload signature"
@@ -14307,7 +14307,7 @@ msgstr ""
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Upload Signature"
-msgstr ""
+msgstr "Качи подпис"
 
 #: apps/remix/app/components/general/envelope/envelope-drop-zone-wrapper.tsx
 #: packages/ui/primitives/document-upload-button.tsx
@@ -14473,7 +14473,7 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-checkbox-dialog.tsx
 msgid "Validation failed"
-msgstr ""
+msgstr "Невалидни данни"
 
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx
 #: apps/remix/app/components/forms/editor/editor-field-number-form.tsx

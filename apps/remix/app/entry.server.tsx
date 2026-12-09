@@ -11,6 +11,7 @@ import type { EntryContext, RouterContextProvider } from 'react-router';
 import { ServerRouter } from 'react-router';
 
 import { langCookie } from './storage/lang-cookie.server';
+import { getSigningPageLanguage } from './utils/aftersign-signing-language.server';
 import { nonceContext } from './utils/nonce';
 
 export const streamTimeout = 5_000;
@@ -27,6 +28,8 @@ export default async function handleRequest(
   if (!APP_I18N_OPTIONS.supportedLangs.includes(language)) {
     language = extractLocaleData({ headers: request.headers }).lang;
   }
+
+  language = (await getSigningPageLanguage(request)) ?? language;
 
   await dynamicActivate(language);
 

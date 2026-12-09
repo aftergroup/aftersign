@@ -29,6 +29,7 @@ import stylesheet from './app.css?url';
 import { GenericErrorLayout } from './components/general/generic-error-layout';
 import { UserPreferencesProvider } from './providers/user-preferences';
 import { langCookie } from './storage/lang-cookie.server';
+import { getSigningPageLanguage } from './utils/aftersign-signing-language.server';
 import { themeSessionResolver } from './storage/theme-session.server';
 import { userPreferencesCookie } from './storage/user-preferences-cookie.server';
 import { appMetaTags } from './utils/meta';
@@ -63,6 +64,9 @@ export async function loader({ context, request }: Route.LoaderArgs) {
     lang = extractLocaleData({ headers: request.headers }).lang;
   }
 
+  const visitorLang = lang;
+  lang = (await getSigningPageLanguage(request)) ?? lang;
+
   const disableAnimations = cookieHeader.includes('__disable_animations=true');
 
   const userPreferences = parseUserPreferences(await userPreferencesCookie.parse(cookieHeader));
@@ -95,7 +99,7 @@ export async function loader({ context, request }: Route.LoaderArgs) {
     },
     {
       headers: {
-        'Set-Cookie': await langCookie.serialize(lang),
+        'Set-Cookie': await langCookie.serialize(visitorLang),
       },
     },
   );
