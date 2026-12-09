@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const root = join(import.meta.dirname, '../../packages/lib/translations');
+const root = join(import.meta.dirname, '../../../packages/lib/translations');
 const replacements = [
   [/Documenso, Inc\./g, 'Aftergroup'],
   [/https?:\/\/(app\.)?documenso\.com/g, 'https://sign.aftergroup.org'],

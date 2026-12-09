@@ -17,7 +17,7 @@ Our changes are kept in a thin layer so upstream releases merge cleanly:
 
 - `docker/aftersign/`: Coolify compose file and the OpenBao secret loader
 - `packages/ui/styles/aftersign.css`, `packages/lib/constants/aftersign.ts`: brand tokens and names
-- `scripts/aftersign/brand-catalogs.mjs`: rebrands translated strings at build time and replaces upstream
+- `apps/remix/.bin/aftersign-brand-catalogs.mjs`: rebrands translated strings at build time and replaces upstream
   legal wording that does not apply to EU simple electronic signatures
 - `packages/lib/translations/bg/`: Bulgarian translation
 - `apps/remix/app/components/aftersign/`: footer with the source code link
