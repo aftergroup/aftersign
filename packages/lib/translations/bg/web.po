@@ -88,13 +88,13 @@ msgstr ""
 #: apps/remix/app/components/general/analytics/analytics-overview-cards.tsx
 msgctxt "active members"
 msgid "{0, plural, one {# active} other {# active}}"
-msgstr ""
+msgstr "{0, plural, one {# активен} other {# активни}}"
 
 #. placeholder {0}: entityCounts.active
 #: apps/remix/app/components/general/analytics/analytics-overview-cards.tsx
 msgctxt "active teams"
 msgid "{0, plural, one {# active} other {# active}}"
-msgstr ""
+msgstr "{0, plural, one {# активен} other {# активни}}"
 
 #. placeholder {0}: Math.abs(remaningLength)
 #. placeholder {0}: field.value.length - characterLimit
@@ -162,13 +162,13 @@ msgstr ""
 #: apps/remix/app/components/general/analytics/analytics-overview-cards.tsx
 msgctxt "inactive members"
 msgid "{0, plural, one {# inactive} other {# inactive}}"
-msgstr ""
+msgstr "{0, plural, one {# неактивен} other {# неактивни}}"
 
 #. placeholder {0}: entityCounts.total - entityCounts.active
 #: apps/remix/app/components/general/analytics/analytics-overview-cards.tsx
 msgctxt "inactive teams"
 msgid "{0, plural, one {# inactive} other {# inactive}}"
-msgstr ""
+msgstr "{0, plural, one {# неактивен} other {# неактивни}}"
 
 #. placeholder {0}: result.deletedCount
 #. placeholder {1}: result.failedIds.length
@@ -406,17 +406,17 @@ msgstr ""
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
 msgctxt "The step counter"
 msgid "{0}/{1}"
-msgstr ""
+msgstr "{0}/{1}"
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/analytics._index.tsx
 msgctxt "active members"
 msgid "{activeCount, plural, one {# active this period} other {# active this period}}"
-msgstr ""
+msgstr "{activeCount, plural, one {# активен през периода} other {# активни през периода}}"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.analytics._index.tsx
 msgctxt "active teams"
 msgid "{activeCount, plural, one {# active this period} other {# active this period}}"
-msgstr ""
+msgstr "{activeCount, plural, one {# активен през периода} other {# активни през периода}}"
 
 #: packages/ui/components/document/expiration-period-picker.tsx
 #: packages/ui/components/document/reminder-settings-picker.tsx
@@ -571,7 +571,7 @@ msgstr "{recipientReference} подписа документа."
 #. placeholder {0}: envelope.title
 #: packages/lib/jobs/definitions/emails/send-recipient-signed-email.handler.ts
 msgid "{recipientReference} has signed \"{0}\""
-msgstr ""
+msgstr "{recipientReference} подписа „{0}“"
 
 #: packages/email/template-components/template-document-recipient-signed.tsx
 msgid "{recipientReference} has signed \"{documentName}\""
@@ -1180,7 +1180,7 @@ msgstr "Нов член се присъедини към организация�
 
 #: packages/lib/jobs/definitions/emails/send-organisation-member-left-email.handler.ts
 msgid "A member has left your organisation"
-msgstr ""
+msgstr "Член напусна организацията ви"
 
 #: packages/email/templates/organisation-leave.tsx
 msgid "A member has left your organisation {organisationName}"
@@ -1196,7 +1196,7 @@ msgstr ""
 
 #: packages/lib/jobs/definitions/emails/send-organisation-member-joined-email.handler.ts
 msgid "A new member has joined your organisation"
-msgstr ""
+msgstr "Нов член се присъедини към организацията ви"
 
 #: packages/email/templates/organisation-join.tsx
 msgid "A new member has joined your organisation {organisationName}"
@@ -1243,7 +1243,7 @@ msgstr "Получена е заявка за свързване на профи
 #. placeholder {0}: team.name
 #: packages/lib/server-only/team/create-team-email-verification.ts
 msgid "A request to use your email has been initiated by {0} on Documenso"
-msgstr ""
+msgstr "{0} поиска да използва имейла ви в AfterSign"
 
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
@@ -1444,7 +1444,7 @@ msgstr ""
 #: packages/lib/constants/billing.ts
 msgctxt "Subscription status"
 msgid "Active"
-msgstr ""
+msgstr "Активен"
 
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
@@ -1908,7 +1908,7 @@ msgstr ""
 
 #: packages/lib/jobs/definitions/emails/send-account-disabled-email.handler.ts
 msgid "An account was automatically disabled"
-msgstr ""
+msgstr "Профил беше спрян автоматично"
 
 #: packages/email/templates/document-super-delete.tsx
 msgid "An admin has deleted your document \"{documentName}\"."
@@ -2046,7 +2046,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer.tsx
 msgid "An error occurred while loading the document."
-msgstr ""
+msgstr "Възникна грешка при зареждането на документа."
 
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "An error occurred while moving the items."
@@ -2141,11 +2141,11 @@ msgstr ""
 
 #: packages/lib/jobs/definitions/emails/send-organisation-limit-alert-email.handler.ts
 msgid "An organisation has exceeded their fair use limits"
-msgstr ""
+msgstr "Организация надвиши лимитите за честно ползване"
 
 #: packages/lib/jobs/definitions/emails/send-organisation-limit-alert-email.handler.ts
 msgid "An organisation is nearing their fair use limits"
-msgstr ""
+msgstr "Организация наближава лимитите за честно ползване"
 
 #: apps/remix/app/routes/_unauthenticated+/organisation.sso.confirmation.$token.tsx
 msgid "An organisation wants to create an account for you. Please review the details below."
@@ -2322,7 +2322,7 @@ msgstr "Одобри"
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role action verb"
 msgid "Approve"
-msgstr ""
+msgstr "Одобрите"
 
 #: apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v1.tsx
@@ -2338,7 +2338,7 @@ msgstr ""
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role actioned"
 msgid "Approved"
-msgstr ""
+msgstr "Одобрен"
 
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 msgid "Approver"
@@ -2347,17 +2347,17 @@ msgstr "Одобряващ"
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role name"
 msgid "Approver"
-msgstr ""
+msgstr "Одобряващ"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role plural name"
 msgid "Approvers"
-msgstr ""
+msgstr "Одобряващи"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role progressive verb"
 msgid "Approving"
-msgstr ""
+msgstr "Одобряване"
 
 #: apps/remix/app/components/dialogs/assistant-confirmation-dialog.tsx
 msgid "Are you sure you want to complete the document? This action cannot be undone. Please ensure that you have completed prefilling all relevant fields before proceeding."
@@ -2419,7 +2419,7 @@ msgstr ""
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role action verb"
 msgid "Assist"
-msgstr ""
+msgstr "Помогнете с"
 
 #: apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v1.tsx
@@ -2439,7 +2439,7 @@ msgstr "Асистент"
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role name"
 msgid "Assistant"
-msgstr ""
+msgstr "Помощник"
 
 #: packages/ui/components/recipient/recipient-role-select.tsx
 msgid "Assistant role is only available when the document is in sequential signing mode."
@@ -2448,7 +2448,7 @@ msgstr ""
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role plural name"
 msgid "Assistants"
-msgstr ""
+msgstr "Помощници"
 
 #: apps/remix/app/components/embed/multisign/multi-sign-document-list.tsx
 msgid "Assistants and Copy roles are currently not compatible with the multi-sign experience."
@@ -2461,12 +2461,12 @@ msgstr ""
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role actioned"
 msgid "Assisted"
-msgstr ""
+msgstr "С помощ"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role progressive verb"
 msgid "Assisting"
-msgstr ""
+msgstr "Помощ"
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
@@ -2758,7 +2758,7 @@ msgstr ""
 #. placeholder {0}: template.title
 #: packages/lib/jobs/definitions/internal/bulk-send-template.handler.ts
 msgid "Bulk Send Complete: {0}"
-msgstr ""
+msgstr "Масовото изпращане приключи: {0}"
 
 #: packages/email/templates/bulk-send-complete.tsx
 msgid "Bulk send operation complete for template \"{templateName}\""
@@ -2981,27 +2981,27 @@ msgstr ""
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role name"
 msgid "Cc"
-msgstr ""
+msgstr "Получател на копие"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role action verb"
 msgid "CC"
-msgstr ""
+msgstr "Получите копие от"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role progressive verb"
 msgid "CC"
-msgstr ""
+msgstr "Копие"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role actioned"
 msgid "CC'd"
-msgstr ""
+msgstr "Получил копие"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role plural name"
 msgid "Ccers"
-msgstr ""
+msgstr "Получатели на копие"
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
@@ -3124,7 +3124,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/claim-account.tsx
 msgid "Claim account"
-msgstr ""
+msgstr "Създай профил"
 
 #: apps/remix/app/routes/_authenticated+/admin+/_layout.tsx
 msgid "Claims"
@@ -3330,7 +3330,7 @@ msgstr ""
 #: packages/lib/constants/pdf-viewer-i18n.ts
 #: packages/lib/constants/pdf-viewer-i18n.ts
 msgid "Configuration Error"
-msgstr ""
+msgstr "Грешка в настройките"
 
 #. placeholder {0}: parseMessageDescriptor(_, FRIENDLY_FIELD_TYPE[currentField.type])
 #: apps/remix/app/components/embed/authoring/field-advanced-settings-drawer.tsx
@@ -3484,7 +3484,7 @@ msgstr ""
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 msgid "Contents"
-msgstr ""
+msgstr "Съдържание"
 
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
 msgid "Context"
@@ -4659,17 +4659,17 @@ msgstr ""
 #. placeholder {1}: recipient.name
 #: packages/lib/jobs/definitions/emails/send-rejection-emails.handler.ts
 msgid "Document \"{0}\" - Rejected by {1}"
-msgstr ""
+msgstr "Документът „{0}“ е отказан от {1}"
 
 #. placeholder {0}: envelope.title
 #: packages/lib/jobs/definitions/emails/send-rejection-emails.handler.ts
 msgid "Document \"{0}\" - Rejection Confirmed"
-msgstr ""
+msgstr "Документът „{0}“ – отказът е потвърден"
 
 #. placeholder {0}: envelope.title
 #: packages/lib/jobs/definitions/emails/send-document-cancelled-emails.handler.ts
 msgid "Document \"{0}\" Cancelled"
-msgstr ""
+msgstr "Документът „{0}“ е анулиран"
 
 #: packages/ui/primitives/document-upload-button.tsx
 msgid "Document (Legacy)"
@@ -4808,7 +4808,7 @@ msgstr ""
 
 #: packages/lib/server-only/document/send-delete-email.ts
 msgid "Document Deleted!"
-msgstr ""
+msgstr "Документът е изтрит!"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
@@ -5322,7 +5322,7 @@ msgstr ""
 #: packages/ui/primitives/signature-pad/signature-pad.tsx
 msgctxt "Draw signature"
 msgid "Draw"
-msgstr ""
+msgstr "Нарисувай"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Draw signature"
@@ -5519,7 +5519,7 @@ msgstr "Имейл"
 #: apps/remix/app/components/forms/send-confirmation-email.tsx
 #: apps/remix/app/components/general/claim-account.tsx
 msgid "Email address"
-msgstr ""
+msgstr "Имейл адрес"
 
 #: apps/remix/app/components/dialogs/organisation-email-create-dialog.tsx
 #: apps/remix/app/components/forms/signup.tsx
@@ -6126,7 +6126,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-page-image.tsx
 msgid "Error loading page"
-msgstr ""
+msgstr "Грешка при зареждането на страницата"
 
 #: apps/remix/app/components/embed/authoring/configure-document-upload.tsx
 msgid "Error uploading file"
@@ -6193,7 +6193,7 @@ msgstr ""
 #: apps/remix/app/components/general/admin-license-card.tsx
 msgctxt "Subscription status"
 msgid "Expired"
-msgstr ""
+msgstr "Изтекъл"
 
 #: apps/remix/app/components/general/admin-license-card.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
@@ -6440,7 +6440,7 @@ msgstr "Подписът в полето е изчистен"
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "Fields"
-msgstr ""
+msgstr "Полета"
 
 #: apps/remix/app/components/general/legacy-field-warning-popover.tsx
 msgid "Fields updated"
@@ -6579,7 +6579,7 @@ msgstr ""
 
 #: packages/lib/server-only/auth/send-forgot-password.ts
 msgid "Forgot Password?"
-msgstr ""
+msgstr "Забравена парола?"
 
 #: apps/remix/app/components/forms/signin.tsx
 #: apps/remix/app/routes/_unauthenticated+/forgot-password.tsx
@@ -6590,18 +6590,18 @@ msgstr "Забравена парола?"
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 msgctxt "Plan price"
 msgid "Free"
-msgstr ""
+msgstr "Безплатно"
 
 #: apps/remix/app/components/tables/admin-organisations-table.tsx
 #: apps/remix/app/components/tables/user-billing-organisations-table.tsx
 msgctxt "Subscription status"
 msgid "Free"
-msgstr ""
+msgstr "Безплатен"
 
 #: apps/remix/app/components/tables/user-billing-organisations-table.tsx
 msgctxt "Subscription status"
 msgid "Free (Pending)"
-msgstr ""
+msgstr "Безплатен (чака)"
 
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/types.ts
@@ -6915,7 +6915,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 msgid "Hide contents"
-msgstr ""
+msgstr "Скрий съдържанието"
 
 #: packages/ui/components/document/envelope-recipient-field-tooltip.tsx
 msgid "Hide field"
@@ -6923,7 +6923,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 msgid "Hide fields"
-msgstr ""
+msgstr "Скрий полетата"
 
 #: apps/remix/app/components/general/admin-license-card.tsx
 msgid "Hide license key"
@@ -7110,7 +7110,7 @@ msgstr ""
 #: packages/lib/constants/billing.ts
 msgctxt "Subscription status"
 msgid "Inactive"
-msgstr ""
+msgstr "Неактивен"
 
 #: apps/remix/app/components/general/app-nav-mobile.tsx
 #: apps/remix/app/components/general/app-nav-mobile.tsx
@@ -7666,7 +7666,7 @@ msgstr ""
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 msgctxt "Action button to link template to public profile"
 msgid "Link template"
-msgstr ""
+msgstr "Свържи шаблон"
 
 #: packages/email/templates/organisation-account-link-confirmation.tsx
 msgid "Link your Documenso account"
@@ -8336,7 +8336,7 @@ msgstr ""
 #: apps/remix/app/components/general/pdf-viewer/envelope-pdf-viewer.tsx
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer.tsx
 msgid "No document found"
-msgstr ""
+msgstr "Няма намерен документ"
 
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
 msgid "No document selected"
@@ -8836,7 +8836,7 @@ msgstr ""
 
 #: packages/lib/server-only/organisation/delete-organisation-email.ts
 msgid "Organisation \"{organisationName}\" has been deleted"
-msgstr ""
+msgstr "Организацията „{organisationName}“ е изтрита"
 
 #: packages/lib/constants/organisations-translations.ts
 msgid "Organisation Admin"
@@ -9013,7 +9013,7 @@ msgstr ""
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
 msgctxt "Original document (adjective)"
 msgid "Original"
-msgstr ""
+msgstr "Оригинал"
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Otherwise, the document will be created as a draft."
@@ -9075,18 +9075,18 @@ msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer.tsx
 msgid "Page {pageNumber} of {numPages}"
-msgstr ""
+msgstr "Страница {pageNumber} от {numPages}"
 
 #: apps/remix/app/components/tables/admin-organisations-table.tsx
 msgctxt "Subscription status"
 msgid "Paid"
-msgstr ""
+msgstr "Платен"
 
 #: apps/remix/app/components/dialogs/envelope-download-dialog.tsx
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
 msgctxt "Partially signed document (adjective)"
 msgid "Partial"
-msgstr ""
+msgstr "Частично подписан"
 
 #: apps/remix/app/components/forms/signin.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-dialog.tsx
@@ -9161,7 +9161,7 @@ msgstr "Поискана е нова парола"
 
 #: packages/lib/server-only/auth/send-reset-password.ts
 msgid "Password Reset Success!"
-msgstr ""
+msgstr "Паролата е сменена!"
 
 #: packages/email/templates/reset-password.tsx
 msgid "Password Reset Successful"
@@ -9194,7 +9194,7 @@ msgstr "Паролата е обновена!"
 #: packages/lib/constants/billing.ts
 msgctxt "Subscription status"
 msgid "Past Due"
-msgstr ""
+msgstr "Просрочен"
 
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
@@ -9391,7 +9391,7 @@ msgstr ""
 
 #: packages/lib/server-only/auth/send-confirmation-email.ts
 msgid "Please confirm your email"
-msgstr ""
+msgstr "Потвърдете имейла си"
 
 #: packages/email/templates/confirm-email.tsx
 msgid "Please confirm your email address"
@@ -9541,7 +9541,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-states.tsx
 msgid "Please try again or contact our support."
-msgstr ""
+msgstr "Опитайте отново или се свържете с поддръжката."
 
 #. placeholder {0}: `'${t(deleteMessage)}'`
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
@@ -10177,11 +10177,11 @@ msgstr "Напомняне: моля, {recipientActionVerb} документа �
 
 #: packages/lib/server-only/document/resend-document.ts
 msgid "Reminder: Please {recipientActionVerb} this document"
-msgstr ""
+msgstr "Напомняне: моля, {recipientActionVerb} този документ"
 
 #: packages/lib/server-only/document/resend-document.ts
 msgid "Reminder: Please {recipientActionVerb} your document"
-msgstr ""
+msgstr "Напомняне: моля, {recipientActionVerb} документа"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.reminders.tsx
@@ -10456,7 +10456,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 msgid "Reset zoom"
-msgstr ""
+msgstr "Нулирай мащаба"
 
 #: apps/remix/app/components/forms/reset-password.tsx
 msgid "Resetting Password..."
@@ -11163,7 +11163,7 @@ msgstr ""
 #: apps/remix/app/components/general/claim-account.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 msgid "Set a password"
-msgstr ""
+msgstr "Задайте парола"
 
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "Set Password"
@@ -11212,7 +11212,7 @@ msgstr ""
 #: apps/remix/app/components/tables/documents-table-action-dropdown.tsx
 #: packages/ui/components/document/document-share-button.tsx
 msgid "Share"
-msgstr ""
+msgstr "Сподели"
 
 #: apps/remix/app/components/general/document/document-page-view-dropdown.tsx
 #: apps/remix/app/components/tables/documents-table-action-dropdown.tsx
@@ -11244,7 +11244,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 msgid "Show contents"
-msgstr ""
+msgstr "Покажи съдържанието"
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 msgid "Show daily averages for documents, emails and API usages"
@@ -11252,7 +11252,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 msgid "Show fields"
-msgstr ""
+msgstr "Покажи полетата"
 
 #: apps/remix/app/components/general/analytics/analytics-no-activity-alert.tsx
 msgid "Show last 12 months"
@@ -11303,7 +11303,7 @@ msgstr "Подпиши"
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role action verb"
 msgid "Sign"
-msgstr ""
+msgstr "Подпишете"
 
 #. placeholder {0}: recipient.name
 #. placeholder {1}: recipient.email
@@ -11487,13 +11487,13 @@ msgstr "Подписан"
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role actioned"
 msgid "Signed"
-msgstr ""
+msgstr "Подписан"
 
 #: apps/remix/app/components/dialogs/envelope-download-dialog.tsx
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
 msgctxt "Signed document (adjective)"
 msgid "Signed"
-msgstr ""
+msgstr "Подписан"
 
 #: apps/remix/app/components/general/settings-upsell/sso-portal-upsell.tsx
 msgid "Signed in"
@@ -11506,7 +11506,7 @@ msgstr "Подписващ"
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role name"
 msgid "Signer"
-msgstr ""
+msgstr "Подписващ"
 
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/render-certificate.ts
@@ -11516,7 +11516,7 @@ msgstr "Действия на подписващия"
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role plural name"
 msgid "Signers"
-msgstr ""
+msgstr "Подписващи"
 
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "Signers that Signed Up"
@@ -11525,7 +11525,7 @@ msgstr ""
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role progressive verb"
 msgid "Signing"
-msgstr ""
+msgstr "Подписване"
 
 #: apps/remix/app/components/general/document-signing/csc-recipient-blocked-page.tsx
 msgid "Signing algorithm is not supported"
@@ -11548,7 +11548,7 @@ msgstr "Сертификатът за подписване е предостав
 #: packages/lib/jobs/definitions/emails/send-document-completed-emails.handler.ts
 #: packages/lib/jobs/definitions/emails/send-document-completed-emails.handler.ts
 msgid "Signing Complete!"
-msgstr ""
+msgstr "Подписването приключи!"
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/expired.tsx
 msgid "Signing Deadline Expired"
@@ -11610,7 +11610,7 @@ msgstr ""
 #. placeholder {1}: envelope.title
 #: packages/lib/jobs/definitions/emails/send-owner-recipient-expired-email.handler.ts
 msgid "Signing window expired for \"{0}\" on \"{1}\""
-msgstr ""
+msgstr "Срокът за подписване на „{1}“ от „{0}“ изтече"
 
 #: packages/email/template-components/template-recipient-expired.tsx
 msgid "Signing window expired for \"{displayName}\" on \"{documentName}\""
@@ -11738,7 +11738,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-states.tsx
 msgid "Something went wrong while loading the document."
-msgstr ""
+msgstr "Нещо се обърка при зареждането на документа."
 
 #: apps/remix/app/components/general/document-signing/document-signing-auth-passkey.tsx
 msgid "Something went wrong while loading your passkeys."
@@ -11750,12 +11750,12 @@ msgstr "Нещо се обърка при подготовката на отда
 
 #: packages/lib/constants/pdf-viewer-i18n.ts
 msgid "Something went wrong while rendering the document, please try again or contact our support."
-msgstr ""
+msgstr "Нещо се обърка при показването на документа. Опитайте отново или се свържете с поддръжката."
 
 #: packages/lib/constants/pdf-viewer-i18n.ts
 #: packages/lib/constants/pdf-viewer-i18n.ts
 msgid "Something went wrong while rendering the document, some fields may be missing or corrupted."
-msgstr ""
+msgstr "Нещо се обърка при показването на документа. Някои полета може да липсват или да са повредени."
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-upload-page.tsx
 msgid "Something went wrong while replacing the PDF"
@@ -11894,7 +11894,7 @@ msgstr ""
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
 msgctxt "The step counter"
 msgid "Step {0}/{1}"
-msgstr ""
+msgstr "Стъпка {0}/{1}"
 
 #: packages/ui/primitives/document-flow/document-flow-root.tsx
 msgid "Step <0>{step} of {maxStep}</0>"
@@ -12148,7 +12148,7 @@ msgstr ""
 #. placeholder {0}: team.name
 #: packages/lib/server-only/team/delete-team.ts
 msgid "Team \"{0}\" has been deleted on Documenso"
-msgstr ""
+msgstr "Екипът „{0}“ в AfterSign е изтрит"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.analytics._index.tsx
 msgid "Team activity"
@@ -12192,7 +12192,7 @@ msgstr ""
 #. placeholder {0}: team.name
 #: packages/lib/server-only/team/delete-team-email.ts
 msgid "Team email has been revoked for {0}"
-msgstr ""
+msgstr "Имейлът на екипа {0} е оттеглен"
 
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
 msgid "Team email name"
@@ -13067,7 +13067,7 @@ msgstr ""
 
 #: packages/lib/constants/pdf-viewer-i18n.ts
 msgid "There was an issue rendering some fields, please review the fields and try again."
-msgstr ""
+msgstr "Някои полета не се показаха правилно. Прегледайте ги и опитайте отново."
 
 #: packages/ui/components/document/document-global-auth-action-select.tsx
 msgid "These can be overriden by setting the authentication requirements directly on each recipient in the next step. Multiple methods can be selected."
@@ -13848,7 +13848,7 @@ msgstr ""
 #: packages/ui/primitives/signature-pad/signature-pad.tsx
 msgctxt "Type signature"
 msgid "Type"
-msgstr ""
+msgstr "Напиши"
 
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "Type a command or search..."
@@ -14242,7 +14242,7 @@ msgstr ""
 #: packages/ui/primitives/signature-pad/signature-pad.tsx
 msgctxt "Upload signature"
 msgid "Upload"
-msgstr ""
+msgstr "Качи"
 
 #: apps/remix/app/components/dialogs/template-bulk-send-dialog.tsx
 msgid "Upload a CSV file to create multiple documents from this template. Each row represents one document with its recipient details."
@@ -14572,7 +14572,7 @@ msgstr ""
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role action verb"
 msgid "View"
-msgstr ""
+msgstr "Прегледате"
 
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 msgid "View activity"
@@ -14729,7 +14729,7 @@ msgstr "Прегледан"
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role actioned"
 msgid "Viewed"
-msgstr ""
+msgstr "Прегледан"
 
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 msgid "Viewer"
@@ -14738,17 +14738,17 @@ msgstr "Преглеждащ"
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role name"
 msgid "Viewer"
-msgstr ""
+msgstr "Преглеждащ"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role plural name"
 msgid "Viewers"
-msgstr ""
+msgstr "Преглеждащи"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role progressive verb"
 msgid "Viewing"
-msgstr ""
+msgstr "Преглед"
 
 #: apps/remix/app/components/dialogs/folder-update-dialog.tsx
 msgid "Visibility"
@@ -14772,7 +14772,7 @@ msgstr "Чака другите"
 
 #: packages/lib/jobs/definitions/emails/send-document-pending-email.handler.ts
 msgid "Waiting for others to complete signing"
-msgstr ""
+msgstr "Чакаме останалите да подпишат"
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Waiting for others to sign"
@@ -15315,7 +15315,7 @@ msgstr ""
 
 #: packages/lib/jobs/definitions/emails/send-admin-user-created-email.handler.ts
 msgid "Welcome to Documenso"
-msgstr ""
+msgstr "Добре дошли в AfterSign"
 
 #: packages/email/template-components/template-admin-user-created.tsx
 #: packages/email/template-components/template-confirmation-email.tsx
@@ -15505,13 +15505,13 @@ msgstr ""
 #: apps/remix/app/components/dialogs/organisation-group-delete-dialog.tsx
 msgctxt "Removing group from organisation"
 msgid "You are about to remove the following group from <0>{0}</0>."
-msgstr ""
+msgstr "На път сте да премахнете следната група от <0>{0}</0>."
 
 #. placeholder {0}: team.name
 #: apps/remix/app/components/dialogs/team-group-delete-dialog.tsx
 msgctxt "Removing group from team"
 msgid "You are about to remove the following group from <0>{0}</0>."
-msgstr ""
+msgstr "На път сте да премахнете следната група от <0>{0}</0>."
 
 #. placeholder {0}: organisation.name
 #: apps/remix/app/components/dialogs/organisation-member-delete-dialog.tsx
@@ -15821,7 +15821,7 @@ msgstr ""
 #. placeholder {0}: organisation.name
 #: packages/lib/server-only/organisation/create-organisation-member-invites.ts
 msgid "You have been invited to join {0} on Documenso"
-msgstr ""
+msgstr "Поканени сте да се присъедините към {0} в AfterSign"
 
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "You have been invited to join <0>{organisationName}</0> on Documenso."
@@ -16694,7 +16694,7 @@ msgstr ""
 
 #: packages/lib/server-only/2fa/email/send-2fa-token-email.ts
 msgid "Your two-factor authentication code"
-msgstr ""
+msgstr "Код за двуфакторно удостоверяване"
 
 #: packages/email/templates/access-auth-2fa.tsx
 msgid "Your verification code is {code}"
@@ -16712,10 +16712,18 @@ msgstr ""
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Zoom in"
-msgstr ""
+msgstr "Увеличи"
 
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer-toolbar.tsx
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Zoom out"
-msgstr ""
+msgstr "Намали"
+
+#: apps/remix/app/components/aftersign
+msgid "Source code (AGPL-3.0)"
+msgstr "Изходен код (AGPL-3.0)"
+
+#: apps/remix/app/components/aftersign
+msgid "Send offers and contracts for electronic signature, with a full audit log on every signed PDF."
+msgstr "Изпращайте оферти и договори за електронен подпис, с пълен дневник на действията към всеки подписан PDF."
