@@ -33,7 +33,7 @@ export const TemplateFooter = ({ isDocument = true, reportUrl }: TemplateFooterP
         <Text className="my-4 text-base text-muted-foreground">
           <Trans>
             This document was sent using{' '}
-            <Link className="text-primary" href="https://documen.so/mail-footer">
+            <Link className="text-primary" href="https://sign.aftergroup.org">
               Documenso
             </Link>
             .
@@ -64,9 +64,9 @@ export const TemplateFooter = ({ isDocument = true, reportUrl }: TemplateFooterP
 
       {!branding.brandingEnabled && (
         <Text className="my-8 text-muted-foreground text-sm">
-          Documenso, Inc.
+          AfterSign · Aftergroup
           <br />
-          2261 Market Street, #5211, San Francisco, CA 94114, USA
+          <Link href="https://aftergroup.org">aftergroup.org</Link>
         </Text>
       )}
     </Section>

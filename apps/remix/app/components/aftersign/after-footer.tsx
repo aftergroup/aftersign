@@ -1,0 +1,27 @@
+import {
+  AFTERSIGN_COMPANY,
+  AFTERSIGN_COMPANY_URL,
+  AFTERSIGN_NAME,
+  AFTERSIGN_SOURCE_URL,
+} from '@documenso/lib/constants/aftersign';
+import { Trans } from '@lingui/react/macro';
+
+// The source link satisfies AGPL-3.0 §13 for users interacting with AfterSign over the network.
+export const AfterFooter = () => {
+  return (
+    <footer className="mx-auto w-full max-w-screen-xl px-4 py-6 text-muted-foreground text-xs md:px-8">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-border border-t pt-4">
+        <span>
+          {AFTERSIGN_NAME} ·{' '}
+          <a href={AFTERSIGN_COMPANY_URL} target="_blank" rel="noopener" className="hover:text-foreground">
+            {AFTERSIGN_COMPANY}
+          </a>
+        </span>
+
+        <a href={AFTERSIGN_SOURCE_URL} target="_blank" rel="noopener" className="hover:text-foreground">
+          <Trans>Source code (AGPL-3.0)</Trans>
+        </a>
+      </div>
+    </footer>
+  );
+};

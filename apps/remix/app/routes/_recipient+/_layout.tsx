@@ -11,6 +11,7 @@ import { isRouteErrorResponse, Link, Outlet } from 'react-router';
 import { Header as AuthenticatedHeader } from '~/components/general/app-header';
 import { GenericErrorLayout } from '~/components/general/generic-error-layout';
 import type { Route } from './+types/_layout';
+import { AfterFooter } from '~/components/aftersign/after-footer';
 
 export function meta() {
   return [
@@ -45,6 +46,8 @@ export default function RecipientLayout({ matches }: Route.ComponentProps) {
       >
         <Outlet />
       </main>
+
+      <AfterFooter />
     </div>
   );
 }

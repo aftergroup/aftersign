@@ -19,6 +19,7 @@ import { authenticatedMiddleware } from '~/middleware/authenticated';
 import { TeamProvider } from '~/providers/team';
 
 import type { Route } from './+types/_layout';
+import { AfterFooter } from '~/components/aftersign/after-footer';
 
 /**
  * Don't revalidate (run the loader on sequential navigations)
@@ -127,6 +128,8 @@ export default function Layout({ loaderData, params, matches }: Route.ComponentP
           >
             <Outlet />
           </main>
+
+          {layoutMode !== 'settings' && <AfterFooter />}
         </div>
       </TeamProvider>
     </OrganisationProvider>
