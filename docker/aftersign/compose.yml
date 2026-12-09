@@ -37,7 +37,6 @@ services:
   # Off-site copy (EU bucket) comes with the R2 move.
   backup:
     image: postgres:15-alpine
-    user: '70:70'
     depends_on:
       database:
         condition: service_healthy
