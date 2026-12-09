@@ -32,6 +32,43 @@ services:
       - pg-secret:/secrets:ro
     restart: unless-stopped
 
+  # Nightly pg_dump at 02:30 Sofia time into the "backups" volume on sv2, keeping 14 days.
+  # Documents are stored in Postgres (database transport), so this also backs up every PDF.
+  # Off-site copy (EU bucket) comes with the R2 move.
+  backup:
+    image: postgres:15-alpine
+    user: '70:70'
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      - TZ=Europe/Sofia
+      - PGHOST=database
+      - PGUSER=aftersign
+      - PGDATABASE=aftersign
+      - BACKUP_KEEP_DAYS=14
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        while true; do
+          now=$$(date +%s)
+          next=$$(date -d "$$(date +%Y-%m-%d) 02:30:00" +%s)
+          if [ "$$next" -le "$$now" ]; then next=$$((next + 86400)); fi
+          sleep $$((next - now))
+          f=/backups/aftersign-$$(date +%Y-%m-%d-%H%M).dump
+          if PGPASSWORD="$$(cat /secrets/pgpass)" pg_dump -Fc -f /backups/in-progress.part; then
+            mv /backups/in-progress.part "$$f"
+            echo "$$(date -Iseconds) backup ok $$f $$(du -h "$$f" | cut -f1)"
+          else
+            echo "$$(date -Iseconds) backup FAILED"
+          fi
+          find /backups -name 'aftersign-*.dump' -mtime +$$BACKUP_KEEP_DAYS -delete
+        done
+    volumes:
+      - backups:/backups
+      - pg-secret:/secrets:ro
+    restart: unless-stopped
+
   aftersign:
     build:
       context: .
@@ -86,3 +123,4 @@ services:
 volumes:
   database:
   pg-secret:
+  backups:
