@@ -23,6 +23,10 @@ type SupportedLanguage = {
 };
 
 export const SUPPORTED_LANGUAGES: Record<string, SupportedLanguage> = {
+  bg: {
+    short: 'bg',
+    full: msg`Bulgarian`,
+  },
   de: {
     short: 'de',
     full: msg`German`,
