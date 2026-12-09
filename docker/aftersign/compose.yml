@@ -2,7 +2,7 @@
 services:
   secrets-init:
     build:
-      context: ../..
+      context: .
       dockerfile: docker/aftersign/Dockerfile.secrets
     command: ['--write', 'POSTGRES_PASSWORD=/secrets/pgpass']
     environment:
@@ -34,14 +34,13 @@ services:
 
   aftersign:
     build:
-      context: ../..
+      context: .
       dockerfile: docker/Dockerfile
     depends_on:
       database:
         condition: service_healthy
     command: ['node', '/app/aftersign/bao-env.mjs', '--exec', 'sh', 'start.sh']
     environment:
-      - SERVICE_FQDN_AFTERSIGN_3000
       - PORT=3000
       - BAO_LOGINS=${BAO_LOGINS}
       - BAO_ENV_MAP=${BAO_ENV_MAP}
