@@ -1900,7 +1900,7 @@ msgstr ""
 
 #: apps/remix/app/components/forms/signup.tsx
 msgid "Already have an account? <0>Sign in instead</0>"
-msgstr ""
+msgstr "Вече имате акаунт? <0>Вход</0>"
 
 #: apps/remix/app/components/tables/organisation-billing-invoices-table.tsx
 msgid "Amount"
@@ -3709,7 +3709,7 @@ msgstr "Създайте <0>безплатен профил</0>, за да ви�
 
 #: apps/remix/app/components/forms/signup.tsx
 msgid "Create a new account"
-msgstr ""
+msgstr "Създайте акаунт"
 
 #. placeholder {0}: emailDomain.domain
 #: apps/remix/app/components/dialogs/organisation-email-create-dialog.tsx
@@ -5214,7 +5214,7 @@ msgstr ""
 #: apps/remix/app/routes/_unauthenticated+/reset-password.$token.tsx
 #: apps/remix/app/routes/_unauthenticated+/signin.tsx
 msgid "Don't have an account? <0>Sign up</0>"
-msgstr ""
+msgstr "Нямате акаунт? <0>Регистрация</0>"
 
 #: packages/ui/components/document/reminder-settings-picker.tsx
 msgid "Don't repeat"
@@ -6571,7 +6571,7 @@ msgstr ""
 
 #: apps/remix/app/routes/_unauthenticated+/check-email.tsx
 msgid "Forgot password"
-msgstr ""
+msgstr "Забравена парола"
 
 #: apps/remix/app/routes/_unauthenticated+/forgot-password.tsx
 msgid "Forgot Password"
@@ -8815,7 +8815,7 @@ msgstr ""
 
 #: apps/remix/app/components/forms/signin.tsx
 msgid "Or continue with"
-msgstr ""
+msgstr "Или влезте с"
 
 #: apps/remix/app/components/general/template/template-type.tsx
 #: apps/remix/app/components/general/unified-settings-sidebar-mobile.tsx
@@ -10536,7 +10536,7 @@ msgstr ""
 #: apps/remix/app/routes/_unauthenticated+/check-email.tsx
 #: apps/remix/app/routes/_unauthenticated+/reset-password._index.tsx
 msgid "Return to sign in"
-msgstr ""
+msgstr "Обратно към входа"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
 msgid "Return to templates"
@@ -11565,7 +11565,7 @@ msgstr "Подписване от името на"
 #: apps/remix/app/components/forms/signin.tsx
 #: apps/remix/app/components/forms/signin.tsx
 msgid "Signing in..."
-msgstr ""
+msgstr "Влизане…"
 
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Signing link expired"
@@ -11628,7 +11628,7 @@ msgstr ""
 
 #: apps/remix/app/components/forms/signup.tsx
 msgid "Signup is currently disabled or not available for your email domain."
-msgstr ""
+msgstr "Регистрацията е изключена или не е достъпна за вашия имейл домейн."
 
 #. placeholder {0}: DateTime.fromJSDate(publicProfile.badge.since).toFormat('LLL ‘yy')
 #: apps/remix/app/routes/_profile+/p.$url.tsx
@@ -12725,7 +12725,7 @@ msgstr ""
 
 #: apps/remix/app/components/forms/signin.tsx
 msgid "The email or password provided is incorrect."
-msgstr ""
+msgstr "Грешен имейл или парола."
 
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
@@ -13952,7 +13952,7 @@ msgstr "Документът не може да бъде подписан"
 #: apps/remix/app/components/forms/signin.tsx
 #: apps/remix/app/components/forms/signin.tsx
 msgid "Unable to sign in"
-msgstr ""
+msgstr "Не успяхте да влезете"
 
 #: apps/remix/app/components/general/document-signing/csc-recipient-blocked-page.tsx
 msgid "Unable to start the signing flow"
@@ -15298,7 +15298,7 @@ msgstr "Добре дошли"
 
 #: apps/remix/app/routes/_unauthenticated+/signin.tsx
 msgid "Welcome back, we are lucky to have you."
-msgstr ""
+msgstr "Влезте с After акаунта си."
 
 #: apps/remix/app/routes/_authenticated+/dashboard.tsx
 msgid "Welcome back! Here's an overview of your account."
