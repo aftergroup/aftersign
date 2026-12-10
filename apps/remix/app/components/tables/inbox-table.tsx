@@ -63,21 +63,29 @@ export const InboxTable = () => {
       {
         header: _(msg`Created`),
         accessorKey: 'createdAt',
-        cell: ({ row }) => i18n.date(row.original.createdAt, { ...DateTime.DATETIME_SHORT, hourCycle: 'h12' }),
+        cell: ({ row }) => i18n.date(row.original.createdAt, DateTime.DATETIME_SHORT),
+        meta: { className: 'hidden md:table-cell' },
       },
       {
         header: _(msg`Title`),
         cell: ({ row }) => (
-          <span className="block max-w-[10rem] truncate font-medium md:max-w-[20rem]">{row.original.title}</span>
+          <div>
+            <span className="block max-w-[11rem] truncate font-medium md:max-w-[20rem]">{row.original.title}</span>
+            <span className="mt-0.5 block max-w-[11rem] truncate text-muted-foreground text-xs md:hidden">
+              {row.original.user.name ?? row.original.user.email}
+            </span>
+          </div>
         ),
       },
       {
         id: 'sender',
         header: _(msg`Sender`),
         cell: ({ row }) => row.original.user.name ?? row.original.user.email,
+        meta: { className: 'hidden md:table-cell' },
       },
       {
         header: _(msg`Recipient`),
+        meta: { className: 'hidden md:table-cell' },
         accessorKey: 'recipient',
         cell: ({ row }) => (
           <StackAvatarsWithTooltip recipients={row.original.recipients} documentStatus={row.original.status} />
@@ -88,6 +96,7 @@ export const InboxTable = () => {
         accessorKey: 'status',
         cell: ({ row }) => <DocumentStatus status={row.original.status} />,
         size: 140,
+        meta: { className: 'hidden md:table-cell' },
       },
       {
         header: _(msg`Actions`),

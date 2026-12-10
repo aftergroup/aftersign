@@ -459,7 +459,7 @@ msgstr "План {0}"
 #. placeholder {0}: organisation.name
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "{0} Teams"
-msgstr "{0} екипа"
+msgstr "Екипи на {0}"
 
 #. placeholder {0}: currentStepData.order
 #. placeholder {1}: envelopeEditorSteps.length
@@ -18050,3 +18050,78 @@ msgstr "Увеличи"
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Zoom out"
 msgstr "Намали"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Navigation"
+msgstr "Навигация"
+
+msgid "Sections"
+msgstr "Раздели"
+
+msgid "Close menu"
+msgstr "Затвори менюто"
+
+msgid "Linked account to SSO"
+msgstr "Акаунтът е свързан с SSO"
+
+msgid "Unlinked account from SSO"
+msgstr "Акаунтът е разкачен от SSO"
+
+msgid "Linked account to organisation"
+msgstr "Акаунтът е свързан с организация"
+
+msgid "Unlinked account from organisation"
+msgstr "Акаунтът е разкачен от организация"
+
+msgid "2FA Disabled"
+msgstr "Двуфакторната защита е изключена"
+
+msgid "2FA Enabled"
+msgstr "Двуфакторната защита е включена"
+
+msgid "Passkey created"
+msgstr "Създаден ключ за достъп"
+
+msgid "Passkey deleted"
+msgstr "Изтрит ключ за достъп"
+
+msgid "Passkey updated"
+msgstr "Обновен ключ за достъп"
+
+msgid "Password reset"
+msgstr "Паролата е нулирана"
+
+msgid "Signed Out"
+msgstr "Изход"
+
+msgid "Signed In"
+msgstr "Вход"
+
+msgid "Sign in attempt failed"
+msgstr "Неуспешен опит за вход"
+
+msgid "Passkey sign in failed"
+msgstr "Неуспешен вход с ключ за достъп"
+
+msgid "Sign in 2FA attempt failed"
+msgstr "Неуспешен код за двуфакторна защита"
+
+msgid "Write to us and we will answer by email, usually within one working day."
+msgstr "Пишете ни и ще ви отговорим по имейл, обикновено до един работен ден."
+
+msgid "Need help with Aftersign? Here is how to reach us."
+msgstr "Имате нужда от помощ с Aftersign? Ето как да се свържете с нас."
+
+msgid "Waiting for you"
+msgstr "Чакат вас"
+
+msgid "Drafts"
+msgstr "Чернови"
+
+msgid "Waiting on others"
+msgstr "Чакат другите"
+
+msgid "Finished"
+msgstr "Завършени"

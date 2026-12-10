@@ -17,7 +17,6 @@ import { UAParser } from 'ua-parser-js';
 
 const dateFormat: DateTimeFormatOptions = {
   ...DateTime.DATETIME_SHORT,
-  hourCycle: 'h12',
 };
 
 export const SettingsSecurityActivityTable = () => {
@@ -109,7 +108,11 @@ export const SettingsSecurityActivityTable = () => {
       {
         header: _(msg`Action`),
         accessorKey: 'type',
-        cell: ({ row }) => USER_SECURITY_AUDIT_LOG_MAP[row.original.type],
+        cell: ({ row }) => {
+          const label = USER_SECURITY_AUDIT_LOG_MAP[row.original.type];
+
+          return label ? _(label) : row.original.type;
+        },
       },
     ] satisfies DataTableColumnDef<(typeof results)['data'][number]>[];
   }, []);

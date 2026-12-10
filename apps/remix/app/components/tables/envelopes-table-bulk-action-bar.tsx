@@ -45,7 +45,7 @@ export const EnvelopesTableBulkActionBar = ({
   }
 
   return (
-    <div className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-x-1 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-lg ring-1 ring-black/10 dark:ring-white/10">
+    <div className="fixed bottom-[calc(92px+env(safe-area-inset-bottom))] left-1/2 z-50 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-x-1 overflow-x-auto rounded-xl bg-popover p-1.5 text-popover-foreground shadow-lg ring-1 ring-black/10 md:bottom-6 dark:ring-white/10 [&>*]:shrink-0">
       <div className="flex items-center gap-x-2 px-2">
         <span className="sr-only" aria-live="polite">
           <Trans>{selectedCount} selected</Trans>

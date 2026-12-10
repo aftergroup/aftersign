@@ -1,3 +1,5 @@
+import type { MessageDescriptor } from '@lingui/core';
+import { msg } from '@lingui/core/macro';
 import MailChecker from 'mailchecker';
 
 import { env } from '../utils/env';
@@ -33,25 +35,25 @@ export const OIDC_PROVIDER_LABEL = env('NEXT_PRIVATE_OIDC_PROVIDER_LABEL');
  */
 export const IS_OIDC_AUTO_REDIRECT_DISABLED = env('NEXT_PUBLIC_DISABLE_OIDC_AUTO_REDIRECT') === 'true';
 
-export const USER_SECURITY_AUDIT_LOG_MAP: Record<string, string> = {
-  ACCOUNT_SSO_LINK: 'Linked account to SSO',
-  ACCOUNT_SSO_UNLINK: 'Unlinked account from SSO',
-  ORGANISATION_SSO_LINK: 'Linked account to organisation',
-  ORGANISATION_SSO_UNLINK: 'Unlinked account from organisation',
-  ACCOUNT_PROFILE_UPDATE: 'Profile updated',
-  AUTH_2FA_DISABLE: '2FA Disabled',
-  AUTH_2FA_ENABLE: '2FA Enabled',
-  PASSKEY_CREATED: 'Passkey created',
-  PASSKEY_DELETED: 'Passkey deleted',
-  PASSKEY_UPDATED: 'Passkey updated',
-  PASSWORD_RESET: 'Password reset',
-  PASSWORD_UPDATE: 'Password updated',
-  SESSION_REVOKED: 'Session revoked',
-  SIGN_OUT: 'Signed Out',
-  SIGN_IN: 'Signed In',
-  SIGN_IN_FAIL: 'Sign in attempt failed',
-  SIGN_IN_PASSKEY_FAIL: 'Passkey sign in failed',
-  SIGN_IN_2FA_FAIL: 'Sign in 2FA attempt failed',
+export const USER_SECURITY_AUDIT_LOG_MAP: Record<string, MessageDescriptor> = {
+  ACCOUNT_SSO_LINK: msg`Linked account to SSO`,
+  ACCOUNT_SSO_UNLINK: msg`Unlinked account from SSO`,
+  ORGANISATION_SSO_LINK: msg`Linked account to organisation`,
+  ORGANISATION_SSO_UNLINK: msg`Unlinked account from organisation`,
+  ACCOUNT_PROFILE_UPDATE: msg`Profile updated`,
+  AUTH_2FA_DISABLE: msg`2FA Disabled`,
+  AUTH_2FA_ENABLE: msg`2FA Enabled`,
+  PASSKEY_CREATED: msg`Passkey created`,
+  PASSKEY_DELETED: msg`Passkey deleted`,
+  PASSKEY_UPDATED: msg`Passkey updated`,
+  PASSWORD_RESET: msg`Password reset`,
+  PASSWORD_UPDATE: msg`Password updated`,
+  SESSION_REVOKED: msg`Session revoked`,
+  SIGN_OUT: msg`Signed Out`,
+  SIGN_IN: msg`Signed In`,
+  SIGN_IN_FAIL: msg`Sign in attempt failed`,
+  SIGN_IN_PASSKEY_FAIL: msg`Passkey sign in failed`,
+  SIGN_IN_2FA_FAIL: msg`Sign in 2FA attempt failed`,
 };
 
 /**

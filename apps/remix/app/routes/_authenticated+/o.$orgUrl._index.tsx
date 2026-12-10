@@ -109,7 +109,7 @@ export default function OrganisationSettingsTeamsPage() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-row justify-between">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:justify-between">
         <div>
           <h1 className="font-semibold text-2xl tracking-tight">
             <Trans>{organisation.name} Teams</Trans>
@@ -119,7 +119,7 @@ export default function OrganisationSettingsTeamsPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {canAccessOrganisationAnalytics(organisation.currentOrganisationRole) && (
             <Button variant="outline" asChild>
               <Link to={formatOrganisationAnalyticsPath(organisation.url)}>

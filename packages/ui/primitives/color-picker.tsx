@@ -78,7 +78,7 @@ export const ColorPicker = ({
       {trigger ? (
         <PopoverTrigger asChild>{trigger}</PopoverTrigger>
       ) : (
-        <PopoverTrigger>
+        <PopoverTrigger asChild>
           <button
             type="button"
             disabled={disabled}

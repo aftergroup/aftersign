@@ -130,7 +130,7 @@ export function DataTable<TData, TValue>({
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
                   return (
-                    <TableHead key={header.id}>
+                    <TableHead key={header.id} className={getColumnClassName(header.column.columnDef.meta)}>
                       {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
                     </TableHead>
                   );
@@ -150,6 +150,7 @@ export function DataTable<TData, TValue>({
                   {row.getVisibleCells().map((cell) => (
                     <TableCell
                       key={cell.id}
+                      className={getColumnClassName(cell.column.columnDef.meta)}
                       style={{
                         width: `${cell.column.getSize()}px`,
                       }}
@@ -198,3 +199,15 @@ export function DataTable<TData, TValue>({
     </>
   );
 }
+
+/**
+ * Columns can carry `meta: { className }`, applied to both the header and the body cell.
+ * Used to drop secondary columns on phones (`hidden md:table-cell`).
+ */
+const getColumnClassName = (meta: unknown): string | undefined => {
+  if (typeof meta === 'object' && meta !== null && 'className' in meta && typeof meta.className === 'string') {
+    return meta.className;
+  }
+
+  return undefined;
+};

@@ -15,7 +15,7 @@ import { XIcon } from 'lucide-react';
 import { useQueryStates } from 'nuqs';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-
+import { DocumentsStatusOverview } from '~/components/aftersign/documents-status-overview';
 import { EnvelopesBulkCancelDialog } from '~/components/dialogs/envelopes-bulk-cancel-dialog';
 import { EnvelopesBulkDeleteDialog } from '~/components/dialogs/envelopes-bulk-delete-dialog';
 import {
@@ -192,8 +192,10 @@ export default function DocumentsPage() {
           </h1>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-4">
-          <div className="w-56">
+        <DocumentsStatusOverview stats={stats} />
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-4">
+          <div className="w-full sm:w-56">
             <DocumentSearch />
           </div>
 

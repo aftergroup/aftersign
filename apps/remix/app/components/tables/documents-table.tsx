@@ -37,6 +37,9 @@ export type DocumentsTableProps = {
 
 type DocumentsTableRow = TFindDocumentsResponse['data'][number];
 
+// On phones the table keeps the title (with its date), status and actions; the rest needs the width.
+const PHONE_HIDDEN_COLUMN = 'hidden md:table-cell';
+
 export const DocumentsTable = ({
   data,
   isLoading,
@@ -85,19 +88,29 @@ export const DocumentsTable = ({
       {
         header: _(msg`Created`),
         accessorKey: 'createdAt',
-        cell: ({ row }) => i18n.date(row.original.createdAt, { ...DateTime.DATETIME_SHORT, hourCycle: 'h12' }),
+        cell: ({ row }) => i18n.date(row.original.createdAt, DateTime.DATETIME_SHORT),
+        meta: { className: PHONE_HIDDEN_COLUMN },
       },
       {
         header: _(msg`Title`),
-        cell: ({ row }) => <DataTableTitle row={row.original} teamUrl={team?.url} teamEmail={team?.teamEmail?.email} />,
+        cell: ({ row }) => (
+          <div>
+            <DataTableTitle row={row.original} teamUrl={team?.url} teamEmail={team?.teamEmail?.email} />
+            <span className="mt-0.5 block text-muted-foreground text-xs md:hidden">
+              {i18n.date(row.original.createdAt, DateTime.DATETIME_SHORT)}
+            </span>
+          </div>
+        ),
       },
       {
         id: 'sender',
         header: _(msg`Sender`),
         cell: ({ row }) => row.original.user.name ?? row.original.user.email,
+        meta: { className: PHONE_HIDDEN_COLUMN },
       },
       {
         header: _(msg`Recipient`),
+        meta: { className: PHONE_HIDDEN_COLUMN },
         accessorKey: 'recipient',
         cell: ({ row }) => (
           <StackAvatarsWithTooltip recipients={row.original.recipients} documentStatus={row.original.status} />
@@ -236,7 +249,7 @@ const DataTableTitle = ({ row, teamUrl, teamEmail }: DataTableTitleProps) => {
       <Link
         to={formatPath}
         title={row.title}
-        className="block max-w-[10rem] truncate font-medium hover:underline md:max-w-[20rem]"
+        className="block max-w-[11rem] truncate font-medium hover:underline md:max-w-[20rem]"
       >
         {row.title}
       </Link>
@@ -245,12 +258,12 @@ const DataTableTitle = ({ row, teamUrl, teamEmail }: DataTableTitleProps) => {
       <Link
         to={`/sign/${recipient?.token}`}
         title={row.title}
-        className="block max-w-[10rem] truncate font-medium hover:underline md:max-w-[20rem]"
+        className="block max-w-[11rem] truncate font-medium hover:underline md:max-w-[20rem]"
       >
         {row.title}
       </Link>
     ))
     .otherwise(() => (
-      <span className="block max-w-[10rem] truncate font-medium hover:underline md:max-w-[20rem]">{row.title}</span>
+      <span className="block max-w-[11rem] truncate font-medium hover:underline md:max-w-[20rem]">{row.title}</span>
     ));
 };

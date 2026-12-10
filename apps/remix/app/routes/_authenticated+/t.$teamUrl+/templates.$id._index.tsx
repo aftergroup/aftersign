@@ -117,13 +117,13 @@ export default function TemplatePage({ params }: Route.ComponentProps) {
 
   return (
     <div className="mx-auto -mt-4 w-full max-w-screen-xl px-4 md:px-8">
-      <div className="flex flex-row justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:justify-between">
         <Link to={templateRootPath} className="flex items-center text-documenso-700 hover:opacity-80">
           <ChevronLeft className="mr-2 inline-block h-5 w-5" />
           <Trans>Templates</Trans>
         </Link>
 
-        <div className="flex shrink-0 flex-row space-x-4">
+        <div className="flex flex-row flex-wrap gap-2 sm:shrink-0 sm:gap-4">
           {isOwnTeamTemplate && (
             <>
               <TemplateDirectLinkDialog

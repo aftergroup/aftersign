@@ -97,6 +97,7 @@ export const TemplatesTable = ({
         header: _(msg`Created`),
         accessorKey: 'createdAt',
         cell: ({ row }) => i18n.date(row.original.createdAt),
+        meta: { className: 'hidden md:table-cell' },
       },
       {
         header: _(msg`Title`),
