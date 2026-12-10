@@ -8,6 +8,7 @@ import {
 } from '@documenso/lib/constants/auth';
 import { formatEmbedAuthCompletePageUrl } from '@documenso/lib/constants/embed-auth';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import { joinAftergroupWorkspace } from '@documenso/lib/server-only/aftersign/join-workspace';
 import { isAllowedBySigninAccessCheck } from '@documenso/lib/server-only/aftersign/signin-access-check';
 import { getEmailBlocklistDomains } from '@documenso/lib/server-only/site-settings/get-email-blocklist-domains';
 import { onCreateUserHook } from '@documenso/lib/server-only/user/create-user';
@@ -113,6 +114,10 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
 
   // Directly log in user if account already exists.
   if (existingAccount) {
+    if (clientOptions.id === 'oidc') {
+      await joinAftergroupWorkspace(existingAccount.user.id);
+    }
+
     await onAuthorize({ userId: existingAccount.user.id }, c);
 
     return c.redirect(redirectPath, 302);
@@ -161,6 +166,10 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
         });
       }
     });
+
+    if (clientOptions.id === 'oidc') {
+      await joinAftergroupWorkspace(userWithSameEmail.id);
+    }
 
     await onAuthorize({ userId: userWithSameEmail.id }, c);
 
@@ -222,6 +231,10 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
     user: createdUser,
     signupMethod: OAUTH_PROVIDER_AUTH_METHODS[clientOptions.id],
   });
+
+  if (clientOptions.id === 'oidc') {
+    await joinAftergroupWorkspace(createdUser.id);
+  }
 
   await onAuthorize({ userId: createdUser.id }, c);
 

@@ -100,6 +100,8 @@ services:
       - NEXT_PRIVATE_SMTP_SECURE=${NEXT_PRIVATE_SMTP_SECURE:-true}
       - NEXT_PRIVATE_SMTP_USERNAME=sign@aftergroup.org
       - NEXT_PRIVATE_SMTP_FROM_NAME=Aftersign
+      # Aftersign: shared company organisation every After-account user joins on sign-in
+      - NEXT_PRIVATE_WORKSPACE_ORG_URL=aftergroup
       - NEXT_PRIVATE_SMTP_FROM_ADDRESS=sign@aftergroup.org
       - NEXT_PUBLIC_DISABLE_SIGNUP=${NEXT_PUBLIC_DISABLE_SIGNUP:-false}
       - NEXT_PRIVATE_ALLOWED_SIGNUP_DOMAINS=${NEXT_PRIVATE_ALLOWED_SIGNUP_DOMAINS:-aftergroup.org,afterteam.com}
