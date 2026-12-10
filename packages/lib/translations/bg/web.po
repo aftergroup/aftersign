@@ -16731,3 +16731,8 @@ msgstr "Изпращайте оферти и договори за електр�
 #: apps/remix/app/components/forms/signup.tsx
 msgid "Your After account does not have access to Aftersign. Ask an administrator to enable it."
 msgstr "Вашият After акаунт няма достъп до Aftersign. Помолете администратор да ви го даде."
+
+#: apps/remix/app/components/aftersign/after-footer.tsx
+#: apps/remix/app/components/general/app-nav-mobile.tsx
+msgid "Aftergroup Ltd."
+msgstr "Афтъргруп ЕООД"
