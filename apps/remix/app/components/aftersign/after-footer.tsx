@@ -3,8 +3,6 @@ import { Trans } from '@lingui/react/macro';
 
 import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
 
-import { AfterLanguageToggle } from './language-toggle';
-
 export const AfterFooter = () => {
   const year = new Date().getFullYear();
 
@@ -26,8 +24,6 @@ export const AfterFooter = () => {
             <Trans>All rights reserved.</Trans>
           </span>
         </span>
-
-        <AfterLanguageToggle className="ml-auto" />
       </div>
     </footer>
   );
