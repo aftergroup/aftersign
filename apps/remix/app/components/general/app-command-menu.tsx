@@ -436,7 +436,7 @@ export const AppCommandMenu = ({ open, onOpenChange }: AppCommandMenuProps) => {
     <Dialog open={isPromptOpen} onOpenChange={setOpen}>
       <DialogContent
         hideClose={true}
-        overlayClassName="bg-foreground/40 backdrop-blur-[3px]"
+        overlayClassName="bg-black/70 backdrop-blur-[3px]"
         className="mt-[11vh] flex max-h-[min(560px,76vh)] w-[620px] max-w-[calc(100vw-2rem)] flex-col gap-0 self-start overflow-hidden rounded-[10px] p-0 shadow-2xl sm:max-w-[620px]"
       >
         <Command
