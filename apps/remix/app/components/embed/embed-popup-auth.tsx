@@ -9,10 +9,10 @@ import { getEmbedPopupAuthProviders } from '@documenso/lib/constants/embed-auth'
 import { cn } from '@documenso/ui/lib/utils';
 import { Alert, AlertDescription, AlertTitle } from '@documenso/ui/primitives/alert';
 import { Button } from '@documenso/ui/primitives/button';
+import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
 import { Trans } from '@lingui/react/macro';
 import { KeyRoundIcon, Loader2Icon, MailIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { FaIdCardClip } from 'react-icons/fa6';
 import { FcGoogle } from 'react-icons/fc';
 import { match } from 'ts-pattern';
 
@@ -102,7 +102,7 @@ export const EmbedPopupAuth = ({ className, email, signedInAs, onSuccess }: Embe
             className="border bg-background text-muted-foreground"
             onClick={() => onProviderClick('oidc')}
           >
-            <FaIdCardClip className="mr-2 h-5 w-5" />
+            <BrandingLogoIcon className="mr-2 h-5 w-5" aria-hidden="true" />
             {providers.oidcProviderLabel || 'OIDC'}
           </Button>
         )}

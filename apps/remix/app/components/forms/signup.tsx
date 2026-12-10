@@ -21,13 +21,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
+import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
 import { Trans } from '@lingui/react/macro';
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import { Turnstile } from '@marsidev/react-turnstile';
 import type { ReactNode } from 'react';
 import { Fragment, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
-import { FaIdCardClip } from 'react-icons/fa6';
 import { FcGoogle } from 'react-icons/fc';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { z } from 'zod';
@@ -380,7 +380,7 @@ export const SignUpForm = ({
                   disabled={isSubmitting}
                   onClick={onSignUpWithOIDCClick}
                 >
-                  <FaIdCardClip className="mr-2 h-5 w-5" />
+                  <BrandingLogoIcon className="mr-2 h-5 w-5" aria-hidden="true" />
                   <Trans>Sign Up with OIDC</Trans>
                 </Button>
               )}

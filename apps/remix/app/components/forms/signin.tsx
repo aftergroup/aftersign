@@ -18,6 +18,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
+import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
 import { Trans } from '@lingui/react/macro';
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import { Turnstile } from '@marsidev/react-turnstile';
@@ -25,7 +26,6 @@ import { browserSupportsWebAuthn, startAuthentication } from '@simplewebauthn/br
 import { KeyRoundIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { FaIdCardClip } from 'react-icons/fa6';
 import { FcGoogle } from 'react-icons/fc';
 import { Link, useNavigate } from 'react-router';
 import { match } from 'ts-pattern';
@@ -454,7 +454,7 @@ export const SignInForm = ({
               disabled={isSubmitting}
               onClick={onSignInWithOIDCClick}
             >
-              <FaIdCardClip className="mr-2 h-5 w-5" />
+              <BrandingLogoIcon className="mr-2 h-5 w-5" aria-hidden="true" />
               {oidcProviderLabel || 'OIDC'}
             </Button>
           )}

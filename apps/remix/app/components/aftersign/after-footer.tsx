@@ -6,6 +6,8 @@ import {
 } from '@documenso/lib/constants/aftersign';
 import { Trans } from '@lingui/react/macro';
 
+import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
+
 import { AfterLanguageToggle } from './language-toggle';
 
 // The source link satisfies AGPL-3.0 §13 for users interacting with Aftersign over the network.
@@ -15,7 +17,8 @@ export const AfterFooter = () => {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-border border-t pt-4">
         <span>
           {AFTERSIGN_NAME} ·{' '}
-          <a href={AFTERSIGN_COMPANY_URL} target="_blank" rel="noopener" className="hover:text-foreground">
+          <a href={AFTERSIGN_COMPANY_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 hover:text-foreground">
+            <BrandingLogoIcon className="h-3.5 w-3.5" aria-hidden="true" />
             {AFTERSIGN_COMPANY}
           </a>
         </span>
