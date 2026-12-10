@@ -142,7 +142,7 @@ export const FilterPill = (props: FilterPillProps) => {
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent className="w-52 p-0" align="start">
+      <PopoverContent className="after-filter-pop w-52 p-0" align="start">
         <Command>
           {enableSearch && <CommandInput placeholder={searchPlaceholder} />}
 

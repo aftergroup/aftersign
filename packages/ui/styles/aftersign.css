@@ -328,3 +328,40 @@
     transition-timing-function: var(--after-ease-out);
   }
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Mobile: searchable filter pop-ups (sender, owner, ...) dock to the top of the screen, full width,
+ * with the page dimmed behind, so the on-screen keyboard never covers the field or the results.
+ * Inputs use 16px on phones so iOS does not zoom in when a field is focused.
+ * ------------------------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  [data-radix-popper-content-wrapper]:has(> .after-filter-pop) {
+    position: fixed !important;
+    inset: calc(env(safe-area-inset-top) + 12px) 12px auto 12px !important;
+    transform: none !important;
+    min-width: 0 !important;
+    width: auto !important;
+    z-index: 70 !important;
+  }
+
+  .after-filter-pop {
+    width: 100% !important;
+    max-width: none !important;
+    border-radius: 18px 18px 8px 8px;
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.65);
+  }
+
+  .after-filter-pop [cmdk-input] {
+    height: 3rem;
+  }
+
+  .after-filter-pop [cmdk-list] {
+    max-height: 36svh !important;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
