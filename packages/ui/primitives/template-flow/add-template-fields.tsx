@@ -603,7 +603,11 @@ export const AddTemplateFieldsFormPartial = ({
                       <span className="flex-1 truncate text-left">{selectedSigner?.name}</span>
                     )}
 
-                    {!selectedSigner?.email && <span className="flex-1 truncate text-left">No recipient selected</span>}
+                    {!selectedSigner?.email && (
+                      <span className="flex-1 truncate text-left">
+                        <Trans>No recipient selected</Trans>
+                      </span>
+                    )}
 
                     <ChevronsUpDown className="ml-2 h-4 w-4" />
                   </Button>

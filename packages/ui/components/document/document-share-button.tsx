@@ -30,7 +30,19 @@ export type DocumentShareButtonProps = HTMLAttributes<HTMLButtonElement> & {
   trigger?: (_props: { loading: boolean; disabled: boolean }) => React.ReactNode;
 };
 
-export const DocumentShareButton = ({ token, documentId, className, trigger }: DocumentShareButtonProps) => {
+const AFTERSIGN_SOCIAL_SHARE_ENABLED = false;
+
+// Aftersign: signed contracts are confidential, so the upstream "share your signing experience" card
+// (a public social post that promotes @documenso) is switched off everywhere it appears.
+export const DocumentShareButton = (props: DocumentShareButtonProps) => {
+  if (!AFTERSIGN_SOCIAL_SHARE_ENABLED) {
+    return null;
+  }
+
+  return <UpstreamDocumentShareButton {...props} />;
+};
+
+const UpstreamDocumentShareButton = ({ token, documentId, className, trigger }: DocumentShareButtonProps) => {
   const { _ } = useLingui();
   const { toast } = useToast();
 

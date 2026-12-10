@@ -100,7 +100,9 @@ export function MultiSignDocumentList({ envelopes, onDocumentSelect }: MultiSign
             <Trans>Progress</Trans>
           </span>
           <span className="text-muted-foreground">
-            {completedDocuments.length} of {totalDocuments} completed
+            <Trans>
+              {completedDocuments.length} of {totalDocuments} completed
+            </Trans>
           </span>
         </div>
 
