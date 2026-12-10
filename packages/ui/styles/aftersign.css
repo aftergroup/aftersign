@@ -149,3 +149,182 @@
       radial-gradient(ellipse 35% 30% at 40% 40%, rgb(234 163 194 / 0.12), transparent 70%);
   }
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Aftersign motion layer. Upstream pops things in at 100-150 ms with linear-ish easing; this slows
+ * them down, uses soft deceleration curves and staggers lists, so screens settle instead of snap.
+ * Everything is CSS only and switches off under prefers-reduced-motion.
+ * ------------------------------------------------------------------------------------------- */
+:root {
+  --after-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* fast start, long gentle settle */
+  --after-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* iOS-style sheet */
+  --after-ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@keyframes after-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes after-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes after-slide-out-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes after-slide-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes after-slide-out-bottom {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Popovers, dropdowns, selects, tooltips, dialogs: slower, decelerating entry; quick, soft exit. */
+  .animate-in {
+    animation-duration: 280ms !important;
+    animation-timing-function: var(--after-ease-out) !important;
+  }
+
+  .animate-out,
+  [data-state='closed'].data-\[state\=closed\]\:animate-out {
+    animation-duration: 180ms !important;
+    animation-timing-function: var(--after-ease-in) !important;
+  }
+
+  /* Overlays fade in over a longer beat than their content. */
+  .fixed.inset-0.data-\[state\=open\]\:animate-in[data-state='open'] {
+    animation-duration: 360ms !important;
+    animation-timing-function: ease-out !important;
+  }
+
+  /* Sheets (mobile menu): drawer curve on the way in, and a real slide on the way out. */
+  [role='dialog'].slide-in-from-left,
+  [role='dialog'].slide-in-from-right,
+  [role='dialog'].slide-in-from-bottom,
+  [role='dialog'].slide-in-from-top {
+    animation-duration: 520ms !important;
+    animation-timing-function: var(--after-ease-drawer) !important;
+  }
+
+  [role='dialog'][data-state='closed'].slide-in-from-left {
+    animation: after-slide-out-left 300ms var(--after-ease-in) forwards !important;
+  }
+
+  [role='dialog'][data-state='closed'].slide-in-from-right {
+    animation: after-slide-out-right 300ms var(--after-ease-in) forwards !important;
+  }
+
+  [role='dialog'][data-state='closed'].slide-in-from-bottom {
+    animation: after-slide-out-bottom 300ms var(--after-ease-in) forwards !important;
+  }
+
+  /* Staggered children: mobile menu links, and the top-level blocks of every app page. */
+  .after-stagger > *,
+  .after-page > * > *,
+  .after-page > * > * > section > *,
+  .after-page table tbody > tr {
+    animation: after-rise 560ms var(--after-ease-out) backwards;
+  }
+
+  .after-stagger > *:nth-child(1),
+  .after-page > * > *:nth-child(1),
+  .after-page table tbody > tr:nth-child(1) {
+    animation-delay: 60ms;
+  }
+  .after-stagger > *:nth-child(2),
+  .after-page > * > *:nth-child(2),
+  .after-page table tbody > tr:nth-child(2) {
+    animation-delay: 110ms;
+  }
+  .after-stagger > *:nth-child(3),
+  .after-page > * > *:nth-child(3),
+  .after-page table tbody > tr:nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .after-stagger > *:nth-child(4),
+  .after-page > * > *:nth-child(4),
+  .after-page table tbody > tr:nth-child(4) {
+    animation-delay: 210ms;
+  }
+  .after-stagger > *:nth-child(5),
+  .after-page > * > *:nth-child(5),
+  .after-page table tbody > tr:nth-child(5) {
+    animation-delay: 260ms;
+  }
+  .after-stagger > *:nth-child(6),
+  .after-page > * > *:nth-child(6),
+  .after-page table tbody > tr:nth-child(6) {
+    animation-delay: 310ms;
+  }
+  .after-stagger > *:nth-child(7),
+  .after-page table tbody > tr:nth-child(7) {
+    animation-delay: 360ms;
+  }
+  .after-stagger > *:nth-child(n + 8),
+  .after-page table tbody > tr:nth-child(n + 8) {
+    animation-delay: 400ms;
+  }
+
+  /* Mobile menu links start after the drawer is mostly open. */
+  [role='dialog'] .after-stagger > * {
+    animation-duration: 620ms;
+  }
+  [role='dialog'] .after-stagger > *:nth-child(1) {
+    animation-delay: 160ms;
+  }
+  [role='dialog'] .after-stagger > *:nth-child(2) {
+    animation-delay: 210ms;
+  }
+  [role='dialog'] .after-stagger > *:nth-child(3) {
+    animation-delay: 260ms;
+  }
+  [role='dialog'] .after-stagger > *:nth-child(4) {
+    animation-delay: 310ms;
+  }
+  [role='dialog'] .after-stagger > *:nth-child(5) {
+    animation-delay: 360ms;
+  }
+  [role='dialog'] .after-stagger > *:nth-child(n + 6) {
+    animation-delay: 410ms;
+  }
+
+  /* Sign-in / sign-up card and the signing completion screen rise in. */
+  .after-glow ~ * > *,
+  .after-rise {
+    animation: after-rise 640ms var(--after-ease-out) 80ms backwards;
+  }
+
+  .after-glow {
+    animation: after-fade 1400ms ease-out backwards;
+  }
+
+  /* Softer hover/press feedback everywhere. */
+  button,
+  a,
+  [role='menuitem'],
+  [role='option'] {
+    transition-duration: 220ms;
+    transition-timing-function: var(--after-ease-out);
+  }
+}

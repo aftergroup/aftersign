@@ -121,7 +121,7 @@ export default function Layout({ loaderData, params, matches }: Route.ComponentP
           {!hideHeader && <Header fullWidth={layoutMode === 'settings'} />}
 
           <main
-            className={cn({
+            className={cn('after-page', {
               'mt-8 pb-8 md:mt-12 md:pb-12': !hideHeader && layoutMode !== 'settings',
               'md:flex md:min-h-0 md:flex-1 md:flex-col': layoutMode === 'settings',
             })}
