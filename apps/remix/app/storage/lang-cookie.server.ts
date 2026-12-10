@@ -8,7 +8,7 @@ export const langCookie = createCookie('lang', {
   secure: shouldUseSecureCookies(),
 });
 
-// AfterSign: set when the visitor picks a language with the БГ / EN toggle.
+// Aftersign: set when the visitor picks a language with the БГ / EN toggle.
 export const langChosenCookie = createCookie('lang_chosen', {
   path: '/',
   maxAge: 60 * 60 * 24 * 365 * 2,

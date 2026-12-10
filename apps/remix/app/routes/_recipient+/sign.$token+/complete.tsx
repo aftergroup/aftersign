@@ -83,7 +83,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const recipientName =
     recipient.name || fields.find((field) => field.type === FieldType.NAME)?.customText || recipient.email;
 
-  // AfterSign: only offer the account card to recipients whose email domain may sign up
+  // Aftersign: only offer the account card to recipients whose email domain may sign up
   const canSignUp =
     !isExistingUser && isSignupEnabledForProvider('email') && isEmailDomainAllowedForSignup(recipient.email);
 

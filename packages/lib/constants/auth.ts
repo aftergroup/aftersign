@@ -13,8 +13,8 @@ export const IS_MICROSOFT_SSO_ENABLED = Boolean(
   env('NEXT_PRIVATE_MICROSOFT_CLIENT_ID') && env('NEXT_PRIVATE_MICROSOFT_CLIENT_SECRET'),
 );
 
-// AfterSign: NEXT_PRIVATE_OIDC_PUBLIC_CLIENT=true lets OIDC run as a public client (PKCE, no secret),
-// so AfterSign can use the shared Aftergroup Auth0 app.
+// Aftersign: NEXT_PRIVATE_OIDC_PUBLIC_CLIENT=true lets OIDC run as a public client (PKCE, no secret),
+// so Aftersign can use the shared Aftergroup Auth0 app.
 export const IS_OIDC_PUBLIC_CLIENT = env('NEXT_PRIVATE_OIDC_PUBLIC_CLIENT') === 'true';
 
 export const IS_OIDC_SSO_ENABLED = Boolean(

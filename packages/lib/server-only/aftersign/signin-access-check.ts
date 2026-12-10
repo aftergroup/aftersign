@@ -4,7 +4,7 @@ import { logger } from '../../utils/logger';
 const TIMEOUT_MS = 5_000;
 
 /**
- * AfterSign: asks aftersign-bridge whether this email may use AfterSign (Baserow DB 212 Users table).
+ * Aftersign: asks aftersign-bridge whether this email may use Aftersign (Baserow DB 212 Users table).
  * Off when NEXT_PRIVATE_SIGNIN_ACCESS_URL is unset. Fails closed: a bridge outage blocks new sign-ins
  * rather than letting anyone with an After account in.
  */
@@ -20,7 +20,7 @@ export const isAllowedBySigninAccessCheck = async (email: string): Promise<boole
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-AfterSign-Key': env('NEXT_PRIVATE_SIGNIN_ACCESS_KEY') ?? '',
+        'X-Aftersign-Key': env('NEXT_PRIVATE_SIGNIN_ACCESS_KEY') ?? '',
       },
       body: JSON.stringify({ email }),
       signal: AbortSignal.timeout(TIMEOUT_MS),

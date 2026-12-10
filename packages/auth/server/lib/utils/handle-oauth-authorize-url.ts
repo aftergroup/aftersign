@@ -44,7 +44,7 @@ export const handleOAuthAuthorizeUrl = async (options: HandleOAuthAuthorizeUrlOp
 
   let prompt = options.prompt ?? 'login';
 
-  // AfterSign: the OIDC client may be public (PKCE without a secret), see IS_OIDC_PUBLIC_CLIENT
+  // Aftersign: the OIDC client may be public (PKCE without a secret), see IS_OIDC_PUBLIC_CLIENT
   const isPublicClient = clientOptions.id === 'oidc' && IS_OIDC_PUBLIC_CLIENT;
 
   if (!clientOptions.clientId || (!clientOptions.clientSecret && !isPublicClient)) {

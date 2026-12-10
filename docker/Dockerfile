@@ -148,7 +148,7 @@ RUN npx prisma generate --schema ./packages/prisma/schema.prisma --generator cli
 
 # Get the start script from docker/
 COPY --chown=nodejs:nodejs ./docker/start.sh /app/apps/remix/start.sh
-# AfterSign: OpenBao secret loader (see docker/aftersign)
+# Aftersign: OpenBao secret loader (see docker/aftersign)
 COPY --chown=nodejs:nodejs ./docker/aftersign /app/aftersign
 
 WORKDIR /app/apps/remix

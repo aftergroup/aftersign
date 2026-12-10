@@ -78,7 +78,7 @@ export async function loader({ context, request }: Route.LoaderArgs) {
   return data(
     {
       lang,
-      // AfterSign: the Aftergroup brand is one black page, so the app always runs dark.
+      // Aftersign: the Aftergroup brand is one black page, so the app always runs dark.
       theme: Theme.DARK,
       disableAnimations,
       userPreferences,

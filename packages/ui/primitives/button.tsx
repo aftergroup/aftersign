@@ -11,7 +11,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // AfterSign: Aftergroup solid button, white with black type, inverting to outline on hover.
+        // Aftersign: Aftergroup solid button, white with black type, inverting to outline on hover.
         default:
           'border border-transparent bg-primary text-primary-foreground uppercase tracking-[0.04em] hover:border-primary hover:bg-transparent hover:text-primary',
         destructive:

@@ -1,17 +1,17 @@
-# AfterSign
+# Aftersign
 
-AfterSign is the electronic signature service of [Aftergroup](https://aftergroup.org), running at
+Aftersign is the electronic signature service of [Aftergroup](https://aftergroup.org), running at
 [sign.aftergroup.org](https://sign.aftergroup.org). It is used to send offers, vendor contracts and other
 documents for electronic signature, with a full audit log attached to every signed PDF.
 
-AfterSign offers simple electronic signatures under Regulation (EU) No 910/2014 (eIDAS). All data is
+Aftersign offers simple electronic signatures under Regulation (EU) No 910/2014 (eIDAS). All data is
 hosted in the EU.
 
 ## Based on Documenso
 
-AfterSign is a fork of [Documenso](https://github.com/documenso/documenso) Community Edition, the open
+Aftersign is a fork of [Documenso](https://github.com/documenso/documenso) Community Edition, the open
 source document signing platform built by Documenso, Inc. and its contributors. We are grateful for their
-work. AfterSign is not affiliated with or endorsed by Documenso, Inc., and "Documenso" is their trademark.
+work. Aftersign is not affiliated with or endorsed by Documenso, Inc., and "Documenso" is their trademark.
 
 Our changes are kept in a thin layer so upstream releases merge cleanly:
 
@@ -27,6 +27,6 @@ For development setup, see the upstream
 
 ## License
 
-AfterSign, like Documenso Community Edition, is licensed under the
+Aftersign, like Documenso Community Edition, is licensed under the
 [GNU Affero General Public License v3.0](LICENSE). The complete source code of the running service is
 available in this repository, and the app footer links here.

@@ -124,7 +124,7 @@ export const AppNavMobile = ({ isMenuOpen, onMenuOpenChange }: AppNavMobileProps
           </div>
 
           <p className="text-muted-foreground text-sm">
-            AfterSign · Aftergroup
+            Aftersign · Aftergroup
             <br />
             <Trans>Built on Documenso (AGPL-3.0)</Trans>
           </p>

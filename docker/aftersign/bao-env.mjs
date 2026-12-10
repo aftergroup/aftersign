@@ -1,4 +1,4 @@
-// Loads AfterSign's secrets from OpenBao (kv/apps/app-aftersign, fed from Bitwarden "aftersign/<KEY>")
+// Loads Aftersign's secrets from OpenBao (kv/apps/app-aftersign, fed from Bitwarden "aftersign/<KEY>")
 // so no secret value is ever stored in Coolify env. Adapted from aftergroup/bulkaz-app news-agent start.mjs.
 //
 //   node bao-env.mjs --exec <cmd> [args...]          load secrets, then run cmd with them in its env

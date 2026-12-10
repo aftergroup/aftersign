@@ -91,7 +91,7 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
     return c.text('FORBIDDEN', 403);
   }
 
-  // AfterSign: every "After account" sign-in must pass the Baserow access check, also for existing users.
+  // Aftersign: every "After account" sign-in must pass the Baserow access check, also for existing users.
   if (clientOptions.id === 'oidc' && !(await isAllowedBySigninAccessCheck(email))) {
     return redirectToSignInError(c, 'SIGNIN_NOT_ALLOWED');
   }
@@ -231,7 +231,7 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
 export const validateOauth = async (options: HandleOAuthCallbackUrlOptions) => {
   const { c, clientOptions } = options;
 
-  // AfterSign: the OIDC client may be public (PKCE without a secret), see IS_OIDC_PUBLIC_CLIENT
+  // Aftersign: the OIDC client may be public (PKCE without a secret), see IS_OIDC_PUBLIC_CLIENT
   const isPublicClient = clientOptions.id === 'oidc' && IS_OIDC_PUBLIC_CLIENT;
 
   if (!clientOptions.clientId || (!clientOptions.clientSecret && !isPublicClient)) {

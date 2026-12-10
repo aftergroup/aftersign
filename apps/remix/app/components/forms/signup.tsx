@@ -32,7 +32,7 @@ import { FcGoogle } from 'react-icons/fc';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { z } from 'zod';
 
-import { AfterSignBrandPanel } from '~/components/aftersign/brand-panel';
+import { AftersignBrandPanel } from '~/components/aftersign/brand-panel';
 
 export const ZSignUpFormSchema = z
   .object({
@@ -54,8 +54,8 @@ export const ZSignUpFormSchema = z
 
 export const SIGNUP_ERROR_MESSAGES: Record<string, MessageDescriptor> = {
   SIGNUP_DISABLED: msg`Signup is currently disabled or not available for your email domain.`,
-  // AfterSign: the Baserow access check (Users table) refused this After account.
-  SIGNIN_NOT_ALLOWED: msg`Your After account does not have access to AfterSign. Ask an administrator to enable it.`,
+  // Aftersign: the Baserow access check (Users table) refused this After account.
+  SIGNIN_NOT_ALLOWED: msg`Your After account does not have access to Aftersign. Ask an administrator to enable it.`,
   SIGNUP_DISPOSABLE_EMAIL: msg`Disposable email addresses are not allowed. Please sign up with a permanent email address.`,
   [AppErrorCode.ALREADY_EXISTS]: msg`We were unable to create your account. If you already have an account, try signing in instead.`,
   [AppErrorCode.INVALID_REQUEST]: msg`We were unable to create your account. Please review the information you provided and try again.`,
@@ -223,9 +223,9 @@ export const SignUpForm = ({
 
   return (
     <div className={cn('flex justify-center gap-x-12', className)}>
-      {/* AfterSign: brand panel in place of the upstream user-profile promo */}
+      {/* Aftersign: brand panel in place of the upstream user-profile promo */}
       <div className="relative hidden flex-1 flex-col items-center justify-center overflow-hidden rounded-xl border border-border bg-[linear-gradient(135deg,#e79ec0,#4a63d8)] p-12 xl:flex">
-        <AfterSignBrandPanel />
+        <AftersignBrandPanel />
       </div>
 
       <div className="relative z-10 flex min-h-[min(850px,80vh)] w-full max-w-lg flex-col rounded-xl border border-border bg-neutral-100 p-6 dark:bg-background">

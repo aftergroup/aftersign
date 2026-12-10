@@ -8,13 +8,13 @@ const replacements = [
   [/Documenso, Inc\./g, 'Aftergroup'],
   [/https?:\/\/(app\.)?documenso\.com/g, 'https://sign.aftergroup.org'],
   [/(app\.)?documenso\.com/g, 'sign.aftergroup.org'],
-  [/Documenso/g, 'AfterSign'],
-  [/Документсо|Документо/g, 'AfterSign'],
+  [/Documenso/g, 'Aftersign'],
+  [/Документсо|Документо/g, 'Aftersign'],
 ];
 
-// Upstream wording that claims equivalence with a handwritten signature or cites US law. AfterSign offers
+// Upstream wording that claims equivalence with a handwritten signature or cites US law. Aftersign offers
 // simple electronic signatures under eIDAS, so every locale gets this English text unless it has its
-// own reviewed AfterSign translation (bg is translated directly in its catalog).
+// own reviewed Aftersign translation (bg is translated directly in its catalog).
 const overrides = {
   'An electronic signature provided by you on our platform, achieved through clicking through to a document and entering your name, or any other electronic signing method we provide, is legally binding. It carries the same weight and enforceability as a manual signature written with ink on paper.':
     'An electronic signature you provide on our platform, by opening a document and entering your name or by any other signing method we offer, is a simple electronic signature under Regulation (EU) No 910/2014 (eIDAS). Under Article 25 of that Regulation, an electronic signature cannot be denied legal effect solely because it is in electronic form. An audit log of every signing step is attached to the signed document.',

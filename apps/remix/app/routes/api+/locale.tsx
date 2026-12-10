@@ -14,7 +14,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   const headers = new Headers();
   headers.append('Set-Cookie', await langCookie.serialize(lang));
 
-  // AfterSign: a language picked by hand also wins over a document's language on signing pages.
+  // Aftersign: a language picked by hand also wins over a document's language on signing pages.
   if (formData.get('explicit') === '1') {
     headers.append('Set-Cookie', await langChosenCookie.serialize('1'));
   }

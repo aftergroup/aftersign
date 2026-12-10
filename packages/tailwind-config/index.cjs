@@ -69,7 +69,7 @@ module.exports = {
           foreground: 'hsl(var(--widget-foreground))',
         },
         documenso: {
-          // AfterSign: upstream's green accent remapped to Aftergroup blush, tuned for the dark theme.
+          // Aftersign: upstream's green accent remapped to Aftergroup blush, tuned for the dark theme.
           DEFAULT: '#E79EC0',
           50: '#FDF4F8',
           100: '#FAE6EF',
@@ -125,7 +125,7 @@ module.exports = {
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
       borderRadius: {
-        // AfterSign: the Aftergroup arch (rounded-t-arch*), the top of the hand-drawn A.
+        // Aftersign: the Aftergroup arch (rounded-t-arch*), the top of the hand-drawn A.
         arch: '8px',
         'arch-md': '18px',
         'arch-lg': '44px',

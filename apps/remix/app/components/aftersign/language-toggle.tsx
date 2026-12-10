@@ -3,7 +3,7 @@ import { dynamicActivate } from '@documenso/lib/utils/i18n';
 import { cn } from '@documenso/ui/lib/utils';
 import { useLingui } from '@lingui/react';
 
-// AfterSign: one tap between Bulgarian and English. The choice is stored with an "explicit"
+// Aftersign: one tap between Bulgarian and English. The choice is stored with an "explicit"
 // flag so it also wins over a document's own language on signing pages.
 const LANGS = [
   { code: 'bg', label: 'БГ', name: 'Български' },

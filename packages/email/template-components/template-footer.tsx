@@ -64,7 +64,7 @@ export const TemplateFooter = ({ isDocument = true, reportUrl }: TemplateFooterP
 
       {!branding.brandingEnabled && (
         <Text className="my-8 text-muted-foreground text-sm">
-          AfterSign · Aftergroup
+          Aftersign · Aftergroup
           <br />
           <Link href="https://aftergroup.org">aftergroup.org</Link>
         </Text>

@@ -18,7 +18,7 @@ start_time=$(date +%s)
 
 echo "[Build]: Extracting and compiling translations"
 npm run translate --prefix ../../
-# AfterSign: rebrand translated strings, then compile again
+# Aftersign: rebrand translated strings, then compile again
 node ./.bin/aftersign-brand-catalogs.mjs
 npm run translate:compile --prefix ../../
 

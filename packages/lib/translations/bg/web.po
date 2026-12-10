@@ -855,7 +855,7 @@ msgstr "<0>{organisationName}</0> иска да създаде профил от
 
 #: packages/email/templates/organisation-account-link-confirmation.tsx
 msgid "<0>{organisationName}</0> has requested to link your current Documenso account to their organisation."
-msgstr "<0>{organisationName}</0> иска да свърже текущия ви профил в AfterSign със своята организация."
+msgstr "<0>{organisationName}</0> иска да свърже текущия ви профил в Aftersign със своята организация."
 
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 msgid "<0>{recipientLabel}</0> and their fields will be removed from this document. They and the document owner will be emailed."
@@ -899,7 +899,7 @@ msgstr "<0>{senderName} {senderEmail}</0> от името на „{0}“ ви к
 
 #: packages/email/templates/confirm-team-email.tsx
 msgid "<0>{teamName}</0> has requested to use your email address for their team on Documenso."
-msgstr "<0>{teamName}</0> иска да използва имейл адреса ви за своя екип в AfterSign."
+msgstr "<0>{teamName}</0> иска да използва имейл адреса ви за своя екип в Aftersign."
 
 #: apps/remix/app/routes/_unauthenticated+/team.verify.email.$token.tsx
 msgid "<0>{teamName}</0> would like to use <1>{email}</1> as their team email."
@@ -1176,7 +1176,7 @@ msgstr "Възможност да изтеглите или отпечатате
 
 #: packages/email/templates/organisation-join.tsx
 msgid "A member has joined your organisation on Documenso"
-msgstr "Нов член се присъедини към организацията ви в AfterSign"
+msgstr "Нов член се присъедини към организацията ви в Aftersign"
 
 #: packages/lib/jobs/definitions/emails/send-organisation-member-left-email.handler.ts
 msgid "A member has left your organisation"
@@ -1188,7 +1188,7 @@ msgstr "Член напусна организацията ви {organisationNam
 
 #: packages/email/templates/organisation-leave.tsx
 msgid "A member has left your organisation on Documenso"
-msgstr "Член напусна организацията ви в AfterSign"
+msgstr "Член напусна организацията ви в Aftersign"
 
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 msgid "A name to help you identify this token later."
@@ -1238,17 +1238,17 @@ msgstr "Получена е заявка за създаване на профи
 
 #: packages/email/templates/organisation-account-link-confirmation.tsx
 msgid "A request has been made to link your Documenso account"
-msgstr "Получена е заявка за свързване на профила ви в AfterSign"
+msgstr "Получена е заявка за свързване на профила ви в Aftersign"
 
 #. placeholder {0}: team.name
 #: packages/lib/server-only/team/create-team-email-verification.ts
 msgid "A request to use your email has been initiated by {0} on Documenso"
-msgstr "{0} поиска да използва имейла ви в AfterSign"
+msgstr "{0} поиска да използва имейла ви в Aftersign"
 
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 msgid "A secret that will be sent to your URL so you can verify that the request has been sent by Documenso."
-msgstr "Тайна, която се изпраща към вашия URL, за да проверите, че заявката идва от AfterSign."
+msgstr "Тайна, която се изпраща към вашия URL, за да проверите, че заявката идва от Aftersign."
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "A stable internet connection"
@@ -1301,11 +1301,11 @@ msgstr "Приеми и свържи акаунта"
 
 #: packages/email/templates/organisation-invite.tsx
 msgid "Accept invitation to join an organisation on Documenso"
-msgstr "Приемете поканата да се присъедините към организация в AfterSign"
+msgstr "Приемете поканата да се присъедините към организация в Aftersign"
 
 #: packages/email/templates/confirm-team-email.tsx
 msgid "Accept team email request for {teamName} on Documenso"
-msgstr "Приемете заявката за имейл на екипа {teamName} в AfterSign"
+msgstr "Приемете заявката за имейл на екипа {teamName} в Aftersign"
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "Acceptance and Consent"
@@ -1916,7 +1916,7 @@ msgstr "Администратор изтри документа ви „{docume
 
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "An administrator has created a Documenso account for you."
-msgstr "Администратор създаде профил в AfterSign за вас."
+msgstr "Администратор създаде профил в Aftersign за вас."
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "An electronic signature provided by you on our platform, achieved through clicking through to a document and entering your name, or any other electronic signing method we provide, is legally binding. It carries the same weight and enforceability as a manual signature written with ink on paper."
@@ -2796,7 +2796,7 @@ msgstr "С включена двуфакторна защита ще въвеж�
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "By proceeding to use the electronic signature service provided by Documenso, you affirm that you have read and understood this disclosure. You agree to all terms and conditions related to the use of electronic signatures and electronic transactions as outlined herein."
-msgstr "Като използвате услугата за електронен подпис на AfterSign, потвърждавате, че сте прочели и разбрали тази информация, и приемате описаните тук условия за използване на електронни подписи и електронни документи."
+msgstr "Като използвате услугата за електронен подпис на Aftersign, потвърждавате, че сте прочели и разбрали тази информация, и приемате описаните тук условия за използване на електронни подписи и електронни документи."
 
 #: apps/remix/app/components/general/document-signing/document-signing-disclosure.tsx
 msgid "By proceeding with your electronic signature, you acknowledge and consent that it will be used to sign the given document and holds the same legal validity as a handwritten signature. By completing the electronic signing process, you affirm your understanding and acceptance of these conditions."
@@ -3686,7 +3686,7 @@ msgstr "Копирайте токена сега. От съображения з
 
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Could not connect to the Documenso embed. Close this window and try again."
-msgstr "Няма връзка с вградения изглед на AfterSign. Затворете прозореца и опитайте отново."
+msgstr "Няма връзка с вградения изглед на Aftersign. Затворете прозореца и опитайте отново."
 
 #: apps/remix/app/components/general/organisation-usage-reset-button.tsx
 msgid "Counter reset."
@@ -4648,7 +4648,7 @@ msgstr "Лиценз на Documenso"
 
 #: apps/remix/app/components/dialogs/account-delete-dialog.tsx
 msgid "Documenso will delete <0>all of your documents</0>, along with all of your completed documents, signatures, and all other resources belonging to your Account."
-msgstr "AfterSign ще изтрие <0>всичките ви документи</0>, заедно със завършените документи, подписите и всички други ресурси на акаунта ви."
+msgstr "Aftersign ще изтрие <0>всичките ви документи</0>, заедно със завършените документи, подписите и всички други ресурси на акаунта ви."
 
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.logs.tsx
@@ -7414,7 +7414,7 @@ msgstr "Японски"
 
 #: packages/email/templates/organisation-invite.tsx
 msgid "Join {organisationName} on Documenso"
-msgstr "Присъединете се към {organisationName} в AfterSign"
+msgstr "Присъединете се към {organisationName} в Aftersign"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
 msgid "Join our community on <0>Discord</0> for community support and discussion."
@@ -7670,7 +7670,7 @@ msgstr "Свържи шаблон"
 
 #: packages/email/templates/organisation-account-link-confirmation.tsx
 msgid "Link your Documenso account"
-msgstr "Свържете профила си в AfterSign"
+msgstr "Свържете профила си в Aftersign"
 
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
@@ -9786,7 +9786,7 @@ msgstr "Само за четене"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
 msgid "Read our documentation to get started with Documenso."
-msgstr "Прочетете документацията, за да започнете с AfterSign."
+msgstr "Прочетете документацията, за да започнете с Aftersign."
 
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "Read Status"
@@ -10527,7 +10527,7 @@ msgstr "Към началото"
 
 #: apps/remix/app/routes/_unauthenticated+/o.$orgUrl.signin.tsx
 msgid "Return to Documenso sign in page here"
-msgstr "Върнете се към входа в AfterSign"
+msgstr "Върнете се към входа в Aftersign"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
 msgid "Return to documents"
@@ -11154,7 +11154,7 @@ msgstr "Сесията е прекратена"
 
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
 msgid "Sessions created by signing in to Documenso embedded on another website."
-msgstr "Сесии от вход в AfterSign, вграден в друг сайт."
+msgstr "Сесии от вход в Aftersign, вграден в друг сайт."
 
 #: apps/remix/app/components/dialogs/session-logout-all-dialog.tsx
 msgid "Sessions have been revoked"
@@ -11179,7 +11179,7 @@ msgstr "Настройте шаблона и данните за получат�
 
 #: packages/email/templates/admin-user-created.tsx
 msgid "Set your password for Documenso"
-msgstr "Задайте парола за AfterSign"
+msgstr "Задайте парола за Aftersign"
 
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
@@ -11332,7 +11332,7 @@ msgstr "Подписване на документ"
 
 #: apps/remix/app/routes/_recipient+/_layout.tsx
 msgid "Sign Document - Documenso"
-msgstr "Подписване на документ – AfterSign"
+msgstr "Подписване на документ – Aftersign"
 
 #: apps/remix/app/components/embed/multisign/multi-sign-document-list.tsx
 msgid "Sign Documents"
@@ -11370,7 +11370,7 @@ msgstr "Времето за вход изтече. Опитайте отново
 
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "Sign in to Documenso to continue"
-msgstr "Влезте в AfterSign, за да продължите"
+msgstr "Влезте в Aftersign, за да продължите"
 
 #: apps/remix/app/components/general/document-signing/document-signing-auth-dialog.tsx
 #: apps/remix/app/routes/_unauthenticated+/o.$orgUrl.signin.tsx
@@ -12148,7 +12148,7 @@ msgstr "Екип"
 #. placeholder {0}: team.name
 #: packages/lib/server-only/team/delete-team.ts
 msgid "Team \"{0}\" has been deleted on Documenso"
-msgstr "Екипът „{0}“ в AfterSign е изтрит"
+msgstr "Екипът „{0}“ в Aftersign е изтрит"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.analytics._index.tsx
 msgid "Team activity"
@@ -12204,7 +12204,7 @@ msgstr "Имейлът на екипа е премахнат"
 
 #: packages/email/templates/team-email-removed.tsx
 msgid "Team email removed for {teamName} on Documenso"
-msgstr "Имейлът на екипа {teamName} в AfterSign е премахнат"
+msgstr "Имейлът на екипа {teamName} в Aftersign е премахнат"
 
 #: apps/remix/app/routes/_unauthenticated+/team.verify.email.$token.tsx
 msgid "Team email verified!"
@@ -12533,7 +12533,7 @@ msgstr "Благодарим, че ни казахте. Отбелязахме �
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "Thank you for using Documenso to perform your electronic document signing. The purpose of this disclosure is to inform you about the process, legality, and your rights regarding the use of electronic signatures on our platform. By opting to use an electronic signature, you are agreeing to the terms and conditions outlined below."
-msgstr "Благодарим, че подписвате документите си електронно с AfterSign. Тук ще намерите информация за процеса, правното действие на електронния подпис и правата ви при използването му в платформата. Като изберете да подпишете електронно, приемате условията по-долу."
+msgstr "Благодарим, че подписвате документите си електронно с Aftersign. Тук ще намерите информация за процеса, правното действие на електронния подпис и правата ви при използването му в платформата. Като изберете да подпишете електронно, приемате условията по-долу."
 
 #: packages/email/template-components/template-forgot-password.tsx
 msgid "That's okay, it happens! Click the button below to reset your password."
@@ -12999,7 +12999,7 @@ msgstr "Видовете подпис, които получателите мо�
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 msgid "The URL for Documenso to send webhook events to."
-msgstr "Адресът, към който AfterSign да изпраща уебхук събития."
+msgstr "Адресът, към който Aftersign да изпраща уебхук събития."
 
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
 msgid "The user you are looking for may have been removed, renamed or may have never existed."
@@ -13229,7 +13229,7 @@ msgstr "Документът има твърде много получатели
 
 #: apps/remix/app/components/general/document/document-certificate-qr-view.tsx
 msgid "This document is available in your Documenso account. You can view more details, recipients, and audit logs there."
-msgstr "Документът е в профила ви в AfterSign. Там ще намерите подробности, получателите и дневника на действията."
+msgstr "Документът е в профила ви в Aftersign. Там ще намерите подробности, получателите и дневника на действията."
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
 msgid "This document is currently a draft and has not been sent"
@@ -13266,7 +13266,7 @@ msgstr "Документът е създаден чрез директен ли�
 
 #: packages/email/template-components/template-footer.tsx
 msgid "This document was sent using <0>Documenso</0>."
-msgstr "Документът е изпратен чрез <0>AfterSign</0>."
+msgstr "Документът е изпратен чрез <0>Aftersign</0>."
 
 #: apps/remix/app/components/dialogs/envelope-duplicate-dialog.tsx
 msgid "This document will be duplicated."
@@ -13498,7 +13498,7 @@ msgstr "Ще излезете от всички други устройства.
 
 #: apps/remix/app/routes/embed+/auth+/popup.tsx
 msgid "This window must be opened from a Documenso embed."
-msgstr "Този прозорец трябва да се отвори от вграден изглед на AfterSign."
+msgstr "Този прозорец трябва да се отвори от вграден изглед на Aftersign."
 
 #: apps/remix/app/components/tables/admin-document-logs-table.tsx
 #: apps/remix/app/components/tables/document-logs-table.tsx
@@ -14371,7 +14371,7 @@ msgstr "Използвайте различен прозорец за всяко
 
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 msgid "Use API tokens to authenticate with the Documenso API."
-msgstr "Използвайте API токени за удостоверяване пред API на AfterSign."
+msgstr "Използвайте API токени за удостоверяване пред API на Aftersign."
 
 #: apps/remix/app/components/forms/2fa/disable-authenticator-app-dialog.tsx
 #: apps/remix/app/components/forms/2fa/two-factor-code-dialog.tsx
@@ -14786,7 +14786,7 @@ msgstr "Изчаква вашия ред"
 #: apps/remix/app/routes/_recipient+/sign.$token+/_index.tsx
 #: apps/remix/app/routes/_recipient+/sign.$token+/_index.tsx
 msgid "Want to send slick signing links like this one? <0>Check out Documenso</0>."
-msgstr "Искате и вие да изпращате документи за подпис така? <0>Разгледайте AfterSign</0>."
+msgstr "Искате и вие да изпращате документи за подпис така? <0>Разгледайте Aftersign</0>."
 
 #: apps/remix/app/routes/_profile+/_layout.tsx
 msgid "Want your own public profile?"
@@ -15315,12 +15315,12 @@ msgstr "Добре дошли в {organisationName}"
 
 #: packages/lib/jobs/definitions/emails/send-admin-user-created-email.handler.ts
 msgid "Welcome to Documenso"
-msgstr "Добре дошли в AfterSign"
+msgstr "Добре дошли в Aftersign"
 
 #: packages/email/template-components/template-admin-user-created.tsx
 #: packages/email/template-components/template-confirmation-email.tsx
 msgid "Welcome to Documenso!"
-msgstr "Добре дошли в AfterSign!"
+msgstr "Добре дошли в Aftersign!"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Well-known URL is required"
@@ -15363,7 +15363,7 @@ msgstr "Дали да е включен SSO порталът на организ
 
 #: apps/remix/app/routes/_profile+/p.$url.tsx
 msgid "While waiting for them to do so you can create your own Documenso account and get started with document signing right away."
-msgstr "Докато чакате, можете да си създадете собствен акаунт в AfterSign и веднага да започнете да подписвате документи."
+msgstr "Докато чакате, можете да си създадете собствен акаунт в Aftersign и веднага да започнете да подписвате документи."
 
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 msgid "Whitelabeling, unlimited members and more"
@@ -15668,7 +15668,7 @@ msgstr "Полета могат да се разпознават само в ч�
 
 #: packages/email/templates/confirm-team-email.tsx
 msgid "You can revoke access at any time in your team settings on Documenso <0>here</0>."
-msgstr "Можете да оттеглите достъпа по всяко време от настройките на екипа в AfterSign <0>тук</0>."
+msgstr "Можете да оттеглите достъпа по всяко време от настройките на екипа в Aftersign <0>тук</0>."
 
 #: apps/remix/app/components/forms/public-profile-form.tsx
 msgid "You can update the profile URL by updating the team URL in the general settings page."
@@ -15821,11 +15821,11 @@ msgstr "<0>{organisationName}</0> ви кани да се присъединит
 #. placeholder {0}: organisation.name
 #: packages/lib/server-only/organisation/create-organisation-member-invites.ts
 msgid "You have been invited to join {0} on Documenso"
-msgstr "Поканени сте да се присъедините към {0} в AfterSign"
+msgstr "Поканени сте да се присъедините към {0} в Aftersign"
 
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "You have been invited to join <0>{organisationName}</0> on Documenso."
-msgstr "Поканени сте да се присъедините към <0>{organisationName}</0> в AfterSign."
+msgstr "Поканени сте да се присъедините към <0>{organisationName}</0> в Aftersign."
 
 #: packages/email/templates/organisation-invite.tsx
 msgid "You have been invited to join the following organisation"
@@ -16372,7 +16372,7 @@ msgstr "Вашите шаблони за директно подписване"
 #: packages/email/templates/account-disabled.tsx
 #: packages/lib/jobs/definitions/emails/send-account-disabled-email.handler.ts
 msgid "Your Documenso account has been disabled"
-msgstr "Профилът ви в AfterSign е спрян"
+msgstr "Профилът ви в Aftersign е спрян"
 
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "Your document content will be sent securely to our AI provider solely for detection and will not be stored or used for training."
@@ -16446,11 +16446,11 @@ msgstr "Вашият имейл"
 
 #: apps/remix/app/routes/_unauthenticated+/verify-email.$token.tsx
 msgid "Your email has already been confirmed. You can now use all features of Documenso."
-msgstr "Имейлът ви вече е потвърден. Можете да използвате всички функции на AfterSign."
+msgstr "Имейлът ви вече е потвърден. Можете да използвате всички функции на Aftersign."
 
 #: apps/remix/app/routes/_unauthenticated+/verify-email.$token.tsx
 msgid "Your email has been successfully confirmed! You can now use all features of Documenso."
-msgstr "Имейлът ви е потвърден! Вече можете да използвате всички функции на AfterSign."
+msgstr "Имейлът ви е потвърден! Вече можете да използвате всички функции на Aftersign."
 
 #. placeholder {0}: teamEmail.team.name
 #. placeholder {1}: teamEmail.team.url
@@ -16581,7 +16581,7 @@ msgstr "Планът ви не позволява да каните членов
 
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 msgid "Your plan is no longer valid. Please subscribe to a new plan to continue using Documenso."
-msgstr "Планът ви вече не е валиден. Абонирайте се за нов план, за да продължите да използвате AfterSign."
+msgstr "Планът ви вече не е валиден. Абонирайте се за нов план, за да продължите да използвате Aftersign."
 
 #: apps/remix/app/components/forms/profile.tsx
 msgid "Your profile has been updated successfully."
@@ -16729,5 +16729,5 @@ msgid "Send offers and contracts for electronic signature, with a full audit log
 msgstr "Изпращайте оферти и договори за електронен подпис, с пълен дневник на действията към всеки подписан PDF."
 
 #: apps/remix/app/components/forms/signup.tsx
-msgid "Your After account does not have access to AfterSign. Ask an administrator to enable it."
-msgstr "Вашият After акаунт няма достъп до AfterSign. Помолете администратор да ви го даде."
+msgid "Your After account does not have access to Aftersign. Ask an administrator to enable it."
+msgstr "Вашият After акаунт няма достъп до Aftersign. Помолете администратор да ви го даде."

@@ -1,6 +1,6 @@
 {
-  "name": "AfterSign",
-  "short_name": "AfterSign",
+  "name": "Aftersign",
+  "short_name": "Aftersign",
   "icons": [
     {
       "src": "./android-chrome-192x192.png",

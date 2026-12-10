@@ -8,7 +8,7 @@ import { Trans } from '@lingui/react/macro';
 
 import { AfterLanguageToggle } from './language-toggle';
 
-// The source link satisfies AGPL-3.0 §13 for users interacting with AfterSign over the network.
+// The source link satisfies AGPL-3.0 §13 for users interacting with Aftersign over the network.
 export const AfterFooter = () => {
   return (
     <footer className="mx-auto w-full max-w-screen-xl px-4 py-6 text-muted-foreground text-xs md:px-8">

@@ -1,4 +1,4 @@
-// AfterSign: registers the aftersign-bridge service (aftersign-mcp.aftergroup.org) with this instance.
+// Aftersign: registers the aftersign-bridge service (aftersign-mcp.aftergroup.org) with this instance.
 // Run inside the aftersign container so the values come straight from OpenBao and are never printed:
 //
 //   docker exec <aftersign container> node /app/aftersign/bao-env.mjs --exec node /app/aftersign/provision-bridge.cjs

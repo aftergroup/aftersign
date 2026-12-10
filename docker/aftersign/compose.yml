@@ -1,4 +1,4 @@
-# AfterSign on Coolify (sv2). Secrets come from OpenBao via vault-provisioner (BAO_* env); nothing secret is set here.
+# Aftersign on Coolify (sv2). Secrets come from OpenBao via vault-provisioner (BAO_* env); nothing secret is set here.
 services:
   secrets-init:
     build:
@@ -86,7 +86,7 @@ services:
       - NEXT_PUBLIC_WEBAPP_URL=https://sign.aftergroup.org
       - NEXT_PRIVATE_INTERNAL_WEBAPP_URL=http://localhost:3000
       - NEXT_PRIVATE_SIGNING_TRANSPORT=local
-      - NEXT_PRIVATE_SIGNING_REASON=Signed with AfterSign
+      - NEXT_PRIVATE_SIGNING_REASON=Signed with Aftersign
       - NEXT_PUBLIC_SIGNING_CONTACT_INFO=https://sign.aftergroup.org
       - NEXT_PUBLIC_UPLOAD_TRANSPORT=${NEXT_PUBLIC_UPLOAD_TRANSPORT:-database}
       - NEXT_PRIVATE_UPLOAD_ENDPOINT=${NEXT_PRIVATE_UPLOAD_ENDPOINT:-}
@@ -99,7 +99,7 @@ services:
       - NEXT_PRIVATE_SMTP_PORT=${NEXT_PRIVATE_SMTP_PORT:-465}
       - NEXT_PRIVATE_SMTP_SECURE=${NEXT_PRIVATE_SMTP_SECURE:-true}
       - NEXT_PRIVATE_SMTP_USERNAME=sign@aftergroup.org
-      - NEXT_PRIVATE_SMTP_FROM_NAME=AfterSign
+      - NEXT_PRIVATE_SMTP_FROM_NAME=Aftersign
       - NEXT_PRIVATE_SMTP_FROM_ADDRESS=sign@aftergroup.org
       - NEXT_PUBLIC_DISABLE_SIGNUP=${NEXT_PUBLIC_DISABLE_SIGNUP:-false}
       - NEXT_PRIVATE_ALLOWED_SIGNUP_DOMAINS=${NEXT_PRIVATE_ALLOWED_SIGNUP_DOMAINS:-aftergroup.org,afterteam.com}
@@ -107,7 +107,7 @@ services:
       - NEXT_PRIVATE_OIDC_WELL_KNOWN=${NEXT_PRIVATE_OIDC_WELL_KNOWN:-https://auth.aftergroup.org/.well-known/openid-configuration}
       - NEXT_PRIVATE_OIDC_CLIENT_ID=${NEXT_PRIVATE_OIDC_CLIENT_ID:-fzchF8uY4uEJYotC8fAsGzFr1H5lM4dw}
       - NEXT_PRIVATE_OIDC_PUBLIC_CLIENT=${NEXT_PRIVATE_OIDC_PUBLIC_CLIENT:-true}
-      # AfterSign: Baserow access check (DB 212 Users) through aftersign-bridge; empty turns it off
+      # Aftersign: Baserow access check (DB 212 Users) through aftersign-bridge; empty turns it off
       - NEXT_PRIVATE_SIGNIN_ACCESS_URL=${NEXT_PRIVATE_SIGNIN_ACCESS_URL:-https://aftersign-mcp.aftergroup.org/access/signin}
       - NEXT_PRIVATE_OIDC_PROVIDER_LABEL=${NEXT_PRIVATE_OIDC_PROVIDER_LABEL:-After account}
       - DOCUMENSO_DISABLE_TELEMETRY=1
