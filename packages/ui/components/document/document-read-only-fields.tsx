@@ -10,6 +10,7 @@ import { Badge } from '@documenso/ui/primitives/badge';
 import { FRIENDLY_FIELD_TYPE } from '@documenso/ui/primitives/document-flow/types';
 import { ElementVisible } from '@documenso/ui/primitives/element-visible';
 import { PopoverHover } from '@documenso/ui/primitives/popover';
+import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 import type { DocumentMeta, Field } from '@prisma/client';
@@ -143,7 +144,9 @@ export const DocumentReadOnlyFields = ({
                     )}
 
                     <p className="text-center font-semibold">
-                      <span>{parseMessageDescriptor(_, FRIENDLY_FIELD_TYPE[field.type])} field</span>
+                      <span>
+                        <Trans>{parseMessageDescriptor(_, FRIENDLY_FIELD_TYPE[field.type])} field</Trans>
+                      </span>
                     </p>
 
                     <p className="mt-1 text-center text-muted-foreground text-xs">
@@ -153,7 +156,7 @@ export const DocumentReadOnlyFields = ({
                     <button
                       className="absolute top-0 right-0 my-1 p-2 focus:outline-none focus-visible:ring-0"
                       onClick={() => handleHideField(field.secondaryId)}
-                      title="Hide field"
+                      title={_(msg`Hide field`)}
                     >
                       <EyeOffIcon className="h-3 w-3" />
                     </button>

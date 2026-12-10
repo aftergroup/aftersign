@@ -2,7 +2,6 @@ import type { ORGANISATION_MEMBER_ROLE_MAP } from '@documenso/lib/constants/orga
 import type { Organisation, OrganisationGlobalSettings, Prisma } from '@prisma/client';
 import { DocumentVisibility, type OrganisationGroup, OrganisationMemberRole } from '@prisma/client';
 
-import { DEFAULT_DOCUMENT_DATE_FORMAT } from '../constants/date-formats';
 import { DEFAULT_ENVELOPE_EXPIRATION_PERIOD } from '../constants/envelope-expiration';
 import { DEFAULT_ENVELOPE_REMINDER_SETTINGS } from '../constants/envelope-reminder';
 import {
@@ -116,12 +115,16 @@ export const buildOrganisationWhereQuery = ({
   };
 };
 
+// Aftersign: dd.MM.yyyy HH:mm is one of the upstream VALID_DATE_FORMAT_VALUES.
+const AFTERSIGN_DEFAULT_DOCUMENT_DATE_FORMAT = 'dd.MM.yyyy HH:mm';
+
 export const generateDefaultOrganisationSettings = (): Omit<OrganisationGlobalSettings, 'id' | 'organisation'> => {
   return {
     documentVisibility: DocumentVisibility.EVERYONE,
-    documentLanguage: 'en',
+    // Aftersign: new organisations send in Bulgarian with the Bulgarian date order by default.
+    documentLanguage: 'bg',
     documentTimezone: null, // Null means local timezone.
-    documentDateFormat: DEFAULT_DOCUMENT_DATE_FORMAT,
+    documentDateFormat: AFTERSIGN_DEFAULT_DOCUMENT_DATE_FORMAT,
     delegateDocumentOwnership: false,
 
     includeSenderDetails: true,

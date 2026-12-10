@@ -1,3 +1,5 @@
+import { Trans } from '@lingui/react/macro';
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,15 +22,23 @@ export function SigningOrderConfirmation({ open, onOpenChange, onConfirm }: Sign
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Warning</AlertDialogTitle>
+          <AlertDialogTitle>
+            <Trans>Warning</Trans>
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            You have an assistant role on the signers list, removing the signing order will change the assistant role to
-            signer.
+            <Trans>
+              You have an assistant role on the signers list, removing the signing order will change the assistant role
+              to signer.
+            </Trans>
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={onConfirm}>Proceed</AlertDialogAction>
+          <AlertDialogCancel>
+            <Trans>Cancel</Trans>
+          </AlertDialogCancel>
+          <AlertDialogAction onClick={onConfirm}>
+            <Trans>Proceed</Trans>
+          </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

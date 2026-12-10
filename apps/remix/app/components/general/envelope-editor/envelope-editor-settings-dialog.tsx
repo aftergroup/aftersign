@@ -783,7 +783,7 @@ export const EnvelopeEditorSettingsDialog = ({ trigger, ...props }: EnvelopeEdit
                                       </SelectItem>
                                     ))}
 
-                                    <SelectItem value={'-1'}>Documenso</SelectItem>
+                                    <SelectItem value={'-1'}>Aftersign</SelectItem>
                                   </SelectContent>
                                 </Select>
                               </FormControl>

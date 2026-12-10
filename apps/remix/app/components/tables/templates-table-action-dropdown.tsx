@@ -61,7 +61,9 @@ export const TemplatesTableActionDropdown = ({
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="w-52" align="start" forceMount>
-        <DropdownMenuLabel>Action</DropdownMenuLabel>
+        <DropdownMenuLabel>
+          <Trans>Action</Trans>
+        </DropdownMenuLabel>
 
         <EnvelopeDownloadDialog
           envelopeId={row.envelopeId}

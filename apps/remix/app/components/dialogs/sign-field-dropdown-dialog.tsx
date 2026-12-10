@@ -29,7 +29,7 @@ export const SignFieldDropdownDialog = createCallable<SignFieldDropdownDialogPro
       >
         <CommandInput placeholder={t`Select an option`} />
         <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandEmpty>{t`No results found.`}</CommandEmpty>
           <CommandGroup heading={t`Options`}>
             {values.map((value, i) => (
               <CommandItem onSelect={() => call.end(value)} key={i} value={value}>
