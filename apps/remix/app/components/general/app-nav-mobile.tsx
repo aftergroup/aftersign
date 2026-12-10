@@ -124,9 +124,12 @@ export const AppNavMobile = ({ isMenuOpen, onMenuOpenChange }: AppNavMobileProps
           </div>
 
           <p className="text-muted-foreground text-sm">
-            Aftersign · Aftergroup
+            © {new Date().getFullYear()} Aftergroup · Aftersign
             <br />
-            <Trans>Built on Documenso (AGPL-3.0)</Trans>
+            {/* AGPL-3.0 §13: network users must be offered the source; kept here, out of the page footer. */}
+            <a href="https://github.com/aftergroup/aftersign" target="_blank" rel="noopener" className="text-xs">
+              <Trans>Built on Documenso (AGPL-3.0)</Trans>
+            </a>
           </p>
         </div>
       </SheetContent>
