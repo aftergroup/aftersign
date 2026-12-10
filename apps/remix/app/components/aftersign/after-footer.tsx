@@ -6,6 +6,8 @@ import {
 } from '@documenso/lib/constants/aftersign';
 import { Trans } from '@lingui/react/macro';
 
+import { AfterLanguageToggle } from './language-toggle';
+
 // The source link satisfies AGPL-3.0 §13 for users interacting with AfterSign over the network.
 export const AfterFooter = () => {
   return (
@@ -21,6 +23,8 @@ export const AfterFooter = () => {
         <a href={AFTERSIGN_SOURCE_URL} target="_blank" rel="noopener" className="hover:text-foreground">
           <Trans>Source code (AGPL-3.0)</Trans>
         </a>
+
+        <AfterLanguageToggle className="ml-auto" />
       </div>
     </footer>
   );

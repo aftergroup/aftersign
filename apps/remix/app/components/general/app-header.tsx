@@ -7,6 +7,7 @@ import { InboxIcon, MenuIcon, SearchIcon } from 'lucide-react';
 import { type HTMLAttributes, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
+import { AfterLanguageToggle } from '~/components/aftersign/language-toggle';
 import { BrandingLogo } from '~/components/general/branding-logo';
 
 import { AppCommandMenu } from './app-command-menu';
@@ -81,6 +82,8 @@ export const Header = ({ className, fullWidth = false, ...props }: HeaderProps) 
             )}
           </Link>
         </Button>
+
+        <AfterLanguageToggle className="hidden md:inline-flex" />
 
         <div className="md:ml-4">
           <OrgMenuSwitcher />

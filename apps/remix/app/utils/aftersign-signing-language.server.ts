@@ -10,6 +10,11 @@ const SIGNING_PATH = /^\/sign\/([A-Za-z0-9_-]{8,64})(?:\/|$)/;
 export const getSigningPageLanguage = async (
   request: Request,
 ): Promise<SupportedLanguageCodes | null> => {
+  // A language the visitor picked with the БГ / EN toggle wins.
+  if (/(?:^|;\s*)lang_chosen=/.test(request.headers.get('cookie') ?? '')) {
+    return null;
+  }
+
   const match = SIGNING_PATH.exec(new URL(request.url).pathname);
 
   if (!match) {

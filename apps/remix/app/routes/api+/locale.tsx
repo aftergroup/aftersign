@@ -1,7 +1,7 @@
 import { APP_I18N_OPTIONS } from '@documenso/lib/constants/i18n';
 import type { ActionFunctionArgs } from 'react-router';
 
-import { langCookie } from '~/storage/lang-cookie.server';
+import { langChosenCookie, langCookie } from '~/storage/lang-cookie.server';
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const formData = await request.formData();
@@ -11,8 +11,13 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     throw new Response('Unsupported language', { status: 400 });
   }
 
-  return new Response('OK', {
-    status: 200,
-    headers: { 'Set-Cookie': await langCookie.serialize(lang) },
-  });
+  const headers = new Headers();
+  headers.append('Set-Cookie', await langCookie.serialize(lang));
+
+  // AfterSign: a language picked by hand also wins over a document's language on signing pages.
+  if (formData.get('explicit') === '1') {
+    headers.append('Set-Cookie', await langChosenCookie.serialize('1'));
+  }
+
+  return new Response('OK', { status: 200, headers });
 };

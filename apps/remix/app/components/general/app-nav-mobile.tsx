@@ -6,7 +6,7 @@ import { canAccessOrganisationAnalytics, formatOrganisationAnalyticsPath } from 
 import { canExecuteTeamAction, formatAnalyticsPath } from '@documenso/lib/utils/teams';
 import { trpc } from '@documenso/trpc/react';
 import { Sheet, SheetContent } from '@documenso/ui/primitives/sheet';
-import { ThemeSwitcher } from '@documenso/ui/primitives/theme-switcher';
+import { AfterLanguageToggle } from '~/components/aftersign/language-toggle';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { ReadStatus } from '@prisma/client';
 import { useMemo } from 'react';
@@ -120,13 +120,13 @@ export const AppNavMobile = ({ isMenuOpen, onMenuOpenChange }: AppNavMobileProps
 
         <div className="mt-auto flex w-full flex-col space-y-4 self-end">
           <div className="w-fit">
-            <ThemeSwitcher />
+            <AfterLanguageToggle />
           </div>
 
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Documenso, Inc.
+            AfterSign · Aftergroup
             <br />
-            <Trans>All rights reserved.</Trans>
+            <Trans>Built on Documenso (AGPL-3.0)</Trans>
           </p>
         </div>
       </SheetContent>

@@ -16,6 +16,7 @@ import { match } from 'ts-pattern';
 
 import { EnvelopeDownloadDialog } from '~/components/dialogs/envelope-download-dialog';
 import { useEmbedSigningContext } from '~/components/embed/embed-signing-context';
+import { AfterLanguageToggle } from '~/components/aftersign/language-toggle';
 import { BrandingLogo } from '~/components/general/branding-logo';
 import { PublicLegalLinksDropdownMenuItems } from '~/components/general/public-legal-links';
 
@@ -74,11 +75,15 @@ export const EnvelopeSignerHeader = () => {
           <Plural one="1 Field Remaining" other="# Fields Remaining" value={recipientFieldsRemaining.length} />
         </p>
 
+        {!isEmbedSigning && <AfterLanguageToggle />}
+
         <EnvelopeSignerCompleteDialog />
       </div>
 
       {/* Mobile Actions button */}
-      <div className="flex-shrink-0 lg:hidden">
+      <div className="flex flex-shrink-0 items-center gap-2 lg:hidden">
+        {!isEmbedSigning && <AfterLanguageToggle />}
+
         <MobileDropdownMenu />
       </div>
     </nav>

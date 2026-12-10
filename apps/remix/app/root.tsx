@@ -22,7 +22,7 @@ import {
   useLoaderData,
   useMatches,
 } from 'react-router';
-import { PreventFlashOnWrongTheme, ThemeProvider, useTheme } from 'remix-themes';
+import { PreventFlashOnWrongTheme, Theme, ThemeProvider, useTheme } from 'remix-themes';
 import { nonceMiddleware } from '~/middleware/nonce';
 import type { Route } from './+types/root';
 import stylesheet from './app.css?url';
@@ -30,7 +30,6 @@ import { GenericErrorLayout } from './components/general/generic-error-layout';
 import { UserPreferencesProvider } from './providers/user-preferences';
 import { langCookie } from './storage/lang-cookie.server';
 import { getSigningPageLanguage } from './utils/aftersign-signing-language.server';
-import { themeSessionResolver } from './storage/theme-session.server';
 import { userPreferencesCookie } from './storage/user-preferences-cookie.server';
 import { appMetaTags } from './utils/meta';
 import { nonce, nonceContext } from './utils/nonce';
@@ -54,7 +53,6 @@ export const shouldRevalidate = () => false;
 export async function loader({ context, request }: Route.LoaderArgs) {
   const session = await getOptionalSession(request);
 
-  const { getTheme } = await themeSessionResolver(request);
 
   const cookieHeader = request.headers.get('cookie') ?? '';
 
@@ -80,7 +78,8 @@ export async function loader({ context, request }: Route.LoaderArgs) {
   return data(
     {
       lang,
-      theme: getTheme(),
+      // AfterSign: the Aftergroup brand is one black page, so the app always runs dark.
+      theme: Theme.DARK,
       disableAnimations,
       userPreferences,
       basePath: getBasePath(),

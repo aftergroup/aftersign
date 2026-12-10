@@ -12,6 +12,7 @@ module.exports = {
         sans: ['var(--font-sans)', ...fontFamily.sans],
         signature: ['var(--font-signature)'],
         noto: ['var(--font-noto)'],
+        display: ['var(--font-display)', 'var(--font-sans)', ...fontFamily.sans],
       },
       zIndex: {
         9999: '9999',
@@ -123,6 +124,10 @@ module.exports = {
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
       borderRadius: {
+        // AfterSign: the Aftergroup arch (rounded-t-arch*), the top of the hand-drawn A.
+        arch: '8px',
+        'arch-md': '18px',
+        'arch-lg': '44px',
         DEFAULT: 'calc(var(--radius) - 3px)',
         '2xl': 'calc(var(--radius) + 4px)',
         xl: 'calc(var(--radius) + 2px)',
