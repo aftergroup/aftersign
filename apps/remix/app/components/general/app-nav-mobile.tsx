@@ -124,7 +124,7 @@ export const AppNavMobile = ({ isMenuOpen, onMenuOpenChange }: AppNavMobileProps
           </div>
 
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Aftergroup · Aftersign
+            © {new Date().getFullYear()} Aftergroup Ltd. All rights reserved.
             <br />
             {/* AGPL-3.0 §13: network users must be offered the source; kept here, out of the page footer. */}
             <a href="https://github.com/aftergroup/aftersign" target="_blank" rel="noopener" className="text-xs">

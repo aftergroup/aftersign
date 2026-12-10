@@ -1,4 +1,4 @@
-import { AFTERSIGN_COMPANY, AFTERSIGN_COMPANY_URL, AFTERSIGN_NAME } from '@documenso/lib/constants/aftersign';
+import { AFTERSIGN_COMPANY, AFTERSIGN_COMPANY_URL } from '@documenso/lib/constants/aftersign';
 import { Trans } from '@lingui/react/macro';
 
 import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
@@ -20,10 +20,10 @@ export const AfterFooter = () => {
             className="inline-flex items-center gap-1.5 hover:text-foreground"
           >
             <BrandingLogoIcon className="h-3.5 w-3.5" aria-hidden="true" />
-            {AFTERSIGN_COMPANY}
+            {AFTERSIGN_COMPANY} Ltd.
           </a>
           <span>
-            · {AFTERSIGN_NAME}. <Trans>All rights reserved.</Trans>
+            <Trans>All rights reserved.</Trans>
           </span>
         </span>
 
