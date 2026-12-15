@@ -102,16 +102,11 @@ export default function ApiTokensPage() {
         title={<Trans>API Tokens</Trans>}
         subtitle={
           <Trans>
-            Create and manage API tokens. See our{' '}
-            <a
-              className="text-primary underline"
-              href={'https://docs.documenso.com/developers/public-api'}
-              target="_blank"
-              rel="noopener"
-            >
-              documentation
+            Create and manage API tokens. The{' '}
+            <a className="text-primary underline" href="/api/v2/openapi.json" target="_blank" rel="noopener">
+              API reference
             </a>{' '}
-            for more information.
+            lists every endpoint.
           </Trans>
         }
       >

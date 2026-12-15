@@ -1,3 +1,4 @@
+import { AFTERSIGN_CLAIM_FLAG_LABELS } from '@documenso/lib/constants/aftersign-claim-flags';
 import { IS_DOCUMENSO_CLOUD, NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import { SUBSCRIPTION_STATUS_MAP } from '@documenso/lib/constants/billing';
 import { AppError } from '@documenso/lib/errors/app-error';
@@ -925,7 +926,7 @@ const OrganisationAdminForm = ({ organisation, licenseFlags }: OrganisationAdmin
                             className="ml-2 flex flex-row items-center text-muted-foreground text-sm"
                             htmlFor={`flag-${key}`}
                           >
-                            {label}
+                            {AFTERSIGN_CLAIM_FLAG_LABELS[key] ? t(AFTERSIGN_CLAIM_FLAG_LABELS[key]) : label}
                             {isRestrictedFeature && ' ¹'}
                           </label>
                         </div>

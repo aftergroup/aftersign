@@ -1,4 +1,5 @@
 import { useUpdateSearchParams } from '@documenso/lib/client-only/hooks/use-update-search-params';
+import { AFTERSIGN_CLAIM_FLAG_LABELS } from '@documenso/lib/constants/aftersign-claim-flags';
 import type { TLicenseClaim } from '@documenso/lib/types/license';
 import { ZUrlSearchParamsSchema } from '@documenso/lib/types/search-params';
 import { SUBSCRIPTION_CLAIM_FEATURE_FLAGS } from '@documenso/lib/types/subscription';
@@ -101,7 +102,7 @@ export const AdminClaimsTable = ({ licenseFlags }: AdminClaimsTableProps) => {
           return (
             <ul className="list-disc space-y-1 text-muted-foreground text-xs">
               {flags.map(({ key, label }) => (
-                <li key={key}>{label}</li>
+                <li key={key}>{AFTERSIGN_CLAIM_FLAG_LABELS[key] ? t(AFTERSIGN_CLAIM_FLAG_LABELS[key]) : label}</li>
               ))}
             </ul>
           );

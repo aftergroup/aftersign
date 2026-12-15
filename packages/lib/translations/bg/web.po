@@ -597,7 +597,7 @@ msgstr "{maximumEnvelopeItemCount, plural, one {Не можете да качи�
 
 #: apps/remix/app/components/dialogs/email-transport-delete-dialog.tsx
 msgid "{organisationClaimCount, plural, one {# Organisation claim} other {# Organisation claims}}"
-msgstr "{organisationClaimCount, plural, one {# claim на организация} other {# claim-а на организации}}"
+msgstr "{organisationClaimCount, plural, one {# план на организация} other {# плана на организации}}"
 
 #: packages/ui/components/field/envelope-field-group-bar.tsx
 msgid "{position} of {count}"
@@ -672,7 +672,7 @@ msgstr "{signerName} отказа документа „{documentName}“."
 
 #: apps/remix/app/components/dialogs/email-transport-delete-dialog.tsx
 msgid "{subscriptionClaimCount, plural, one {# Subscription claim} other {# Subscription claims}}"
-msgstr "{subscriptionClaimCount, plural, one {# claim на абонамент} other {# claim-а на абонаменти}}"
+msgstr "{subscriptionClaimCount, plural, one {# абонаментен план} other {# абонаментни плана}}"
 
 #. placeholder {0}: _(actionVerb).toLowerCase()
 #: packages/email/template-components/template-document-invite.tsx
@@ -1960,7 +1960,7 @@ msgstr "всички са в списъка"
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisation-stats._index.tsx
 msgid "All claims"
-msgstr "Всички claims"
+msgstr "Всички планове"
 
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "All documents"
@@ -2580,7 +2580,7 @@ msgstr "Сигурни ли сте, че искате да завършите д
 
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "Are you sure you want to delete the following claim?"
-msgstr "Сигурни ли сте, че искате да изтриете този claim?"
+msgstr "Сигурни ли сте, че искате да изтриете този план?"
 
 #: apps/remix/app/components/dialogs/email-transport-delete-dialog.tsx
 msgid "Are you sure you want to delete the following transport?"
@@ -3368,7 +3368,7 @@ msgstr "Изберете как да се удостоверите:"
 
 #: apps/remix/app/components/tables/admin-organisation-stats-table.tsx
 msgid "Claim"
-msgstr "Claim"
+msgstr "План"
 
 #: apps/remix/app/components/general/claim-account.tsx
 msgid "Claim account"
@@ -3376,7 +3376,7 @@ msgstr "Създай профил"
 
 #: packages/lib/utils/settings-nav.ts
 msgid "Claims"
-msgstr "Claims"
+msgstr "Планове"
 
 #: apps/remix/app/components/general/filter-pill.tsx
 msgid "Clear"
@@ -4069,11 +4069,11 @@ msgstr "Създай като чакащ"
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Create claim"
-msgstr "Създай claim"
+msgstr "Създай план"
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Create Claim"
-msgstr "Създай claim"
+msgstr "Създай план"
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Create Direct Link"
@@ -4169,7 +4169,7 @@ msgstr "Създай абонамент"
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Create Subscription Claim"
-msgstr "Създай claim за абонамент"
+msgstr "Създай абонаментен план"
 
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
@@ -4688,7 +4688,7 @@ msgstr "Изтрий ключа за достъп"
 
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "Delete Subscription Claim"
-msgstr "Изтрий claim за абонамент"
+msgstr "Изтрий абонаментния план"
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
 msgid "Delete team"
@@ -6285,7 +6285,7 @@ msgstr "Въведете прозорец, напр. 5m"
 
 #: apps/remix/app/components/forms/subscription-claim-form.tsx
 msgid "Enter claim name"
-msgstr "Въведете име на claim"
+msgstr "Въведете име на плана"
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Enter custom document name"
@@ -6704,7 +6704,7 @@ msgstr "Папката не можа да бъде създадена"
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Failed to create subscription claim."
-msgstr "Claim за абонамент не можа да бъде създаден."
+msgstr "Абонаментният план не можа да бъде създаден."
 
 #: apps/remix/app/components/forms/support-ticket-form.tsx
 msgid "Failed to create support ticket"
@@ -6720,7 +6720,7 @@ msgstr "Папката не можа да бъде изтрита"
 
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "Failed to delete subscription claim."
-msgstr "Claim за абонамент не можа да бъде изтрит."
+msgstr "Абонаментният план не можа да бъде изтрит."
 
 #: apps/remix/app/components/dialogs/email-transport-delete-dialog.tsx
 msgid "Failed to delete transport."
@@ -6812,7 +6812,7 @@ msgstr "Получателят не можа да бъде обновен"
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Failed to update subscription claim."
-msgstr "Claim за абонамент не можа да бъде обновен."
+msgstr "Абонаментният план не можа да бъде обновен."
 
 #: apps/remix/app/routes/embed+/v1+/authoring+/template.edit.$id.tsx
 msgid "Failed to update template"
@@ -6957,7 +6957,7 @@ msgstr "Попълнете данните, за да създадете нов �
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Fill in the details to create a new subscription claim."
-msgstr "Попълнете данните, за да създадете нов claim за абонамент."
+msgstr "Попълнете данните, за да създадете нов абонаментен план."
 
 #: apps/remix/app/components/forms/editor/editor-content-shape-form.tsx
 msgid "Fill Opacity"
@@ -7068,7 +7068,7 @@ msgstr "За всеки получател въведете имейл (задъ
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "For example, if the claim has a new flag \"FLAG_1\" set to true, then this organisation will get that flag added."
-msgstr "Например, ако claim-ът има нов флаг „FLAG_1“ със стойност true, организацията също ще получи този флаг."
+msgstr "Например, ако планът има нов флаг „FLAG_1“ със стойност true, организацията също ще получи този флаг."
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Foreground"
@@ -7737,7 +7737,7 @@ msgstr "Наследено"
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Inherited subscription claim"
-msgstr "Наследен claim за абонамент"
+msgstr "Наследен абонаментен план"
 
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
 #: apps/remix/app/components/dialogs/sign-field-initials-dialog.tsx
@@ -8376,7 +8376,7 @@ msgstr "Управлявайте всички организации, с кои�
 
 #: apps/remix/app/routes/_authenticated+/admin+/claims.tsx
 msgid "Manage all subscription claims"
-msgstr "Управление на всички claims за абонаменти"
+msgstr "Управление на всички абонаментни планове"
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.$id._index.tsx
 msgid "Manage and view template"
@@ -8716,7 +8716,7 @@ msgstr "Променете данните на имейл транспорта."
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Modify the details of the subscription claim."
-msgstr "Променете данните на claim-а за абонамент."
+msgstr "Променете данните на абонаментния план."
 
 #: packages/lib/constants/admin-rules-translations.ts
 msgid "Monitor"
@@ -9088,7 +9088,7 @@ msgstr "Няма намерени групи"
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "No inherited claim"
-msgstr "Няма наследен claim"
+msgstr "Няма наследен план"
 
 #: apps/remix/app/components/general/admin-license-card.tsx
 msgid "No License Configured"
@@ -11580,7 +11580,7 @@ msgstr "Търсете и управлявайте всички потребит
 
 #: apps/remix/app/routes/_authenticated+/admin+/claims.tsx
 msgid "Search by claim ID or name"
-msgstr "Търсене по ID или име на claim"
+msgstr "Търсене по ID или име на план"
 
 #: apps/remix/app/components/tables/admin-tags-table.tsx
 msgid "Search by description, user or organisation"
@@ -12978,19 +12978,19 @@ msgstr "Абонамент"
 
 #: apps/remix/app/components/dialogs/claim-create-dialog.tsx
 msgid "Subscription claim created successfully."
-msgstr "Claim за абонамент е създаден."
+msgstr "Абонаментният план е създаден."
 
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "Subscription claim deleted successfully."
-msgstr "Claim за абонамент е изтрит."
+msgstr "Абонаментният план е изтрит."
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Subscription claim updated successfully."
-msgstr "Claim за абонамент е обновен."
+msgstr "Абонаментният план е обновен."
 
 #: apps/remix/app/routes/_authenticated+/admin+/claims.tsx
 msgid "Subscription Claims"
-msgstr "Claims за абонаменти"
+msgstr "Абонаментни планове"
 
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 msgid "Subscription invalid"
@@ -13114,7 +13114,7 @@ msgstr "Синхронизирай"
 
 #: apps/remix/app/components/dialogs/admin-organisation-sync-subscription-dialog.tsx
 msgid "Sync claims. This will overwrite the current claim with the one resolved from the Stripe subscription."
-msgstr "Синхронизирай claims. Текущият claim ще бъде заменен с този от абонамента в Stripe."
+msgstr "Синхронизирай плановете. Текущият план ще бъде заменен с този от абонамента в Stripe."
 
 #: apps/remix/app/components/tables/organisation-email-domains-table.tsx
 msgid "Sync Email Domains"
@@ -14250,7 +14250,7 @@ msgstr "Тази промяна е блокирана. Ако смятате, ч
 
 #: apps/remix/app/components/dialogs/claim-delete-dialog.tsx
 msgid "This claim is locked and cannot be deleted."
-msgstr "Този claim е заключен и не може да бъде изтрит."
+msgstr "Този план е заключен и не може да бъде изтрит."
 
 #: apps/remix/app/components/general/analytics/analytics-query-error.tsx
 msgid "This data could not be loaded."
@@ -14499,7 +14499,7 @@ msgstr "Така документът ще стигне до получател�
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "This is the claim that this organisation was initially created with. Any feature flag changes to this claim will be backported into this organisation."
-msgstr "Това е claim-ът, с който организацията е създадена. Промените във флаговете на този claim ще се пренасят и към организацията."
+msgstr "Това е планът, с който организацията е създадена. Промените във флаговете на този план ще се пренасят и към организацията."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "This is the required scopes you must set in your provider's settings"
@@ -14645,7 +14645,7 @@ msgstr "Абонаментът ще бъде преместен от „{sourceO
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "This will ONLY backport feature flags which are set to true, anything disabled in the initial claim will not be backported"
-msgstr "Пренасят се САМО флаговете със стойност true; изключеното в първоначалния claim не се пренася"
+msgstr "Пренасят се САМО флаговете със стойност true; изключеното в първоначалния план не се пренася"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains.$id.tsx
 msgid "This will remove all emails associated with this email domain"
@@ -15294,7 +15294,7 @@ msgstr "Обнови списъка"
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Update Claim"
-msgstr "Обнови claim"
+msgstr "Обнови плана"
 
 #: apps/remix/app/components/general/billing-plans.tsx
 msgid "Update current organisation"
@@ -15346,7 +15346,7 @@ msgstr "Смени ролята"
 
 #: apps/remix/app/components/dialogs/claim-update-dialog.tsx
 msgid "Update Subscription Claim"
-msgstr "Обнови claim за абонамент"
+msgstr "Обнови абонаментния план"
 
 #: apps/remix/app/components/dialogs/team-email-update-dialog.tsx
 #: apps/remix/app/components/dialogs/team-email-update-dialog.tsx
@@ -15609,7 +15609,7 @@ msgstr "Удостоверете се с ключ за достъп"
 
 #: apps/remix/app/components/tables/admin-email-transports-table.tsx
 msgid "Used by claims"
-msgstr "Използван от claims"
+msgstr "Използван от планове"
 
 #: apps/remix/app/components/tables/admin-document-logs-table.tsx
 #: apps/remix/app/components/tables/admin-rule-matches-table.tsx
@@ -17541,7 +17541,7 @@ msgstr "Ще ви пренасочим към входа и после обра�
 
 #: apps/remix/app/components/dialogs/admin-organisation-create-dialog.tsx
 msgid "You will need to configure any claims or subscription after creating this organisation"
-msgstr "След като създадете организацията, ще трябва да настроите claims или абонамент"
+msgstr "След като създадете организацията, ще трябва да настроите план или абонамент"
 
 #: apps/remix/app/components/forms/2fa/enable-authenticator-app-dialog.tsx
 msgid "You will now be required to enter a code from your authenticator app when signing in."
@@ -18125,3 +18125,93 @@ msgstr "Чакат другите"
 
 msgid "Finished"
 msgstr "Завършени"
+
+msgid "Unlimited documents"
+msgstr "Неограничен брой документи"
+
+msgid "Custom branding"
+msgstr "Собствено брандиране"
+
+msgid "Hide the \"Powered by\" line"
+msgstr "Скриване на реда „Powered by“"
+
+msgid "Email domains"
+msgstr "Имейл домейни"
+
+msgid "Embedded document editor"
+msgstr "Вграден редактор на документи"
+
+msgid "Embedded signing"
+msgstr "Вградено подписване"
+
+msgid "Embedded editor without our brand"
+msgstr "Вграден редактор без нашия бранд"
+
+msgid "Embedded signing without our brand"
+msgstr "Вградено подписване без нашия бранд"
+
+msgid "21 CFR Part 11"
+msgstr "21 CFR Part 11"
+
+msgid "HIPAA"
+msgstr "HIPAA"
+
+msgid "Authentication portal"
+msgstr "Портал за вход"
+
+msgid "Old document format"
+msgstr "Стар формат на документите"
+
+msgid "Signing reminders"
+msgstr "Напомняния за подписване"
+
+msgid "Signing with a qualified certificate (CSC)"
+msgstr "Подписване с квалифицирано удостоверение (CSC)"
+
+msgid "Turn off emails"
+msgstr "Изключване на имейлите"
+
+msgid "To be able to add members to a team, you must first add them to the organisation."
+msgstr "За да добавите членове в екип, първо ги добавете в организацията."
+
+msgid "Create and manage API tokens. The <0>API reference</0> lists every endpoint."
+msgstr "Създавайте и управлявайте API токени. В <0>описанието на API</0> са изброени всички заявки."
+
+msgid "Add signer by ЕИК"
+msgstr "Добавяне на подписващ по ЕИК"
+
+msgid "Enter the company's ЕИК to see who can sign for it according to the Commercial Register."
+msgstr "Въведете ЕИК на фирмата, за да видите кой я представлява според Търговския регистър."
+
+msgid "ЕИК, 9 or 13 digits"
+msgstr "ЕИК – 9 или 13 цифри"
+
+msgid "ЕИК"
+msgstr "ЕИК"
+
+msgid "ЕИК {0}"
+msgstr "ЕИК {0}"
+
+msgid "This is not a valid ЕИК. Check the digits and try again."
+msgstr "Този ЕИК не е валиден. Проверете цифрите и опитайте отново."
+
+msgid "No company with this ЕИК was found in the Commercial Register."
+msgstr "В Търговския регистър няма фирма с този ЕИК."
+
+msgid "The Commercial Register cannot be reached right now. Add the signer by hand or try again later."
+msgstr "В момента няма връзка с Търговския регистър. Добавете подписващия ръчно или опитайте по-късно."
+
+msgid "The register does not show this company as active. Check before you send."
+msgstr "Според регистъра фирмата не е действаща. Проверете, преди да изпратите."
+
+msgid "The register lists no representatives for this company. Add the signer by hand."
+msgstr "В регистъра няма вписани представляващи за тази фирма. Добавете подписващия ръчно."
+
+msgid "The register does not say here whether they sign together or separately. Add everyone who has to sign."
+msgstr "Тук не се вижда дали представляват фирмата заедно или поотделно. Добавете всички, които трябва да подпишат."
+
+msgid "The register has no email addresses. Type each signer's email after you add them."
+msgstr "В регистъра няма имейл адреси. Въведете имейла на всеки подписващ, след като го добавите."
+
+msgid "Added"
+msgstr "Добавено"

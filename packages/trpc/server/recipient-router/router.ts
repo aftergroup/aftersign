@@ -17,6 +17,7 @@ import { EnvelopeType } from '@prisma/client';
 import { ZGenericSuccessResponse, ZSuccessResponseSchema } from '../schema';
 import { authenticatedProcedure, procedure, router } from '../trpc';
 import { findRecipientSuggestionsRoute } from './find-recipient-suggestions';
+import { lookupCompanyRoute } from './lookup-company';
 import {
   ZCompleteDocumentWithTokenMutationSchema,
   ZCompleteDocumentWithTokenResponseSchema,
@@ -50,6 +51,10 @@ import {
 export const recipientRouter = router({
   suggestions: {
     find: findRecipientSuggestionsRoute,
+  },
+
+  company: {
+    lookup: lookupCompanyRoute,
   },
 
   /**

@@ -1,3 +1,4 @@
+import { AFTERSIGN_CLAIM_FLAG_LABELS } from '@documenso/lib/constants/aftersign-claim-flags';
 import type { TLicenseClaim } from '@documenso/lib/types/license';
 import { SUBSCRIPTION_CLAIM_FEATURE_FLAGS } from '@documenso/lib/types/subscription';
 import { trpc } from '@documenso/trpc/react';
@@ -264,7 +265,7 @@ export const SubscriptionClaimForm = ({
                               className="ml-2 flex flex-row items-center text-muted-foreground text-sm"
                               htmlFor={`flag-${key}`}
                             >
-                              {label}
+                              {AFTERSIGN_CLAIM_FLAG_LABELS[key] ? t(AFTERSIGN_CLAIM_FLAG_LABELS[key]) : label}
                               {isRestrictedFeature && ' ¹'}
                             </label>
                           </div>

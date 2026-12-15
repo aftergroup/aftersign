@@ -1,4 +1,5 @@
 import { useCopyToClipboard } from '@documenso/lib/client-only/hooks/use-copy-to-clipboard';
+import { AFTERSIGN_CLAIM_FLAG_LABELS } from '@documenso/lib/constants/aftersign-claim-flags';
 import type { TCachedLicense } from '@documenso/lib/types/license';
 import { SUBSCRIPTION_CLAIM_FEATURE_FLAGS } from '@documenso/lib/types/subscription';
 import { trpc } from '@documenso/trpc/react';
@@ -179,13 +180,13 @@ export const AdminLicenseCard = ({ licenseData }: AdminLicenseCardProps) => {
           <p className="mt-0.5 text-muted-foreground text-xs">
             {enabledFlags.length > 0 ? (
               enabledFlags
-                .map(
-                  ([flag]) =>
-                    SUBSCRIPTION_CLAIM_FEATURE_FLAGS[
-                      // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
-                      flag as keyof typeof SUBSCRIPTION_CLAIM_FEATURE_FLAGS
-                    ]?.label || flag,
-                )
+                .map(([flag]) => {
+                  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+                  const key = flag as keyof typeof SUBSCRIPTION_CLAIM_FEATURE_FLAGS;
+                  const label = AFTERSIGN_CLAIM_FLAG_LABELS[key];
+
+                  return label ? t(label) : SUBSCRIPTION_CLAIM_FEATURE_FLAGS[key]?.label || flag;
+                })
                 .join(', ')
             ) : (
               <Trans>No features enabled</Trans>

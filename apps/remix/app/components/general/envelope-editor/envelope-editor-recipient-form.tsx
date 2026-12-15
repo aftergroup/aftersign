@@ -24,12 +24,13 @@ import { useToast } from '@documenso/ui/primitives/use-toast';
 import { plural } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { DocumentSigningOrder, RecipientRole, SendStatus } from '@prisma/client';
-import { HelpCircleIcon, PlusIcon, SparklesIcon } from 'lucide-react';
+import { Building2Icon, HelpCircleIcon, PlusIcon, SparklesIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFieldArray, useWatch } from 'react-hook-form';
 import { useRevalidator, useSearchParams } from 'react-router';
 import { isDeepEqual } from 'remeda';
 
+import { CompanyLookupDialog } from '~/components/aftersign/company-lookup-dialog';
 import { AiFeaturesEnableDialog } from '~/components/dialogs/ai-features-enable-dialog';
 import { AiRecipientDetectionDialog } from '~/components/dialogs/ai-recipient-detection-dialog';
 import { useCurrentTeam } from '~/providers/team';
@@ -51,6 +52,7 @@ export const EnvelopeEditorRecipientForm = () => {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const [isAiEnableDialogOpen, setIsAiEnableDialogOpen] = useState(false);
+  const [isCompanyLookupOpen, setIsCompanyLookupOpen] = useState(false);
 
   // AI recipient detection dialog state
   const [isAiDialogOpen, setIsAiDialogOpen] = useState(() => searchParams.get('ai') === 'true');
@@ -187,6 +189,31 @@ export const EnvelopeEditorRecipientForm = () => {
     appendNormalizedSigner({
       formId: nanoid(12),
       name: '',
+      email: '',
+      role: RecipientRole.SIGNER,
+      actionAuth: [],
+      signingOrder: undefined,
+    });
+  };
+
+  // Aftersign: a representative picked from the Commercial Register. The register has no email, so only the
+  // name is filled, into the first empty row (made a signer) or a new one.
+  const onAddCompanySigner = (name: string) => {
+    if (emptySignerIndex !== -1) {
+      setValue(`signers.${emptySignerIndex}.role`, RecipientRole.SIGNER, {
+        shouldDirty: true,
+      });
+      setValue(`signers.${emptySignerIndex}.name`, name, {
+        shouldValidate: true,
+        shouldDirty: true,
+      });
+
+      return;
+    }
+
+    appendNormalizedSigner({
+      formId: nanoid(12),
+      name,
       email: '',
       role: RecipientRole.SIGNER,
       actionAuth: [],
@@ -411,6 +438,27 @@ export const EnvelopeEditorRecipientForm = () => {
             </Tooltip>
           )}
 
+          {!isEmbedded && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="outline"
+                  type="button"
+                  size="sm"
+                  disabled={isSubmitting}
+                  data-testid="company-lookup-open"
+                  onClick={() => setIsCompanyLookupOpen(true)}
+                >
+                  <Building2Icon className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <Trans>Add signer by ЕИК</Trans>
+              </TooltipContent>
+            </Tooltip>
+          )}
+
           {(!isEmbedded || hasCurrentEditorInfo) && (
             <Button
               variant="outline"
@@ -600,6 +648,16 @@ export const EnvelopeEditorRecipientForm = () => {
             onComplete={onAiDetectionComplete}
             envelopeId={envelope.id}
             teamId={envelope.teamId}
+          />
+        )}
+
+        {!isEmbedded && (
+          <CompanyLookupDialog
+            open={isCompanyLookupOpen}
+            onOpenChange={setIsCompanyLookupOpen}
+            existingNames={watchedSigners.map((signer) => signer.name ?? '')}
+            canAddMore={emptySignerIndex !== -1 || watchedSigners.length < remaining.recipients}
+            onAddSigner={onAddCompanySigner}
           />
         )}
 

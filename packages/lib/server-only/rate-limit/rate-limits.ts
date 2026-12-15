@@ -182,3 +182,10 @@ export const envelopeContentRateLimit = createRateLimit({
   max: 20,
   window: '1m',
 });
+
+// Aftersign: each new ЕИК spends one of the bridge's few daily Commercial Register calls, so keep it to a manual pace.
+export const companyLookupRateLimit = createRateLimit({
+  action: 'aftersign.company-lookup',
+  max: 6,
+  window: '1h',
+});
