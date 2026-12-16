@@ -10,6 +10,17 @@ const LANGS = [
   { code: 'en', label: 'EN', name: 'English' },
 ] as const;
 
+export const setAftersignLanguage = async (lang: string) => {
+  await dynamicActivate(lang);
+  document.documentElement.lang = lang;
+
+  const formData = new FormData();
+  formData.append('lang', lang);
+  formData.append('explicit', '1');
+
+  await fetch(formatPath('/api/locale'), { method: 'post', body: formData });
+};
+
 export const AfterLanguageToggle = ({ className }: { className?: string }) => {
   const { i18n } = useLingui();
   const current = i18n.locale === 'bg' ? 'bg' : 'en';
@@ -19,14 +30,7 @@ export const AfterLanguageToggle = ({ className }: { className?: string }) => {
       return;
     }
 
-    await dynamicActivate(lang);
-    document.documentElement.lang = lang;
-
-    const formData = new FormData();
-    formData.append('lang', lang);
-    formData.append('explicit', '1');
-
-    await fetch(formatPath('/api/locale'), { method: 'post', body: formData });
+    await setAftersignLanguage(lang);
   };
 
   return (
