@@ -52,8 +52,8 @@ export const LandingFooter = ({ copy, lang }: LandingFooterProps) => {
         [AFTERSIGN_SOURCE_URL, f.source],
       ],
     ],
-    [f.family, family.flatMap((x): [string, string][] => (x.url ? [[x.url, x.name]] : []))],
   ];
+  const products = family.flatMap((x): [string, string][] => (x.url ? [[x.url, x.name]] : []));
 
   return (
     <>
@@ -70,27 +70,15 @@ export const LandingFooter = ({ copy, lang }: LandingFooterProps) => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-10 md:grid-cols-4">
-            {columns.map(([title, links]) => (
-              <div key={title}>
-                <h2 className="mb-4 font-semibold text-sm" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
-                  {title}
-                </h2>
-                <ul className="grid gap-2">
-                  {links.map(([to, label]) => (
-                    <li key={to + label}>
-                      <a
-                        href={to}
-                        className="al-footlink"
-                        {...(to.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-                      >
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="grid gap-10 py-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+              {columns.map(([title, links]) => (
+                <FooterColumn key={title} title={title} links={links} />
+              ))}
+            </div>
+            <div className="border-white/15 border-t pt-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16">
+              <FooterColumn title={f.family} links={products} isSplit />
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-white border-y py-6">
@@ -146,6 +134,36 @@ export const LandingFooter = ({ copy, lang }: LandingFooterProps) => {
     </>
   );
 };
+
+const FooterColumn = ({
+  title,
+  links,
+  isSplit = false,
+}: {
+  title: string;
+  links: [string, string][];
+  isSplit?: boolean;
+}) => (
+  <div>
+    <h2 className="mb-4 font-semibold text-sm" style={{ fontFamily: 'inherit', letterSpacing: 0 }}>
+      {title}
+    </h2>
+    {/* The product family is long: two balanced columns keep the footer short. */}
+    <ul className={isSplit ? 'columns-2 gap-x-6 [&>li]:mb-2 [&>li]:break-inside-avoid' : 'grid gap-2'}>
+      {links.map(([to, label]) => (
+        <li key={to + label}>
+          <a
+            href={to}
+            className="al-footlink"
+            {...(to.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 const Marquee = ({ text }: { text: string }) => {
   const line = Array.from({ length: 6 }, (_, i) => (

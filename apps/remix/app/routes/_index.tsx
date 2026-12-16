@@ -3,7 +3,6 @@ import { getOptionalSession } from '@documenso/auth/server/lib/utils/get-session
 import {
   IS_GOOGLE_SSO_ENABLED,
   IS_MICROSOFT_SSO_ENABLED,
-  IS_OIDC_SSO_ENABLED,
   isSigninEnabledForProvider,
   OIDC_PROVIDER_LABEL,
 } from '@documenso/lib/constants/auth';
@@ -86,7 +85,8 @@ export async function loader({ request }: Route.LoaderArgs) {
     isEmailPasswordSigninEnabled: isSigninEnabledForProvider('email'),
     isGoogleSSOEnabled: IS_GOOGLE_SSO_ENABLED && isSigninEnabledForProvider('google'),
     isMicrosoftSSOEnabled: IS_MICROSOFT_SSO_ENABLED && isSigninEnabledForProvider('microsoft'),
-    isOIDCSSOEnabled: IS_OIDC_SSO_ENABLED && isSigninEnabledForProvider('oidc'),
+    // People sign in here with their email and password; other providers stay on /signin.
+    isOIDCSSOEnabled: false,
     oidcProviderLabel: OIDC_PROVIDER_LABEL,
   };
 }

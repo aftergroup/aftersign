@@ -1,13 +1,5 @@
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'framer-motion';
-import { ArrowDownIcon, ArrowRightIcon, CheckIcon } from 'lucide-react';
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { ArrowRightIcon } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 
@@ -59,19 +51,15 @@ export const LandingPage = ({ copy, lang, signIn }: LandingPageProps) => {
 const Hero = ({ copy, signIn }: { copy: LandingCopy; signIn: ReactNode }) => {
   const h = copy.hero;
   const words = [...h.title.map((w) => ({ w, accent: false })), ...h.accent.map((w) => ({ w, accent: true }))];
-  const glow = useGlowFollow();
 
   return (
-    <section className="relative isolate pt-10 pb-12 sm:pt-16 lg:pt-20 lg:pb-16" onPointerMove={glow.onPointerMove}>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <motion.div
-          className="al-stage-light absolute -inset-x-1/4 -top-1/4 bottom-0"
-          style={{ x: glow.x, y: glow.y }}
-        />
-        <div className="al-stage-grid absolute inset-0" />
-      </div>
+    <section className="relative isolate pt-14 pb-16 sm:pt-20 lg:pt-28 lg:pb-24">
+      <div
+        aria-hidden="true"
+        className="al-stage-light pointer-events-none absolute -inset-x-1/4 -top-1/3 bottom-0 -z-10 opacity-70"
+      />
 
-      <div className="al-container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-16">
+      <div className="al-container grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-24">
         <div className="text-center lg:text-left">
           <motion.p
             data-al-reveal
@@ -99,7 +87,7 @@ const Hero = ({ copy, signIn }: { copy: LandingCopy; signIn: ReactNode }) => {
                   >
                     {w}
                   </motion.span>
-                  {i < words.length - 1 ? ' ' : null}
+                  {i < words.length - 1 ? '\u00a0' : null}
                 </span>
               ))}
             </motion.span>
@@ -107,52 +95,19 @@ const Hero = ({ copy, signIn }: { copy: LandingCopy; signIn: ReactNode }) => {
 
           <motion.p
             data-al-reveal
-            className="al-lead mx-auto mt-6 max-w-[38rem] lg:mx-0"
+            className="al-lead mx-auto mt-6 max-w-[34rem] lg:mx-0"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.45 }}
           >
             {h.lead}
           </motion.p>
-
-          <motion.ul
-            className="mx-auto mt-8 grid w-fit gap-3 text-left text-sm text-white/80 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-x-6 lg:mx-0 lg:justify-start"
-            initial="hidden"
-            animate="shown"
-            variants={{ shown: { transition: { staggerChildren: 0.07, delayChildren: 0.6 } } }}
-          >
-            {h.facts.map((fact) => (
-              <motion.li
-                key={fact}
-                data-al-reveal
-                className="flex items-center gap-2"
-                variants={{ hidden: { opacity: 0, y: 8 }, shown: { opacity: 1, y: 0 } }}
-              >
-                <span className="grid size-5 place-items-center rounded-full bg-white/10 text-[#e79ec0]">
-                  <CheckIcon className="size-3" strokeWidth={2.5} aria-hidden="true" />
-                </span>
-                {fact}
-              </motion.li>
-            ))}
-          </motion.ul>
-
-          <motion.a
-            href="#how"
-            data-al-reveal
-            className="al-navlink mt-10 hidden items-center gap-2 lg:inline-flex"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-          >
-            <ArrowDownIcon className="size-4" aria-hidden="true" />
-            {h.scroll}
-          </motion.a>
         </div>
 
         <motion.div
           id="signin"
           data-al-reveal
-          className="al-card mx-auto w-full max-w-md scroll-mt-24 lg:max-w-none"
+          className="al-card mx-auto w-full max-w-sm scroll-mt-24 lg:max-w-none"
           initial={{ opacity: 0, y: 32, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ type: 'spring', visualDuration: 0.7, bounce: 0, delay: 0.25 }}
@@ -160,16 +115,14 @@ const Hero = ({ copy, signIn }: { copy: LandingCopy; signIn: ReactNode }) => {
           <h2 className="font-semibold text-2xl" style={{ fontFamily: 'inherit' }}>
             {copy.signin.title}
           </h2>
-          <p className="mt-2 text-sm text-white/65">{copy.signin.body}</p>
-          <hr className="-mx-7 my-5 border-white/10" />
-          {signIn}
-          <p className="mt-6 text-center text-sm text-white/60">
+          <p className="mt-2 text-sm text-white/60">{copy.signin.body}</p>
+          <div className="mt-6">{signIn}</div>
+          <p className="mt-6 border-white/10 border-t pt-5 text-center text-sm text-white/60">
             {copy.signin.noAccount}{' '}
             <Link to="/signup" className="text-[#e79ec0] underline-offset-4 hover:underline">
               {copy.signin.signup}
             </Link>
           </p>
-          <p className="mt-2 text-center text-white/40 text-xs">{copy.signin.note}</p>
         </motion.div>
       </div>
     </section>
@@ -468,27 +421,6 @@ const Reveal = ({ children, className }: { children: ReactNode; className?: stri
     {children}
   </motion.div>
 );
-
-// The hero light leans toward a mouse pointer. Touch and pens leave it where it is.
-const useGlowFollow = () => {
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const x = useSpring(rawX, { stiffness: 60, damping: 20 });
-  const y = useSpring(rawY, { stiffness: 60, damping: 20 });
-  const isStill = usePrefersReducedMotion();
-
-  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (isStill || e.pointerType !== 'mouse') {
-      return;
-    }
-
-    const box = e.currentTarget.getBoundingClientRect();
-    rawX.set(((e.clientX - box.left) / box.width - 0.5) * 80);
-    rawY.set(((e.clientY - box.top) / box.height - 0.5) * 50);
-  };
-
-  return { x, y, onPointerMove };
-};
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 

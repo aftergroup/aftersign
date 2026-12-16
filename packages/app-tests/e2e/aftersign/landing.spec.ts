@@ -17,9 +17,11 @@ test('[AFTERSIGN] signed-out root shows the Bulgarian landing page with the sign
 
   expect(response?.status()).toBe(200);
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Подписан договор още днес.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Подписани документи за минути.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Влезте в Aftersign' })).toBeVisible();
-  await expect(page.locator('#signin').getByLabel('Имейл')).toBeVisible();
+  const signIn = page.locator('#signin');
+  await expect(signIn.getByLabel('Имейл')).toBeVisible();
+  await expect(signIn.getByText(/After (account|акаунт)/i)).toHaveCount(0);
   await expect(page.getByTestId('landing-copyright')).toContainText('Афтъргруп ЕООД');
   await expect(page.getByTestId('landing-copyright')).toContainText('Всички права запазени.');
 });
@@ -32,11 +34,11 @@ test('[AFTERSIGN] landing switches to English from the flag menu', async ({ page
   await page.getByRole('button', { name: 'Език: Български' }).first().click();
   await page.getByRole('option', { name: 'English' }).click();
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Contract signed, today.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Documents signed in minutes.' })).toBeVisible();
   await expect(page.getByTestId('landing-copyright')).toContainText('Aftergroup Ltd.');
 
   await page.reload();
-  await expect(page.getByRole('heading', { level: 1, name: 'Contract signed, today.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Documents signed in minutes.' })).toBeVisible();
 });
 
 test('[AFTERSIGN] landing keeps the app screenshot flat under reduced motion', async ({ browser }) => {
