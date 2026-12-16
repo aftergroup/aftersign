@@ -1,6 +1,5 @@
 import { ArrowRightIcon, MenuIcon, XIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
 
 import type { LandingCopy, LandingLang } from './copy';
 import { sitePath } from './copy';
@@ -9,10 +8,11 @@ import { LandingLangSwitch } from './landing-lang-switch';
 type LandingHeaderProps = {
   copy: LandingCopy;
   lang: LandingLang;
+  onRequestAccess: () => void;
 };
 
 // The family header: logo left, menu, sign-in and language right; a drawer on phones.
-export const LandingHeader = ({ copy, lang }: LandingHeaderProps) => {
+export const LandingHeader = ({ copy, lang, onRequestAccess }: LandingHeaderProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
@@ -104,9 +104,13 @@ export const LandingHeader = ({ copy, lang }: LandingHeaderProps) => {
               <a href="#signin" className="al-navlink hidden sm:inline-flex">
                 {copy.nav.login}
               </a>
-              <Link to="/signup" className="al-btn al-btn-solid al-btn-s hidden sm:inline-flex">
+              <button
+                type="button"
+                onClick={onRequestAccess}
+                className="al-btn al-btn-solid al-btn-s hidden sm:inline-flex"
+              >
                 {copy.nav.signup}
-              </Link>
+              </button>
             </div>
             <LandingLangSwitch />
           </div>
@@ -142,9 +146,16 @@ export const LandingHeader = ({ copy, lang }: LandingHeaderProps) => {
             <a href="#signin" className="al-btn al-btn-outline al-btn-l mb-3 w-full">
               {copy.nav.login}
             </a>
-            <Link to="/signup" className="al-btn al-btn-solid al-btn-l w-full">
+            <button
+              type="button"
+              onClick={() => {
+                close();
+                onRequestAccess();
+              }}
+              className="al-btn al-btn-solid al-btn-l w-full"
+            >
               {copy.nav.signup}
-            </Link>
+            </button>
             <div className="mt-6 flex items-center justify-end border-white border-t pt-6">
               <LandingLangSwitch up />
             </div>

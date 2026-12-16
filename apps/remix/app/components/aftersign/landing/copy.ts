@@ -20,7 +20,7 @@ const bg = {
     security: 'Сигурност',
     product: 'За Aftersign',
     login: 'Вход',
-    signup: 'Регистрация',
+    signup: 'Заявете достъп',
     menu: 'Меню',
     close: 'Затвори',
     home: 'Начало',
@@ -37,8 +37,8 @@ const bg = {
   signin: {
     title: 'Влезте в Aftersign',
     body: 'Влезте с имейла и паролата си.',
-    noAccount: 'Нямате профил?',
-    signup: 'Регистрация',
+    noAccount: 'Нямате достъп?',
+    signup: 'Заявете достъп',
   },
   steps: {
     eyebrow: 'Как работи',
@@ -122,7 +122,7 @@ const en: LandingCopy = {
     security: 'Security',
     product: 'About Aftersign',
     login: 'Sign in',
-    signup: 'Sign up',
+    signup: 'Request access',
     menu: 'Menu',
     close: 'Close',
     home: 'Home',
@@ -139,8 +139,8 @@ const en: LandingCopy = {
   signin: {
     title: 'Sign in to Aftersign',
     body: 'Sign in with your email and password.',
-    noAccount: 'No account yet?',
-    signup: 'Sign up',
+    noAccount: 'No access yet?',
+    signup: 'Request access',
   },
   steps: {
     eyebrow: 'How it works',

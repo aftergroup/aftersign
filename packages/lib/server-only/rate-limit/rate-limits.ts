@@ -189,3 +189,11 @@ export const companyLookupRateLimit = createRateLimit({
   max: 6,
   window: '1h',
 });
+
+// Aftersign: the request-access form emails the Aftersign team.
+export const aftersignAccessRequestRateLimit = createRateLimit({
+  action: 'aftersign.request-access',
+  max: 3,
+  globalMax: 30,
+  window: '1h',
+});

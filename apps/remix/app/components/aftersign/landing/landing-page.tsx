@@ -1,10 +1,10 @@
 import { AnimatePresence, MotionConfig, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRightIcon } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Link } from 'react-router';
-
+import { RequestAccessDialog } from '~/components/aftersign/request-access-dialog';
 import type { LandingCopy, LandingLang } from './copy';
 import { shotSrc, sitePath } from './copy';
+
 import { LandingFooter } from './landing-footer';
 import { LandingHeader } from './landing-header';
 
@@ -19,6 +19,9 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 // Motion: one spring for UI, transforms only. Under reduced motion Motion drops transforms and keeps
 // the opacity fades, and the scroll-linked parts below are switched off by hand.
 export const LandingPage = ({ copy, lang, signIn }: LandingPageProps) => {
+  const [isRequestOpen, setIsRequestOpen] = useState(false);
+  const openRequestAccess = () => setIsRequestOpen(true);
+
   useEffect(() => {
     document.documentElement.dataset.alHydrated = '1';
 
@@ -34,23 +37,31 @@ export const LandingPage = ({ copy, lang, signIn }: LandingPageProps) => {
         <noscript>
           <style>{'[data-al-reveal]{opacity:1!important;transform:none!important}'}</style>
         </noscript>
-        <LandingHeader copy={copy} lang={lang} />
+        <LandingHeader copy={copy} lang={lang} onRequestAccess={openRequestAccess} />
         <main id="main">
-          <Hero copy={copy} signIn={signIn} />
+          <Hero copy={copy} signIn={signIn} onRequestAccess={openRequestAccess} />
           <Stage copy={copy} lang={lang} />
           <Steps copy={copy} lang={lang} />
           <Trust copy={copy} lang={lang} />
           <Closing copy={copy} lang={lang} />
         </main>
-        <LandingFooter copy={copy} lang={lang} />
+        <LandingFooter copy={copy} lang={lang} onRequestAccess={openRequestAccess} />
+        <RequestAccessDialog open={isRequestOpen} onOpenChange={setIsRequestOpen} source="landing" />
       </div>
     </MotionConfig>
   );
 };
 
-const Hero = ({ copy, signIn }: { copy: LandingCopy; signIn: ReactNode }) => {
+const Hero = ({
+  copy,
+  signIn,
+  onRequestAccess,
+}: {
+  copy: LandingCopy;
+  signIn: ReactNode;
+  onRequestAccess: () => void;
+}) => {
   const h = copy.hero;
-  const words = [...h.title.map((w) => ({ w, accent: false })), ...h.accent.map((w) => ({ w, accent: true }))];
 
   return (
     <section className="relative isolate pt-14 pb-16 sm:pt-20 lg:pt-28 lg:pb-24">
@@ -70,24 +81,28 @@ const Hero = ({ copy, signIn }: { copy: LandingCopy; signIn: ReactNode }) => {
             <span className="al-eyebrow">{h.eyebrow}</span>
           </motion.p>
 
-          <h1 className="al-display mt-6" aria-label={words.map((x) => x.w).join(' ')}>
+          <h1 className="al-display mt-6" aria-label={[...h.title, ...h.accent].join(' ')}>
             <motion.span
               aria-hidden="true"
               initial="hidden"
               animate="shown"
               variants={{ shown: { transition: { staggerChildren: 0.08, delayChildren: 0.12 } } }}
             >
-              {words.map(({ w, accent }, i) => (
-                <span key={`${w}-${i}`} className="al-word">
-                  <motion.span
-                    data-al-reveal
-                    className={accent ? 'al-gradient-text' : undefined}
-                    variants={{ hidden: { y: '105%', opacity: 0 }, shown: { y: '0%', opacity: 1 } }}
-                    transition={{ duration: 0.9, ease: EASE_OUT }}
-                  >
-                    {w}
-                  </motion.span>
-                  {i < words.length - 1 ? '\u00a0' : null}
+              {[h.title, h.accent].map((line, lineIndex) => (
+                <span key={line.join(' ')} className="al-line">
+                  {line.map((w, i) => (
+                    <span key={`${w}-${i}`} className="al-word">
+                      <motion.span
+                        data-al-reveal
+                        className={lineIndex === 1 ? 'al-gradient-text' : undefined}
+                        variants={{ hidden: { y: '105%', opacity: 0 }, shown: { y: '0%', opacity: 1 } }}
+                        transition={{ duration: 0.9, ease: EASE_OUT }}
+                      >
+                        {w}
+                      </motion.span>
+                      {i < line.length - 1 ? '\u00a0' : null}
+                    </span>
+                  ))}
                 </span>
               ))}
             </motion.span>
@@ -119,9 +134,13 @@ const Hero = ({ copy, signIn }: { copy: LandingCopy; signIn: ReactNode }) => {
           <div className="mt-6">{signIn}</div>
           <p className="mt-6 border-white/10 border-t pt-5 text-center text-sm text-white/60">
             {copy.signin.noAccount}{' '}
-            <Link to="/signup" className="text-[#e79ec0] underline-offset-4 hover:underline">
+            <button
+              type="button"
+              onClick={onRequestAccess}
+              className="text-[#e79ec0] underline-offset-4 hover:underline"
+            >
               {copy.signin.signup}
-            </Link>
+            </button>
           </p>
         </motion.div>
       </div>

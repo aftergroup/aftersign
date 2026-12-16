@@ -1,5 +1,4 @@
 import { AFTERSIGN_SOURCE_URL } from '@documenso/lib/constants/aftersign';
-import { Link } from 'react-router';
 
 import type { LandingCopy, LandingLang } from './copy';
 import { sitePath } from './copy';
@@ -17,11 +16,12 @@ const SOCIAL = [
 type LandingFooterProps = {
   copy: LandingCopy;
   lang: LandingLang;
+  onRequestAccess: () => void;
 };
 
 // The family footer, as on aftersign.aftergroup.org: slogan ribbon, logo and CTA, link columns,
 // "part of Aftergroup", then the company line.
-export const LandingFooter = ({ copy, lang }: LandingFooterProps) => {
+export const LandingFooter = ({ copy, lang, onRequestAccess }: LandingFooterProps) => {
   const f = copy.footer;
   const family = useFamilyProducts('family', ['aftersign']);
 
@@ -65,9 +65,9 @@ export const LandingFooter = ({ copy, lang }: LandingFooterProps) => {
               <LandingLogo copy={copy} className="w-fit" />
               <p className="mt-3 max-w-[38ch] text-sm text-white/70">{f.tagline}</p>
             </div>
-            <Link to="/signup" className="al-btn al-btn-outline al-btn-s">
+            <button type="button" onClick={onRequestAccess} className="al-btn al-btn-outline al-btn-s">
               {copy.nav.signup}
-            </Link>
+            </button>
           </div>
 
           <div className="grid gap-10 py-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-16">

@@ -18215,3 +18215,11 @@ msgstr "В регистъра няма имейл адреси. Въведете
 
 msgid "Added"
 msgstr "Добавено"
+
+#: apps/remix/app/routes/_unauthenticated+/signin.tsx
+msgid "No access yet?"
+msgstr "Нямате достъп?"
+
+#: apps/remix/app/routes/_unauthenticated+/signin.tsx
+msgid "Request access"
+msgstr "Заявете достъп"

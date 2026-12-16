@@ -21,18 +21,18 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
-import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
 import { Trans } from '@lingui/react/macro';
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import { Turnstile } from '@marsidev/react-turnstile';
 import type { ReactNode } from 'react';
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { FcGoogle } from 'react-icons/fc';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { z } from 'zod';
-
 import { AftersignBrandPanel } from '~/components/aftersign/brand-panel';
+import { RequestAccessDialog } from '~/components/aftersign/request-access-dialog';
+import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
 
 export const ZSignUpFormSchema = z
   .object({
@@ -95,6 +95,8 @@ export const SignUpForm = ({
   const turnstileRef = useRef<TurnstileInstance>(null);
 
   const hasSocialAuthEnabled = isGoogleSignupEnabled || isMicrosoftSignupEnabled || isOidcSignupEnabled;
+
+  const [deniedEmail, setDeniedEmail] = useState<string | null>(null);
 
   const form = useForm<TSignUpFormSchema>({
     values: {
@@ -160,6 +162,14 @@ export const SignUpForm = ({
       });
     } catch (err) {
       const error = AppError.parseError(err);
+
+      // Aftersign: an email that may not sign up gets the request-access form instead of an error.
+      if (error.code === 'SIGNUP_DISABLED') {
+        setDeniedEmail(email);
+        turnstileRef.current?.reset();
+
+        return;
+      }
 
       const errorMessage = SIGNUP_ERROR_MESSAGES[error.code] ?? SIGNUP_ERROR_MESSAGES.INVALID_REQUEST;
 
@@ -429,6 +439,17 @@ export const SignUpForm = ({
           </p>
         )}
       </div>
+
+      <RequestAccessDialog
+        open={deniedEmail !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setDeniedEmail(null);
+          }
+        }}
+        source="signup-denied"
+        initialEmail={deniedEmail ?? ''}
+      />
     </div>
   );
 };
