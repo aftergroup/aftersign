@@ -79,6 +79,23 @@ export const EnvelopeRedistributeDialog = ({
     formState: { isSubmitting },
   } = form;
 
+  /** The other recipients did get the email, so trying again must not email them twice. */
+  const keepUndeliveredSelected = async (attemptedIds: number[]) => {
+    const refreshed = await trpcUtils.envelope.get.fetch({ envelopeId: envelope.id }).catch(() => null);
+
+    if (!refreshed) {
+      setIsOpen(false);
+      return;
+    }
+
+    form.setValue(
+      'recipients',
+      refreshed.recipients
+        .filter((recipient) => attemptedIds.includes(recipient.id) && recipient.emailFailedAt !== null)
+        .map((recipient) => recipient.id),
+    );
+  };
+
   const onFormSubmit = async ({ recipients }: TEnvelopeRedistributeFormSchema) => {
     try {
       await redistributeEnvelope({ envelopeId: envelope.id, recipients });
@@ -122,6 +139,10 @@ export const EnvelopeRedistributeDialog = ({
         variant: 'destructive',
         duration: 7500,
       });
+
+      if (error.code === 'EMAIL_DELIVERY_FAILED') {
+        await keepUndeliveredSelected(recipients);
+      }
     } finally {
       // Whether each email was delivered shows on the document and in the documents list.
       void trpcUtils.envelope.get.invalidate({ envelopeId: envelope.id });

@@ -256,21 +256,35 @@ export const run = async ({ payload, io }: { payload: TProcessSigningReminderJob
       }),
     ]);
 
-    await emailTransport.sendMail({
-      to: {
-        name: recipient.name,
-        address: recipient.email,
-      },
-      from: senderEmail,
-      replyTo: replyToEmail,
-      subject: emailSubject,
-      html,
-      text,
-      headers: buildEnvelopeEmailHeaders({
-        userId: envelope.userId,
-        envelopeId: envelope.id,
-        teamId: envelope.teamId,
-      }),
+    try {
+      await emailTransport.sendMail({
+        to: {
+          name: recipient.name,
+          address: recipient.email,
+        },
+        from: senderEmail,
+        replyTo: replyToEmail,
+        subject: emailSubject,
+        html,
+        text,
+        headers: buildEnvelopeEmailHeaders({
+          userId: envelope.userId,
+          envelopeId: envelope.id,
+          teamId: envelope.teamId,
+        }),
+      });
+    } catch (err) {
+      await prisma.recipient.updateMany({
+        where: { id: recipient.id },
+        data: { emailFailedAt: new Date() },
+      });
+
+      throw err;
+    }
+
+    await prisma.recipient.updateMany({
+      where: { id: recipient.id, emailFailedAt: { not: null } },
+      data: { emailFailedAt: null },
     });
 
     await prisma.documentAuditLog.create({

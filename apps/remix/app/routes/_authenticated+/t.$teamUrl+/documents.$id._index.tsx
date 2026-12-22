@@ -50,9 +50,7 @@ const EMAIL_RESULT_MAX_FETCHES = 6;
 const isAwaitingEmailResult = (envelope: TEnvelope) =>
   envelope.status === DocumentStatus.PENDING &&
   envelope.documentMeta.distributionMethod === DocumentDistributionMethod.EMAIL &&
-  envelope.recipients.some(
-    (recipient) => recipient.sendStatus === SendStatus.NOT_SENT && recipient.emailFailedAt === null,
-  );
+  envelope.recipients.some((recipient) => recipient.sendStatus === SendStatus.NOT_SENT);
 
 export default function DocumentPage({ params }: Route.ComponentProps) {
   const { t } = useLingui();
@@ -71,7 +69,7 @@ export default function DocumentPage({ params }: Route.ComponentProps) {
     {
       ...DO_NOT_INVALIDATE_QUERY_ON_MUTATION,
       // The emails go out in the background, right after the sender lands here. Look again for a
-      // moment, so that a refused address shows without a reload.
+      // moment, so that a refused address, or a retry that got through, shows without a reload.
       refetchInterval: ({ state }) =>
         state.dataUpdateCount < EMAIL_RESULT_MAX_FETCHES && state.data && isAwaitingEmailResult(state.data)
           ? EMAIL_RESULT_REFETCH_INTERVAL_MS

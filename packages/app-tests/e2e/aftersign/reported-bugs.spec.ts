@@ -134,3 +134,65 @@ test('[AFTERSIGN]: dates and sign-in errors are Bulgarian on Bulgarian pages', a
     /\d{1,2} [а-я]+ \d{4}/,
   );
 });
+
+test('[AFTERSIGN]: a refused address stays flagged until it changes or the document is opened', async ({ page }) => {
+  const { user, team } = await seedUser();
+  const document = await seedPendingDocument(user, team.id, ['one@documenso.com', 'two@documenso.com']);
+  const [one, two] = document.recipients;
+
+  // The seed fills in a field, and a recipient who did that can't be edited.
+  await prisma.field.updateMany({ where: { envelopeId: document.id }, data: { inserted: false } });
+
+  const getFailedIds = async () => {
+    const failed = await prisma.recipient.findMany({
+      where: { envelopeId: document.id, emailFailedAt: { not: null } },
+      orderBy: { id: 'asc' },
+    });
+
+    return failed.map((recipient) => recipient.id);
+  };
+
+  const flagAll = async () =>
+    prisma.recipient.updateMany({ where: { envelopeId: document.id }, data: { emailFailedAt: new Date() } });
+
+  const post = async (path: string, json: unknown) => {
+    const response = await page.request.post(`${NEXT_PUBLIC_WEBAPP_URL()}/api/trpc/${path}`, {
+      headers: { origin: NEXT_PUBLIC_WEBAPP_URL(), 'x-team-id': String(team.id) },
+      data: { json },
+    });
+
+    expect(response.status(), await response.text()).toBe(200);
+  };
+
+  await apiSignin({ page, email: user.email });
+
+  // Both ways to save recipients: a new name keeps the flag and a new address clears it.
+  await flagAll();
+  await post('envelope.recipient.updateMany', {
+    envelopeId: document.id,
+    data: [
+      { id: one.id, name: 'New name' },
+      { id: two.id, email: 'corrected@documenso.com' },
+    ],
+  });
+  expect(await getFailedIds()).toEqual([one.id]);
+
+  await flagAll();
+  await post('envelope.recipient.set', {
+    envelopeId: document.id,
+    envelopeType: 'DOCUMENT',
+    recipients: [
+      { id: one.id, name: 'Newer name', email: one.email, role: one.role },
+      { id: two.id, name: two.name, email: 'corrected-again@documenso.com', role: two.role },
+    ],
+  });
+  expect(await getFailedIds()).toEqual([one.id]);
+
+  // Someone who opened the document before can still be flagged, until they open it again.
+  await prisma.recipient.update({ where: { id: one.id }, data: { readStatus: ReadStatus.OPENED } });
+  await page.goto(`${NEXT_PUBLIC_WEBAPP_URL()}/t/${team.url}/documents/${document.id}`);
+  await expect(page.getByText('Email not delivered').first()).toBeVisible();
+
+  await page.goto(`${NEXT_PUBLIC_WEBAPP_URL()}/sign/${one.token}`);
+  await expect.poll(getFailedIds).toEqual([]);
+});

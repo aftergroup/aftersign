@@ -191,7 +191,10 @@ export const updateEnvelopeRecipients = async ({
             signingOrder: mergedRecipient.signingOrder,
             envelopeId: envelope.id,
             sendStatus: mergedRecipient.role === RecipientRole.CC ? SendStatus.SENT : SendStatus.NOT_SENT,
-            emailFailedAt: null,
+            // A refused address stays refused until it is changed or an email gets through.
+            ...(originalRecipient.email.toLowerCase() !== mergedRecipient.email.toLowerCase()
+              ? { emailFailedAt: null }
+              : {}),
             signingStatus: mergedRecipient.role === RecipientRole.CC ? SigningStatus.SIGNED : SigningStatus.NOT_SIGNED,
             authOptions,
           },

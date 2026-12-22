@@ -1,4 +1,4 @@
-import { ReadStatus, RecipientRole, SigningStatus } from '@prisma/client';
+import { RecipientRole, SigningStatus } from '@prisma/client';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -125,7 +125,6 @@ describe('isRecipientEmailUndelivered', () => {
   const recipient = {
     emailFailedAt: new Date(),
     signingStatus: SigningStatus.NOT_SIGNED,
-    readStatus: ReadStatus.NOT_OPENED,
   };
 
   it('is true after a refused email', () => {
@@ -136,8 +135,7 @@ describe('isRecipientEmailUndelivered', () => {
     expect(isRecipientEmailUndelivered({ ...recipient, emailFailedAt: null })).toBe(false);
   });
 
-  it('is false once the recipient opened or signed the document anyway', () => {
-    expect(isRecipientEmailUndelivered({ ...recipient, readStatus: ReadStatus.OPENED })).toBe(false);
+  it('is false once the recipient signed the document anyway', () => {
     expect(isRecipientEmailUndelivered({ ...recipient, signingStatus: SigningStatus.SIGNED })).toBe(false);
   });
 });
