@@ -8,7 +8,8 @@ import { Button } from '@documenso/ui/primitives/button';
 import { msg } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { Link, Outlet } from 'react-router';
-
+import { AfterFooter } from '~/components/aftersign/after-footer';
+import { SubscriptionStoppedBanner } from '~/components/aftersign/subscription-stopped-banner';
 import { AppBanner } from '~/components/general/app-banner';
 import { Header } from '~/components/general/app-header';
 import { GenericErrorLayout } from '~/components/general/generic-error-layout';
@@ -17,9 +18,7 @@ import { OrganisationQuotaBanner } from '~/components/general/organisations/orga
 import { VerifyEmailBanner } from '~/components/general/verify-email-banner';
 import { authenticatedMiddleware } from '~/middleware/authenticated';
 import { TeamProvider } from '~/providers/team';
-
 import type { Route } from './+types/_layout';
-import { AfterFooter } from '~/components/aftersign/after-footer';
 
 /**
  * Don't revalidate (run the loader on sequential navigations)
@@ -110,6 +109,8 @@ export default function Layout({ loaderData, params, matches }: Route.ComponentP
     <OrganisationProvider organisation={currentOrganisation}>
       <TeamProvider team={currentTeam || null}>
         <div className={cn({ 'md:flex md:h-dvh md:flex-col md:overflow-hidden': layoutMode === 'settings' })}>
+          <SubscriptionStoppedBanner isStopped={(currentTeam ?? currentOrganisation)?.isStopped ?? false} />
+
           <OrganisationBillingBanner />
 
           <OrganisationQuotaBanner />

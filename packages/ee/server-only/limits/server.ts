@@ -1,4 +1,5 @@
 import { IS_BILLING_ENABLED } from '@documenso/lib/constants/app';
+import { isStopped } from '@documenso/lib/server-only/aftersign/customer-access';
 import { INTERNAL_CLAIM_ID } from '@documenso/lib/types/subscription';
 import { isOrganisationPendingPayment } from '@documenso/lib/utils/billing';
 import { prisma } from '@documenso/prisma';
@@ -31,6 +32,11 @@ export const getServerLimits = async ({ userId, teamId }: GetServerLimitsOptions
     include: {
       subscription: true,
       organisationClaim: true,
+      aftersignCustomer: {
+        include: {
+          setups: true,
+        },
+      },
     },
   });
 
@@ -48,6 +54,14 @@ export const getServerLimits = async ({ userId, teamId }: GetServerLimitsOptions
     maximumEnvelopeContentCount: organisation.organisationClaim.envelopeContentCount,
     maximumEnvelopeContentImageCount: organisation.organisationClaim.envelopeContentImageCount,
   };
+
+  if (organisation.aftersignCustomer && isStopped(organisation.aftersignCustomer.setups, teamId)) {
+    return {
+      quota: INACTIVE_PLAN_LIMITS,
+      remaining: INACTIVE_PLAN_LIMITS,
+      ...baseValues,
+    };
+  }
 
   if (!IS_BILLING_ENABLED()) {
     return {

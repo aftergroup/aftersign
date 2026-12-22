@@ -29,21 +29,22 @@ export default function OrganisationSettingsGeneral() {
         <OrganisationUpdateForm />
       </div>
 
-      {canExecuteOrganisationAction('DELETE_ORGANISATION', organisation.currentOrganisationRole) && (
-        <Alert className="flex flex-col justify-between p-6 sm:flex-row sm:items-center" variant="neutral">
-          <div className="mb-4 sm:mb-0">
-            <AlertTitle>
-              <Trans>Delete organisation</Trans>
-            </AlertTitle>
+      {!organisation.isCustomer &&
+        canExecuteOrganisationAction('DELETE_ORGANISATION', organisation.currentOrganisationRole) && (
+          <Alert className="flex flex-col justify-between p-6 sm:flex-row sm:items-center" variant="neutral">
+            <div className="mb-4 sm:mb-0">
+              <AlertTitle>
+                <Trans>Delete organisation</Trans>
+              </AlertTitle>
 
-            <AlertDescription className="mr-2">
-              <Trans>This organisation, and any associated data will be permanently deleted.</Trans>
-            </AlertDescription>
-          </div>
+              <AlertDescription className="mr-2">
+                <Trans>This organisation, and any associated data will be permanently deleted.</Trans>
+              </AlertDescription>
+            </div>
 
-          <OrganisationDeleteDialog />
-        </Alert>
-      )}
+            <OrganisationDeleteDialog />
+          </Alert>
+        )}
     </div>
   );
 }

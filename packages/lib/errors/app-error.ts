@@ -53,6 +53,9 @@ export enum AppErrorCode {
    */
   SENDER_DISABLED = 'SENDER_DISABLED',
 
+  /** A change by a customer whose subscription is stopped. They can still read everything. */
+  SETUP_STOPPED = 'SETUP_STOPPED',
+
   /**
    * A completion request was made for a recipient that has already signed.
    * Thrown for retried, stale or concurrent duplicate submissions so callers
@@ -135,6 +138,7 @@ export const genericErrorCodeToTrpcErrorCodeMap: Record<string, { code: string; 
   [AppErrorCode.ENVELOPE_LEGACY]: { code: 'BAD_REQUEST', status: 400 },
   [AppErrorCode.ENVELOPE_TSP_LOCKED]: { code: 'BAD_REQUEST', status: 400 },
   [AppErrorCode.SENDER_DISABLED]: { code: 'FORBIDDEN', status: 403 },
+  [AppErrorCode.SETUP_STOPPED]: { code: 'FORBIDDEN', status: 403 },
   [AppErrorCode.MISSING_SIGNATURE_FIELD]: { code: 'BAD_REQUEST', status: 400 },
   [AppErrorCode.RECIPIENT_HAS_UNSIGNED_FIELDS]: { code: 'BAD_REQUEST', status: 400 },
   [AppErrorCode.RECIPIENT_OUT_OF_TURN]: { code: 'BAD_REQUEST', status: 400 },
@@ -357,7 +361,13 @@ export class AppError extends Error {
         () => 400 as const,
       )
       .with(AppErrorCode.UNAUTHORIZED, () => 401 as const)
-      .with(AppErrorCode.FORBIDDEN, AppErrorCode.SENDER_DISABLED, AppErrorCode.CSC_UNLICENSED, () => 403 as const)
+      .with(
+        AppErrorCode.FORBIDDEN,
+        AppErrorCode.SENDER_DISABLED,
+        AppErrorCode.SETUP_STOPPED,
+        AppErrorCode.CSC_UNLICENSED,
+        () => 403 as const,
+      )
       .with(AppErrorCode.NOT_FOUND, () => 404 as const)
       .with(AppErrorCode.NOT_IMPLEMENTED, () => 501 as const)
       .otherwise(() => 500 as const);

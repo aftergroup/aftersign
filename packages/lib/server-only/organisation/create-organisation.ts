@@ -17,10 +17,19 @@ type CreateOrganisationOptions = {
   type: OrganisationType;
   url?: string;
   customerId?: string;
+  aftersignCustomerId?: number;
   claim: Omit<SubscriptionClaim, 'createdAt' | 'updatedAt'>;
 };
 
-export const createOrganisation = async ({ name, url, type, userId, customerId, claim }: CreateOrganisationOptions) => {
+export const createOrganisation = async ({
+  name,
+  url,
+  type,
+  userId,
+  customerId,
+  aftersignCustomerId,
+  claim,
+}: CreateOrganisationOptions) => {
   let customerIdToUse = customerId;
 
   if (!customerId && IS_BILLING_ENABLED()) {
@@ -95,6 +104,13 @@ export const createOrganisation = async ({ name, url, type, userId, customerId, 
             })),
           },
           customerId: customerIdToUse,
+          aftersignCustomer: aftersignCustomerId
+            ? {
+                create: {
+                  id: aftersignCustomerId,
+                },
+              }
+            : undefined,
         },
         include: {
           groups: true,

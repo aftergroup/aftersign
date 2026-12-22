@@ -10,6 +10,7 @@ import { IS_BILLING_ENABLED } from '../../constants/app';
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { jobs } from '../../jobs/client';
 import { generateDatabaseId } from '../../universal/id';
+import { isStopped, withSeats } from '../aftersign/customer-access';
 import { findUserByProvidedEmail } from '../user/find-user-by-provided-email';
 
 export type AcceptOrganisationInvitationOptions = {
@@ -30,6 +31,11 @@ export const acceptOrganisationInvitation = async ({ token }: AcceptOrganisation
           groups: true,
           organisationClaim: true,
           subscription: true,
+          aftersignCustomer: {
+            include: {
+              setups: true,
+            },
+          },
           members: {
             select: {
               id: true,
@@ -69,6 +75,12 @@ export const acceptOrganisationInvitation = async ({ token }: AcceptOrganisation
     return;
   }
 
+  if (organisation.aftersignCustomer && isStopped(organisation.aftersignCustomer.setups)) {
+    throw new AppError('SUBSCRIPTION_INACTIVE', {
+      message: 'The organisation subscription is inactive',
+    });
+  }
+
   const newMemberCount = organisation.members.length + 1;
 
   // Billing occurs when a user accepts an invite.
@@ -98,12 +110,14 @@ export const acceptOrganisationInvitation = async ({ token }: AcceptOrganisation
   }
 
   // Todo: Logging
-  await addUserToOrganisation({
-    userId: user.id,
-    organisationId: organisation.id,
-    organisationGroups: organisation.groups,
-    organisationMemberRole: organisationMemberInvite.organisationRole,
-  });
+  await withSeats(organisation.id, { adding: 1, countInvites: false }, async () =>
+    addUserToOrganisation({
+      userId: user.id,
+      organisationId: organisation.id,
+      organisationGroups: organisation.groups,
+      organisationMemberRole: organisationMemberInvite.organisationRole,
+    }),
+  );
 
   await prisma.organisationMemberInvite.update({
     where: {

@@ -1,3 +1,4 @@
+import { isStopped } from '@documenso/lib/server-only/aftersign/customer-access';
 import { getHighestOrganisationRoleInGroup } from '@documenso/lib/utils/organisations';
 import { buildTeamWhereQuery, extractDerivedTeamSettings, getHighestTeamRoleInGroup } from '@documenso/lib/utils/teams';
 import { prisma } from '@documenso/prisma';
@@ -32,6 +33,11 @@ export const getOrganisationSession = async ({
       organisationClaim: true,
       organisationGlobalSettings: true,
       subscription: true,
+      aftersignCustomer: {
+        include: {
+          setups: true,
+        },
+      },
       groups: {
         where: {
           organisationGroupMembers: {
@@ -70,15 +76,19 @@ export const getOrganisationSession = async ({
   });
 
   return organisations.map((organisation) => {
-    const { organisationGlobalSettings } = organisation;
+    const { organisationGlobalSettings, aftersignCustomer, ...rest } = organisation;
 
     return {
-      ...organisation,
+      ...rest,
+      organisationGlobalSettings,
+      isCustomer: aftersignCustomer !== null,
+      isStopped: aftersignCustomer !== null && isStopped(aftersignCustomer.setups),
       teams: organisation.teams.map((team) => {
         const derivedSettings = extractDerivedTeamSettings(organisationGlobalSettings, team.teamGlobalSettings);
 
         return {
           ...team,
+          isStopped: aftersignCustomer !== null && isStopped(aftersignCustomer.setups, team.id),
           currentTeamRole: getHighestTeamRoleInGroup(team.teamGroups),
           preferences: {
             aiFeaturesEnabled: derivedSettings.aiFeaturesEnabled,

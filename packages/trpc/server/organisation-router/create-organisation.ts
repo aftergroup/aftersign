@@ -3,6 +3,7 @@ import { createCheckoutSession } from '@documenso/ee/server-only/stripe/create-c
 import { createCustomer } from '@documenso/ee/server-only/stripe/create-customer';
 import { IS_BILLING_ENABLED, NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import { mayCreateOrganisation } from '@documenso/lib/server-only/aftersign/customer-access';
 import { createOrganisation } from '@documenso/lib/server-only/organisation/create-organisation';
 import { getSubscriptionClaim } from '@documenso/lib/server-only/subscription/get-subscription-claim';
 import { INTERNAL_CLAIM_ID } from '@documenso/lib/types/subscription';
@@ -24,6 +25,12 @@ export const createOrganisationRoute = authenticatedProcedure
         priceId,
       },
     });
+
+    if (!(await mayCreateOrganisation(user.id))) {
+      throw new AppError(AppErrorCode.FORBIDDEN, {
+        message: 'New organisations are added through the customer portal.',
+      });
+    }
 
     // Check if user can create a free organiastion.
     if (IS_BILLING_ENABLED() && !priceId) {

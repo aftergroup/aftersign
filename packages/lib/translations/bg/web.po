@@ -18215,3 +18215,24 @@ msgstr "В регистъра няма имейл адреси. Въведете
 
 msgid "Added"
 msgstr "Добавено"
+
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+msgid "Add seats to your subscription, or remove a member or an invitation first."
+msgstr "Добавете работни места към абонамента си или първо премахнете член или покана."
+
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+msgid "All seats are taken"
+msgstr "Всички работни места са заети"
+
+#: apps/remix/app/components/aftersign/subscription-stopped-banner.tsx
+msgid "The subscription is stopped. You can open and download your documents, but not change anything."
+msgstr "Абонаментът е спрян. Можете да отваряте и изтегляте документите си, но не и да променяте нещо."
+
+#: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
+msgid "To accept this invitation, sign in with an After account that uses {email}."
+msgstr "За да приемете поканата, влезте с After акаунт с имейл {email}."
+
+#: apps/remix/app/components/general/document/document-upload-button-legacy.tsx
+#: apps/remix/app/components/general/envelope/envelope-upload-button.tsx
+msgid "The subscription is stopped"
+msgstr "Абонаментът е спрян"

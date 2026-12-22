@@ -3,6 +3,7 @@ import { useCurrentOrganisation } from '@documenso/lib/client-only/providers/org
 import { IS_BILLING_ENABLED, SUPPORT_EMAIL } from '@documenso/lib/constants/app';
 import { ORGANISATION_MEMBER_ROLE_HIERARCHY } from '@documenso/lib/constants/organisations';
 import { ORGANISATION_MEMBER_ROLE_MAP } from '@documenso/lib/constants/organisations-translations';
+import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { INTERNAL_CLAIM_ID } from '@documenso/lib/types/subscription';
 import { zEmail } from '@documenso/lib/utils/zod';
 import { trpc } from '@documenso/trpc/react';
@@ -143,7 +144,17 @@ export const OrganisationMemberInviteDialog = ({ trigger, ...props }: Organisati
       });
 
       setOpen(false);
-    } catch {
+    } catch (err) {
+      if (AppError.parseError(err).code === AppErrorCode.LIMIT_EXCEEDED) {
+        toast({
+          title: _(msg`All seats are taken`),
+          description: _(msg`Add seats to your subscription, or remove a member or an invitation first.`),
+          variant: 'destructive',
+        });
+
+        return;
+      }
+
       toast({
         title: _(msg`An unknown error occurred`),
         description: _(
