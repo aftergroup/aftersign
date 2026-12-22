@@ -117,6 +117,7 @@ export const ConfigureFieldsView = ({
       expired: null, // !: deprecated Not in use. To be removed in a future migration.
       expiresAt: null,
       expirationNotifiedAt: null,
+      emailFailedAt: null,
       signedAt: null,
       authOptions: null,
       rejectionReason: null,

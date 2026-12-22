@@ -47,6 +47,10 @@ export const getDistributeErrorMessage = (code: string): ToastMessageDescriptor 
   return match(code)
     .with('RECIPIENT_LIMIT_EXCEEDED', () => RECIPIENT_LIMIT_EXCEEDED_ERROR_MESSAGE)
     .with(AppErrorCode.TOO_MANY_REQUESTS, () => FAIR_USE_LIMIT_EXCEEDED_ERROR_MESSAGE)
+    .with('EMAIL_DELIVERY_FAILED', () => ({
+      title: msg`Email not delivered`,
+      description: msg`The email could not be delivered to at least one recipient. Check the address and try again.`,
+    }))
     .with('ADMIN_RULE_BLOCKED', () => ({
       title: msg`Sending blocked`,
       description: msg`This document can't be sent. Please contact support if you believe this is a mistake.`,

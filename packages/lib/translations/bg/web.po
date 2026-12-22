@@ -18215,3 +18215,66 @@ msgstr "В регистъра няма имейл адреси. Въведете
 
 msgid "Added"
 msgstr "Добавено"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Invalid email address"
+msgstr "Невалиден имейл адрес"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Must be at least 6 characters in length"
+msgstr "Трябва да е поне 6 знака"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Must be at least 8 characters in length"
+msgstr "Трябва да е поне 8 знака"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Cannot be more than 72 characters in length"
+msgstr "Не може да е повече от 72 знака"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "One uppercase character"
+msgstr "Трябва да има поне една главна буква"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "One lowercase character"
+msgstr "Трябва да има поне една малка буква"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "One number"
+msgstr "Трябва да има поне една цифра"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "One special character is required"
+msgstr "Трябва да има поне един специален знак"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Passwords do not match"
+msgstr "Паролите не съвпадат"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Please enter a valid name."
+msgstr "Въведете валидно име."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Name cannot be more than 100 characters."
+msgstr "Името не може да е повече от 100 знака."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Name cannot contain URLs."
+msgstr "Името не може да съдържа линкове."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Name contains invalid characters."
+msgstr "Името съдържа непозволени знаци."
+
+#: apps/remix/app/components/general/document/document-page-view-recipients.tsx
+#: apps/remix/app/components/tables/documents-table.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Email not delivered"
+msgstr "Имейлът не е доставен"
+
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "The email could not be delivered to at least one recipient. Check the address and try again."
+msgstr "Имейлът не стигна до поне един получател. Проверете адреса и опитайте отново."

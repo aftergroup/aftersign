@@ -37,6 +37,9 @@ export type EnvelopeRedistributeDialogProps = {
   };
   envelopeType?: EnvelopeType;
   trigger?: React.ReactNode;
+
+  /** Called once the reminders went out, before the dialog closes. */
+  onResent?: () => void;
 };
 
 export const ZEnvelopeRedistributeFormSchema = z.object({
@@ -47,12 +50,18 @@ export const ZEnvelopeRedistributeFormSchema = z.object({
 
 export type TEnvelopeRedistributeFormSchema = z.infer<typeof ZEnvelopeRedistributeFormSchema>;
 
-export const EnvelopeRedistributeDialog = ({ envelope, envelopeType, trigger }: EnvelopeRedistributeDialogProps) => {
+export const EnvelopeRedistributeDialog = ({
+  envelope,
+  envelopeType,
+  trigger,
+  onResent,
+}: EnvelopeRedistributeDialogProps) => {
   const recipients = envelope.recipients;
 
   const { toast } = useToast();
   const { t, i18n } = useLingui();
   const analytics = useAnalytics();
+  const trpcUtils = trpcReact.useUtils();
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -69,6 +78,23 @@ export const EnvelopeRedistributeDialog = ({ envelope, envelopeType, trigger }: 
     handleSubmit,
     formState: { isSubmitting },
   } = form;
+
+  /** The other recipients did get the email, so trying again must not email them twice. */
+  const keepUndeliveredSelected = async (attemptedIds: number[]) => {
+    const refreshed = await trpcUtils.envelope.get.fetch({ envelopeId: envelope.id }).catch(() => null);
+
+    if (!refreshed) {
+      setIsOpen(false);
+      return;
+    }
+
+    form.setValue(
+      'recipients',
+      refreshed.recipients
+        .filter((recipient) => attemptedIds.includes(recipient.id) && recipient.emailFailedAt !== null)
+        .map((recipient) => recipient.id),
+    );
+  };
 
   const onFormSubmit = async ({ recipients }: TEnvelopeRedistributeFormSchema) => {
     try {
@@ -94,6 +120,7 @@ export const EnvelopeRedistributeDialog = ({ envelope, envelopeType, trigger }: 
         duration: 5000,
       });
 
+      onResent?.();
       setIsOpen(false);
     } catch (err) {
       const error = AppError.parseError(err);
@@ -112,6 +139,14 @@ export const EnvelopeRedistributeDialog = ({ envelope, envelopeType, trigger }: 
         variant: 'destructive',
         duration: 7500,
       });
+
+      if (error.code === 'EMAIL_DELIVERY_FAILED') {
+        await keepUndeliveredSelected(recipients);
+      }
+    } finally {
+      // Whether each email was delivered shows on the document and in the documents list.
+      void trpcUtils.envelope.get.invalidate({ envelopeId: envelope.id });
+      void trpcUtils.document.findDocumentsInternal.invalidate();
     }
   };
 

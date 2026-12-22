@@ -1,3 +1,4 @@
+import { getValidationMessage } from '@documenso/lib/constants/validation-messages';
 import { useLingui } from '@lingui/react';
 import type * as LabelPrimitive from '@radix-ui/react-label';
 import { Slot } from '@radix-ui/react-slot';
@@ -133,6 +134,12 @@ const FormMessage = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<
 
     if (!body) {
       return null;
+    }
+
+    const validationMessage = typeof body === 'string' ? getValidationMessage(body) : undefined;
+
+    if (validationMessage) {
+      body = i18n._(validationMessage);
     }
 
     // Checks to see if there's a translation for the string, since we're passing IDs for Zod errors.

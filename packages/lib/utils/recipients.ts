@@ -283,6 +283,14 @@ export const isRecipientExpired = (recipient: { expiresAt: Date | null }) => {
 };
 
 /**
+ * Whether the mail server refused the signing email, so the recipient probably doesn't know about
+ * the document. Opening it by another route, such as a copied link, clears the failure.
+ */
+export const isRecipientEmailUndelivered = (recipient: Pick<Recipient, 'emailFailedAt' | 'signingStatus'>) => {
+  return recipient.emailFailedAt !== null && recipient.signingStatus === SigningStatus.NOT_SIGNED;
+};
+
+/**
  * Asserts that the recipient's signing window has not expired.
  *
  * Throws an AppError with RECIPIENT_EXPIRED if the expiration date has passed.

@@ -47,6 +47,18 @@ export const viewedDocument = async ({ token, recipientAccessAuth, requestMetada
     }),
   });
 
+  // They have the document, so an email that didn't arrive no longer matters.
+  if (recipient.emailFailedAt) {
+    await prisma.recipient.update({
+      where: {
+        id: recipient.id,
+      },
+      data: {
+        emailFailedAt: null,
+      },
+    });
+  }
+
   // Early return if already opened.
   if (recipient.readStatus === ReadStatus.OPENED) {
     return;

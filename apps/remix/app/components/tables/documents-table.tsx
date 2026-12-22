@@ -1,7 +1,7 @@
 import { useUpdateSearchParams } from '@documenso/lib/client-only/hooks/use-update-search-params';
 import { useSession } from '@documenso/lib/client-only/providers/session';
 import { isDocumentCompleted } from '@documenso/lib/utils/document';
-import { findRecipientByEmail } from '@documenso/lib/utils/recipients';
+import { findRecipientByEmail, isRecipientEmailUndelivered } from '@documenso/lib/utils/recipients';
 import { formatDocumentsPath } from '@documenso/lib/utils/teams';
 import type { TFindDocumentsResponse } from '@documenso/trpc/server/document-router/find-documents.types';
 import { Checkbox } from '@documenso/ui/primitives/checkbox';
@@ -12,9 +12,10 @@ import { Skeleton } from '@documenso/ui/primitives/skeleton';
 import { TableCell } from '@documenso/ui/primitives/table';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
+import { DocumentStatus as DocumentStatusEnum } from '@prisma/client';
 import { Loader } from 'lucide-react';
 import { DateTime } from 'luxon';
-import { useMemo, useTransition } from 'react';
+import { useMemo, useRef, useTransition } from 'react';
 import { Link } from 'react-router';
 import { match } from 'ts-pattern';
 
@@ -56,6 +57,16 @@ export const DocumentsTable = ({
 
   const updateSearchParams = useUpdateSearchParams();
 
+  // The table remounts every cell when its columns change, which closes an open row menu. So the
+  // columns depend only on plain values: the session refresh hands out a new team object each time,
+  // and the parent passes a new callback on every render.
+  const onMoveDocumentRef = useRef(onMoveDocument);
+  onMoveDocumentRef.current = onMoveDocument;
+
+  const canMoveDocuments = onMoveDocument !== undefined;
+  const teamUrl = team.url;
+  const teamEmail = team.teamEmail?.email;
+
   const columns = useMemo(() => {
     const cols: DataTableColumnDef<DocumentsTableRow>[] = [];
 
@@ -95,7 +106,7 @@ export const DocumentsTable = ({
         header: _(msg`Title`),
         cell: ({ row }) => (
           <div>
-            <DataTableTitle row={row.original} teamUrl={team?.url} teamEmail={team?.teamEmail?.email} />
+            <DataTableTitle row={row.original} teamUrl={teamUrl} teamEmail={teamEmail} />
             <span className="mt-0.5 block text-muted-foreground text-xs md:hidden">
               {i18n.date(row.original.createdAt, DateTime.DATETIME_SHORT)}
             </span>
@@ -119,7 +130,15 @@ export const DocumentsTable = ({
       {
         header: _(msg`Status`),
         accessorKey: 'status',
-        cell: ({ row }) => <DocumentStatus status={row.original.status} />,
+        cell: ({ row }) => (
+          <div>
+            <DocumentStatus status={row.original.status} />
+            {row.original.status === DocumentStatusEnum.PENDING &&
+              row.original.recipients.some(isRecipientEmailUndelivered) && (
+                <span className="mt-0.5 block text-destructive text-xs">{_(msg`Email not delivered`)}</span>
+              )}
+          </div>
+        ),
         size: 140,
       },
       {
@@ -130,7 +149,9 @@ export const DocumentsTable = ({
               <DocumentsTableActionButton row={row.original} />
               <DocumentsTableActionDropdown
                 row={row.original}
-                onMoveDocument={onMoveDocument ? () => onMoveDocument(row.original.envelopeId) : undefined}
+                onMoveDocument={
+                  canMoveDocuments ? () => onMoveDocumentRef.current?.(row.original.envelopeId) : undefined
+                }
               />
             </div>
           ),
@@ -138,7 +159,7 @@ export const DocumentsTable = ({
     );
 
     return cols;
-  }, [team, onMoveDocument, enableSelection]);
+  }, [teamUrl, teamEmail, canMoveDocuments, enableSelection, i18n.locale]);
 
   const onPaginationChange = (page: number, perPage: number) => {
     startTransition(() => {
