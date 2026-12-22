@@ -1,7 +1,12 @@
-import { RecipientRole } from '@prisma/client';
+import { ReadStatus, RecipientRole, SigningStatus } from '@prisma/client';
 import { describe, expect, it } from 'vitest';
 
-import { isAssistantLastSigner, normalizeRecipientSigningOrders, sortRecipientsForSigningOrder } from './recipients';
+import {
+  isAssistantLastSigner,
+  isRecipientEmailUndelivered,
+  normalizeRecipientSigningOrders,
+  sortRecipientsForSigningOrder,
+} from './recipients';
 
 describe('recipient signing order helpers', () => {
   it('sorts CC recipients after ordered active recipients', () => {
@@ -113,5 +118,26 @@ describe('recipient signing order helpers', () => {
         { role: RecipientRole.CC },
       ]),
     ).toBe(false);
+  });
+});
+
+describe('isRecipientEmailUndelivered', () => {
+  const recipient = {
+    emailFailedAt: new Date(),
+    signingStatus: SigningStatus.NOT_SIGNED,
+    readStatus: ReadStatus.NOT_OPENED,
+  };
+
+  it('is true after a refused email', () => {
+    expect(isRecipientEmailUndelivered(recipient)).toBe(true);
+  });
+
+  it('is false when no email was refused', () => {
+    expect(isRecipientEmailUndelivered({ ...recipient, emailFailedAt: null })).toBe(false);
+  });
+
+  it('is false once the recipient opened or signed the document anyway', () => {
+    expect(isRecipientEmailUndelivered({ ...recipient, readStatus: ReadStatus.OPENED })).toBe(false);
+    expect(isRecipientEmailUndelivered({ ...recipient, signingStatus: SigningStatus.SIGNED })).toBe(false);
   });
 });

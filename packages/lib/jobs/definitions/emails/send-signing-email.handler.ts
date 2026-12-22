@@ -282,22 +282,32 @@ export const run = async ({ payload, io }: { payload: TSendSigningEmailJobDefini
         }),
       ]);
 
-      await emailTransport.sendMail({
-        to: {
-          name: recipient.name,
-          address: recipient.email,
-        },
-        from: senderEmail,
-        replyTo: replyToEmail,
-        subject: renderCustomEmailTemplate(documentMeta?.subject || emailSubject, customEmailTemplate),
-        html,
-        text,
-        headers: buildEnvelopeEmailHeaders({
-          userId,
-          envelopeId: envelope.id,
-          teamId: envelope.teamId,
-        }),
-      });
+      try {
+        await emailTransport.sendMail({
+          to: {
+            name: recipient.name,
+            address: recipient.email,
+          },
+          from: senderEmail,
+          replyTo: replyToEmail,
+          subject: renderCustomEmailTemplate(documentMeta?.subject || emailSubject, customEmailTemplate),
+          html,
+          text,
+          headers: buildEnvelopeEmailHeaders({
+            userId,
+            envelopeId: envelope.id,
+            teamId: envelope.teamId,
+          }),
+        });
+      } catch (err) {
+        // The sender has already been told that the document was sent, so keep the failure where they can see it.
+        await prisma.recipient.updateMany({
+          where: { id: recipient.id },
+          data: { emailFailedAt: new Date() },
+        });
+
+        throw err;
+      }
     });
   }
 
@@ -311,6 +321,7 @@ export const run = async ({ payload, io }: { payload: TSendSigningEmailJobDefini
       data: {
         sendStatus: SendStatus.SENT,
         sentAt,
+        emailFailedAt: null,
       },
     });
   });

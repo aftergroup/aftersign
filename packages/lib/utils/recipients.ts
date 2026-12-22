@@ -1,6 +1,6 @@
 import { isSignatureFieldType } from '@documenso/prisma/guards/is-signature-field';
 import type { Envelope, Field, Recipient } from '@prisma/client';
-import { EnvelopeType, RecipientRole, SigningStatus } from '@prisma/client';
+import { EnvelopeType, ReadStatus, RecipientRole, SigningStatus } from '@prisma/client';
 
 import { NEXT_PUBLIC_WEBAPP_URL } from '../constants/app';
 import { AppError, AppErrorCode } from '../errors/app-error';
@@ -280,6 +280,20 @@ export const isRecipientEmailValidForSending = (recipient: Pick<TRecipientLite, 
  */
 export const isRecipientExpired = (recipient: { expiresAt: Date | null }) => {
   return Boolean(recipient.expiresAt && new Date(recipient.expiresAt) <= new Date());
+};
+
+/**
+ * Whether the mail server refused the signing email, so the recipient probably doesn't know about
+ * the document. Once they open it by another route, such as a copied link, it no longer matters.
+ */
+export const isRecipientEmailUndelivered = (
+  recipient: Pick<Recipient, 'emailFailedAt' | 'signingStatus' | 'readStatus'>,
+) => {
+  return (
+    recipient.emailFailedAt !== null &&
+    recipient.signingStatus === SigningStatus.NOT_SIGNED &&
+    recipient.readStatus === ReadStatus.NOT_OPENED
+  );
 };
 
 /**

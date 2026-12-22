@@ -2,8 +2,10 @@ import { EnvelopeRenderProvider } from '@documenso/lib/client-only/providers/env
 import { useSession } from '@documenso/lib/client-only/providers/session';
 import { PDF_VIEWER_ERROR_MESSAGES } from '@documenso/lib/constants/pdf-viewer-i18n';
 import { DO_NOT_INVALIDATE_QUERY_ON_MUTATION } from '@documenso/lib/constants/trpc';
+import type { TEnvelope } from '@documenso/lib/types/envelope';
 import { mapSecondaryIdToDocumentId } from '@documenso/lib/utils/envelope';
 import { getDocumentDataUrlForPdfViewer } from '@documenso/lib/utils/envelope-download';
+import { isRecipientEmailUndelivered } from '@documenso/lib/utils/recipients';
 import { formatDocumentsPath } from '@documenso/lib/utils/teams';
 import { trpc } from '@documenso/trpc/react';
 import {
@@ -17,7 +19,7 @@ import { Card, CardContent } from '@documenso/ui/primitives/card';
 import { Spinner } from '@documenso/ui/primitives/spinner';
 import { msg } from '@lingui/core/macro';
 import { Plural, Trans, useLingui } from '@lingui/react/macro';
-import { DocumentStatus } from '@prisma/client';
+import { DocumentDistributionMethod, DocumentStatus, SendStatus } from '@prisma/client';
 import { ChevronLeft, Users2 } from 'lucide-react';
 import { Link } from 'react-router';
 import { match } from 'ts-pattern';
@@ -42,6 +44,16 @@ import { useCurrentTeam } from '~/providers/team';
 
 import type { Route } from './+types/documents.$id._index';
 
+const EMAIL_RESULT_REFETCH_INTERVAL_MS = 3000;
+const EMAIL_RESULT_MAX_FETCHES = 6;
+
+const isAwaitingEmailResult = (envelope: TEnvelope) =>
+  envelope.status === DocumentStatus.PENDING &&
+  envelope.documentMeta.distributionMethod === DocumentDistributionMethod.EMAIL &&
+  envelope.recipients.some(
+    (recipient) => recipient.sendStatus === SendStatus.NOT_SENT && recipient.emailFailedAt === null,
+  );
+
 export default function DocumentPage({ params }: Route.ComponentProps) {
   const { t } = useLingui();
   const { user } = useSession();
@@ -58,6 +70,12 @@ export default function DocumentPage({ params }: Route.ComponentProps) {
     },
     {
       ...DO_NOT_INVALIDATE_QUERY_ON_MUTATION,
+      // The emails go out in the background, right after the sender lands here. Look again for a
+      // moment, so that a refused address shows without a reload.
+      refetchInterval: ({ state }) =>
+        state.dataUpdateCount < EMAIL_RESULT_MAX_FETCHES && state.data && isAwaitingEmailResult(state.data)
+          ? EMAIL_RESULT_REFETCH_INTERVAL_MS
+          : false,
     },
   );
 
@@ -140,6 +158,12 @@ export default function DocumentPage({ params }: Route.ComponentProps) {
                   </span>
                 </StackAvatarsWithTooltip>
               </div>
+            )}
+
+            {envelope.status === DocumentStatus.PENDING && envelope.recipients.some(isRecipientEmailUndelivered) && (
+              <Badge variant="destructive">
+                <Trans>Email not delivered</Trans>
+              </Badge>
             )}
 
             {envelope.deletedAt && (

@@ -59,6 +59,7 @@ export const DocumentsTableActionDropdown = ({ row, onMoveDocument }: DocumentsT
   const { _ } = useLingui();
   const trpcUtils = trpcReact.useUtils();
 
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isRenameDialogOpen, setRenameDialogOpen] = useState(false);
   const [isSaveAsTemplateDialogOpen, setSaveAsTemplateDialogOpen] = useState(false);
 
@@ -97,7 +98,7 @@ export const DocumentsTableActionDropdown = ({ row, onMoveDocument }: DocumentsT
   const formatPath = `${documentsPath}/${row.envelopeId}/edit`;
 
   return (
-    <DropdownMenu>
+    <DropdownMenu open={isMenuOpen} onOpenChange={setIsMenuOpen}>
       <DropdownMenuTrigger data-testid="document-table-action-btn">
         <MoreHorizontal className="h-5 w-5 text-muted-foreground" />
       </DropdownMenuTrigger>
@@ -196,13 +197,14 @@ export const DocumentsTableActionDropdown = ({ row, onMoveDocument }: DocumentsT
             id={row.envelopeId}
             title={row.title}
             onCancel={async () => {
+              setIsMenuOpen(false);
               await trpcUtils.document.findDocumentsInternal.invalidate();
             }}
             trigger={
               <DropdownMenuItem asChild onSelect={(e) => e.preventDefault()}>
                 <div>
                   <XCircle className="mr-2 h-4 w-4" />
-                  <Trans>Cancel</Trans>
+                  <Trans>Cancel document</Trans>
                 </div>
               </DropdownMenuItem>
             }
@@ -252,6 +254,7 @@ export const DocumentsTableActionDropdown = ({ row, onMoveDocument }: DocumentsT
               recipients: row.recipients,
             }}
             envelopeType={EnvelopeType.DOCUMENT}
+            onResent={() => setIsMenuOpen(false)}
             trigger={
               <DropdownMenuItem asChild onSelect={(e) => e.preventDefault()}>
                 <div>

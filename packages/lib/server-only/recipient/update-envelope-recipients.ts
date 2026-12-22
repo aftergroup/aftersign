@@ -191,6 +191,7 @@ export const updateEnvelopeRecipients = async ({
             signingOrder: mergedRecipient.signingOrder,
             envelopeId: envelope.id,
             sendStatus: mergedRecipient.role === RecipientRole.CC ? SendStatus.SENT : SendStatus.NOT_SENT,
+            emailFailedAt: null,
             signingStatus: mergedRecipient.role === RecipientRole.CC ? SigningStatus.SIGNED : SigningStatus.NOT_SIGNED,
             authOptions,
           },

@@ -203,6 +203,7 @@ export const setDocumentRecipients = async ({
             signingOrder: recipient.signingOrder,
             envelopeId: envelope.id,
             sendStatus: recipient.role === RecipientRole.CC ? SendStatus.SENT : SendStatus.NOT_SENT,
+            emailFailedAt: null,
             signingStatus: recipient.role === RecipientRole.CC ? SigningStatus.SIGNED : SigningStatus.NOT_SIGNED,
             authOptions,
           },
