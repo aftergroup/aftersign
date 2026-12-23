@@ -51,6 +51,10 @@ export const DocumentUploadButtonLegacy = ({ className, type }: DocumentUploadBu
   const { mutateAsync: createTemplate } = trpc.template.createTemplate.useMutation();
 
   const disabledMessage = useMemo(() => {
+    if (team.isStopped) {
+      return msg`The subscription is stopped`;
+    }
+
     if (!user.emailVerified) {
       return msg`Verify your email to upload documents.`;
     }

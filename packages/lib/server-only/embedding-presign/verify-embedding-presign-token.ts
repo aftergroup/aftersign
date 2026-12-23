@@ -3,6 +3,7 @@ import type { JWTPayload } from 'jose';
 import { decodeJwt, jwtVerify } from 'jose';
 
 import { AppError, AppErrorCode } from '../../errors/app-error';
+import { assertNotStopped } from '../aftersign/customer-access';
 
 export type VerifyEmbeddingPresignTokenOptions = {
   token: string;
@@ -120,6 +121,8 @@ export const verifyEmbeddingPresignToken = async ({ token, scope }: VerifyEmbedd
       message: 'Failed to verify presign token',
     });
   }
+
+  await assertNotStopped({ teamIds: [apiToken.teamId] });
 
   return {
     ...apiToken,

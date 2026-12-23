@@ -1,4 +1,5 @@
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import { assertNotStopped } from '@documenso/lib/server-only/aftersign/customer-access';
 import { getApiTokenByToken } from '@documenso/lib/server-only/public-api/get-api-token-by-token';
 import type { BaseApiLog, RootApiLog } from '@documenso/lib/types/api-logs';
 import type { ApiRequestMetadata } from '@documenso/lib/universal/extract-request-metadata';
@@ -68,6 +69,10 @@ export const authenticatedMiddleware = <
         });
       }
 
+      if (request.method !== 'GET') {
+        await assertNotStopped({ teamIds: [apiToken.teamId] });
+      }
+
       apiLogger.info({
         ...infoToLog,
         userId: apiToken.user.id,
@@ -108,6 +113,13 @@ export const authenticatedMiddleware = <
             status: 429,
             body: { message: err.message },
             headers: err.headers,
+          } as const;
+        }
+
+        if (err.code === AppErrorCode.SETUP_STOPPED) {
+          return {
+            status: 403,
+            body: { message: err.message },
           } as const;
         }
 

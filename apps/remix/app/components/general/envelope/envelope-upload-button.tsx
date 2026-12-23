@@ -51,6 +51,10 @@ export const EnvelopeUploadButton = ({ className, type, folderId }: EnvelopeUplo
   const { mutateAsync: createEnvelope } = trpc.envelope.create.useMutation();
 
   const disabledMessage = useMemo(() => {
+    if (team.isStopped) {
+      return msg`The subscription is stopped`;
+    }
+
     if (organisation.subscription && remaining.documents === 0) {
       return msg`Document upload disabled due to unpaid invoices`;
     }

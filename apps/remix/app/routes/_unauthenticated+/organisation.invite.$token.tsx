@@ -1,5 +1,7 @@
+import { authClient } from '@documenso/auth/client';
 import { getOptionalSession } from '@documenso/auth/server/lib/utils/get-session';
 import { useOptionalSession } from '@documenso/lib/client-only/providers/session';
+import { formatPath } from '@documenso/lib/constants/app';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { findUserByProvidedEmail } from '@documenso/lib/server-only/user/find-user-by-provided-email';
 import { prisma } from '@documenso/prisma';
@@ -8,7 +10,7 @@ import { Button } from '@documenso/ui/primitives/button';
 import { useToast } from '@documenso/ui/primitives/use-toast';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { OrganisationMemberInviteStatus } from '@prisma/client';
-import { useState } from 'react';
+import { type MouseEvent, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { match } from 'ts-pattern';
 
@@ -33,6 +35,11 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       organisation: {
         select: {
           name: true,
+          aftersignCustomer: {
+            select: {
+              id: true,
+            },
+          },
         },
       },
     },
@@ -68,6 +75,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     email: organisationMemberInvite.email,
     organisationName,
     userExists: user !== null,
+    isCustomer: organisationMemberInvite.organisation.aftersignCustomer !== null,
+    isSignedIn: session.isAuthenticated,
     isSessionUserTheInvitedUser: user !== null && user.id === session.user?.id,
   } as const;
 }
@@ -131,6 +140,8 @@ export default function AcceptInvitationPage({ loaderData }: Route.ComponentProp
       email={data.email}
       organisationName={data.organisationName}
       userExists={data.userExists}
+      isCustomer={data.isCustomer}
+      isSignedIn={data.isSignedIn}
       isSessionUserTheInvitedUser={data.isSessionUserTheInvitedUser}
     />
   );
@@ -141,6 +152,8 @@ type PendingInvitationProps = {
   email: string;
   organisationName: string;
   userExists: boolean;
+  isCustomer: boolean;
+  isSignedIn: boolean;
   isSessionUserTheInvitedUser: boolean;
 };
 
@@ -153,6 +166,8 @@ const PendingInvitation = ({
   email,
   organisationName,
   userExists,
+  isCustomer,
+  isSignedIn,
   isSessionUserTheInvitedUser,
 }: PendingInvitationProps) => {
   const { t } = useLingui();
@@ -238,6 +253,16 @@ const PendingInvitation = ({
   // Accepting requires an account (acceptance keys off the invited email).
   // Declining does not, so we only gate account creation on the accept flow.
   if (!actionIsDecline && !userExists) {
+    const signInPath = `/signin?returnTo=${encodeURIComponent(`/organisation/invite/${token}`)}`;
+
+    // The sign-in page sends whoever is signed in straight back here.
+    const onSignInClick = async (event: MouseEvent) => {
+      if (isSignedIn) {
+        event.preventDefault();
+        await authClient.signOut({ redirectPath: formatPath(signInPath) });
+      }
+    };
+
     return (
       <div className="w-screen max-w-lg px-4">
         <div className="w-full">
@@ -252,13 +277,23 @@ const PendingInvitation = ({
           </p>
 
           <p className="mt-1 mb-4 text-muted-foreground text-sm">
-            <Trans>To accept this invitation you must create an account.</Trans>
+            {isCustomer ? (
+              <Trans>To accept this invitation, sign in with an After account that uses {email}.</Trans>
+            ) : (
+              <Trans>To accept this invitation you must create an account.</Trans>
+            )}
           </p>
 
           <Button asChild>
-            <Link to={`/signup#email=${encodeURIComponent(email)}`}>
-              <Trans>Create account</Trans>
-            </Link>
+            {isCustomer ? (
+              <Link to={signInPath} onClick={onSignInClick}>
+                <Trans>Sign In</Trans>
+              </Link>
+            ) : (
+              <Link to={`/signup#email=${encodeURIComponent(email)}`}>
+                <Trans>Create account</Trans>
+              </Link>
+            )}
           </Button>
         </div>
       </div>

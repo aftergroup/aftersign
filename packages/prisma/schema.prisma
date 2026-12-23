@@ -911,6 +911,8 @@ model Organisation {
 
   embedSignatures EmbedSignature[]
 
+  aftersignCustomer AftersignCustomer?
+
   avatarImage AvatarImage? @relation(fields: [avatarImageId], references: [id], onDelete: SetNull)
 
   ownerUserId Int
@@ -1131,6 +1133,8 @@ model Team {
   apiTokens  ApiToken[]
   webhooks   Webhook[]
   teamGroups TeamGroup[]
+
+  aftersignSetup AftersignSetup?
 
   organisationId String
   organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
@@ -1447,4 +1451,34 @@ model AdminTag {
 
   @@index([userId])
   @@index([organisationId])
+}
+
+/// Aftersign: a client who bought Aftersign in the customer portal. One organisation holds all their venues.
+model AftersignCustomer {
+  id        Int      @id /// The client's id in the portal.
+  createdAt DateTime @default(now())
+
+  organisationId String       @unique
+  organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+
+  setups AftersignSetup[]
+}
+
+/// Aftersign: one bought venue. Its team is where the venue's documents live.
+model AftersignSetup {
+  id        Int      @id /// The setup's id in the portal.
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customerId Int
+  customer   AftersignCustomer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  teamId Int?  @unique
+  team   Team? @relation(fields: [teamId], references: [id], onDelete: SetNull)
+
+  active     Boolean
+  seats      Int
+  adminEmail String
+
+  @@index([customerId])
 }

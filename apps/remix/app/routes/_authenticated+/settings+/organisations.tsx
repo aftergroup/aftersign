@@ -1,3 +1,5 @@
+import { getSession } from '@documenso/auth/server/lib/utils/get-session';
+import { mayCreateOrganisation } from '@documenso/lib/server-only/aftersign/customer-access';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 
@@ -6,7 +8,17 @@ import { OrganisationInvitations } from '~/components/general/organisations/orga
 import { SettingsHeader } from '~/components/general/settings-header';
 import { UserOrganisationsTable } from '~/components/tables/user-organisations-table';
 
-export default function TeamsSettingsPage() {
+import type { Route } from './+types/organisations';
+
+export async function loader({ request }: Route.LoaderArgs) {
+  const { user } = await getSession(request);
+
+  return {
+    canCreate: await mayCreateOrganisation(user.id),
+  };
+}
+
+export default function TeamsSettingsPage({ loaderData }: Route.ComponentProps) {
   const { _ } = useLingui();
 
   return (
@@ -16,7 +28,7 @@ export default function TeamsSettingsPage() {
         subtitle={_(msg`Manage all organisations you are currently associated with.`)}
         hideDivider
       >
-        <OrganisationCreateDialog />
+        {loaderData.canCreate && <OrganisationCreateDialog />}
       </SettingsHeader>
 
       <UserOrganisationsTable />

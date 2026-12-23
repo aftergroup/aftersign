@@ -60,6 +60,7 @@ import {
   sortRecipientsBySigningPosition,
 } from '../../utils/recipients';
 import { assertRecipientFieldsComplete } from '../../utils/signing-items';
+import { assertNotStopped } from '../aftersign/customer-access';
 import { loadContentImages } from '../data-content/load-content-images';
 import {
   assertAdminRulesAllowSend,
@@ -598,6 +599,8 @@ export const createDocumentFromDirectTemplate = async ({
     recipientsToNotify: getSigningRequestRecipients({ envelope: temporaryEnvelopeForRules }),
     requestMetadata,
   });
+
+  await assertNotStopped({ teamIds: [directTemplateEnvelope.teamId] });
 
   // Enforce the organisation document-creation limit before creating the document.
   await assertOrganisationRatesAndLimits({

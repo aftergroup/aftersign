@@ -3,6 +3,7 @@ import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { buildTeamWhereQuery } from '@documenso/lib/utils/teams';
 import { prisma } from '@documenso/prisma';
 
+import { assertNotStopped } from '../../aftersign/customer-access';
 import { assertNotPrivateUrl } from '../assert-webhook-url';
 import { validateApiToken } from './validateApiToken';
 
@@ -41,6 +42,8 @@ export const subscribeHandler = async (req: Request) => {
         message: 'You do not have permission to manage webhooks for this team',
       });
     }
+
+    await assertNotStopped({ teamIds: [team.id] });
 
     const createdWebhook = await prisma.webhook.create({
       data: {

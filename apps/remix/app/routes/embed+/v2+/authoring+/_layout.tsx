@@ -114,6 +114,7 @@ export default function AuthoringLayout() {
     avatarImageId: null,
     organisationId: '',
     teamEmail: null,
+    isStopped: false,
     currentTeamRole: TeamMemberRole.MEMBER,
     preferences: {
       aiFeaturesEnabled: preferences.aiFeaturesEnabled,
@@ -136,6 +137,8 @@ export default function AuthoringLayout() {
     organisationClaim,
     teams: [team],
     subscription: null,
+    isCustomer: false,
+    isStopped: false,
     currentOrganisationRole: OrganisationMemberRole.MEMBER,
   };
 

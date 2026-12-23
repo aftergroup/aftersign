@@ -10,6 +10,7 @@ import { initTRPC, TRPCError } from '@trpc/server';
 import type { AnyZodObject } from 'zod';
 
 import { dataTransformer } from '../utils/data-transformer';
+import { assertMutationAllowed } from './aftersign-stopped';
 import type { TrpcContext } from './context';
 
 // Can't import type from trpc-to-openapi because it breaks build, not sure why.
@@ -77,7 +78,7 @@ const t = initTRPC
 /**
  * Middlewares
  */
-export const authenticatedMiddleware = t.middleware(async ({ ctx, next, path, meta }) => {
+export const authenticatedMiddleware = t.middleware(async ({ ctx, next, path, meta, type, getRawInput }) => {
   // Auth-independent log bindings. `auth` is set per-branch below since it
   // depends on which auth path was taken; `ctx.metadata.auth` here is still
   // `null` (the resolved value is set in the `next()` call below).
@@ -118,6 +119,10 @@ export const authenticatedMiddleware = t.middleware(async ({ ctx, next, path, me
     trpcApiV2Logger.info({
       position: 'trpcProcedure',
     });
+
+    if (type === 'mutation') {
+      await assertMutationAllowed({ path, teamId: apiToken.teamId, getRawInput });
+    }
 
     return await next({
       ctx: {
@@ -175,6 +180,10 @@ export const authenticatedMiddleware = t.middleware(async ({ ctx, next, path, me
   trpcSessionLogger.info({
     position: 'trpcProcedure',
   });
+
+  if (type === 'mutation') {
+    await assertMutationAllowed({ path, teamId: ctx.teamId, getRawInput });
+  }
 
   return await next({
     ctx: {

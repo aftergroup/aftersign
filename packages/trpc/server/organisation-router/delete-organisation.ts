@@ -39,6 +39,11 @@ export const deleteOrganisationRoute = authenticatedProcedure
             id: true,
           },
         },
+        aftersignCustomer: {
+          select: {
+            id: true,
+          },
+        },
         subscription: {
           select: {
             planId: true,
@@ -50,6 +55,12 @@ export const deleteOrganisationRoute = authenticatedProcedure
     if (!organisation) {
       throw new AppError(AppErrorCode.UNAUTHORIZED, {
         message: 'You are not authorized to delete this organisation',
+      });
+    }
+
+    if (organisation.aftersignCustomer) {
+      throw new AppError(AppErrorCode.FORBIDDEN, {
+        message: 'This organisation has a subscription. Cancel it in the customer portal instead.',
       });
     }
 

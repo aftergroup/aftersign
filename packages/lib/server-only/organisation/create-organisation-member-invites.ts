@@ -15,6 +15,7 @@ import { getI18nInstance } from '../../client-only/providers/i18n-server';
 import { generateDatabaseId } from '../../universal/id';
 import { buildOrganisationWhereQuery } from '../../utils/organisations';
 import { renderEmailWithI18N } from '../../utils/render-email-with-i18n';
+import { withSeats } from '../aftersign/customer-access';
 import { getEmailContext } from '../email/get-email-context';
 import { getMemberOrganisationRole } from '../team/get-member-roles';
 
@@ -109,9 +110,11 @@ export const createOrganisationMemberInvites = async ({
     }),
   );
 
-  await prisma.organisationMemberInvite.createMany({
-    data: organisationMemberInvites,
-  });
+  await withSeats(organisation.id, { adding: organisationMemberInvites.length, countInvites: true }, async () =>
+    prisma.organisationMemberInvite.createMany({
+      data: organisationMemberInvites,
+    }),
+  );
 
   const sendEmailResult = await Promise.allSettled(
     organisationMemberInvites.map(async ({ email, token }) =>

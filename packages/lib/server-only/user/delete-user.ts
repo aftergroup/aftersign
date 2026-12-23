@@ -2,6 +2,7 @@ import { prisma } from '@documenso/prisma';
 
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { jobs } from '../../jobs/client';
+import { handOverCustomerOrganisations } from '../aftersign/customer-access';
 import { deleteOrganisation } from '../organisation/delete-organisation';
 
 export type DeleteUserOptions = {
@@ -9,6 +10,8 @@ export type DeleteUserOptions = {
 };
 
 export const deleteUser = async ({ id }: DeleteUserOptions) => {
+  await handOverCustomerOrganisations(id);
+
   const user = await prisma.user.findFirst({
     where: {
       id,

@@ -1,13 +1,18 @@
-import { IS_OIDC_PUBLIC_CLIENT } from '@documenso/lib/constants/auth';
 import { AdminRuleEngine } from '@documenso/ee/server-only/admin-rules/admin-rule-engine';
 import { formatPath, NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import {
+  IS_OIDC_PUBLIC_CLIENT,
   isDisposableEmail,
   isEmailDomainAllowedForSignup,
   isSignupEnabledForProvider,
 } from '@documenso/lib/constants/auth';
 import { formatEmbedAuthCompletePageUrl } from '@documenso/lib/constants/embed-auth';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import {
+  hasStaffAccount,
+  isCustomerPerson,
+  moveCustomerMemberships,
+} from '@documenso/lib/server-only/aftersign/customer-access';
 import { joinAftergroupWorkspace } from '@documenso/lib/server-only/aftersign/join-workspace';
 import { isAllowedBySigninAccessCheck } from '@documenso/lib/server-only/aftersign/signin-access-check';
 import { getEmailBlocklistDomains } from '@documenso/lib/server-only/site-settings/get-email-blocklist-domains';
@@ -92,11 +97,6 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
     return c.text('FORBIDDEN', 403);
   }
 
-  // Aftersign: every "After account" sign-in must pass the Baserow access check, also for existing users.
-  if (clientOptions.id === 'oidc' && !(await isAllowedBySigninAccessCheck(email))) {
-    return redirectToSignInError(c, 'SIGNIN_NOT_ALLOWED');
-  }
-
   // Find the account if possible.
   const existingAccount = await prisma.account.findFirst({
     where: {
@@ -112,18 +112,36 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
     },
   });
 
+  const userWithSameEmail = await findUserByProvidedEmail({ email });
+
+  // Aftersign: every "After account" sign-in must pass the Baserow access check, also for existing users.
+  // A customer's people come in through their own organisation, and never join ours.
+  const isStaff = clientOptions.id === 'oidc' && (await isAllowedBySigninAccessCheck(email));
+  const isCustomer =
+    clientOptions.id === 'oidc' && !isStaff && (await isCustomerPerson({ email, userId: existingAccount?.user.id }));
+
+  if (clientOptions.id === 'oidc' && !isStaff) {
+    const userId = existingAccount?.user.id ?? userWithSameEmail?.id;
+
+    if (!isCustomer || (userId && (await hasStaffAccount(userId)))) {
+      return redirectToSignInError(c, 'SIGNIN_NOT_ALLOWED');
+    }
+  }
+
   // Directly log in user if account already exists.
   if (existingAccount) {
-    if (clientOptions.id === 'oidc') {
+    if (isStaff) {
       await joinAftergroupWorkspace(existingAccount.user.id);
+    }
+
+    if (clientOptions.id === 'oidc') {
+      await moveCustomerMemberships({ email, toUserId: existingAccount.user.id });
     }
 
     await onAuthorize({ userId: existingAccount.user.id }, c);
 
     return c.redirect(redirectPath, 302);
   }
-
-  const userWithSameEmail = await findUserByProvidedEmail({ email });
 
   // Handle existing user but no account.
   if (userWithSameEmail) {
@@ -167,7 +185,7 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
       }
     });
 
-    if (clientOptions.id === 'oidc') {
+    if (isStaff) {
       await joinAftergroupWorkspace(userWithSameEmail.id);
     }
 
@@ -177,12 +195,12 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
   }
 
   // Check if signups are disabled for this provider.
-  if (!isSignupEnabledForProvider(clientOptions.id as 'google' | 'microsoft' | 'oidc')) {
+  if (!isCustomer && !isSignupEnabledForProvider(clientOptions.id as 'google' | 'microsoft' | 'oidc')) {
     return redirectToSignInError(c, AuthenticationErrorCode.SignupDisabled);
   }
 
   // Check domain restriction for new SSO users.
-  if (!isEmailDomainAllowedForSignup(email)) {
+  if (!isCustomer && !isEmailDomainAllowedForSignup(email)) {
     return redirectToSignInError(c, AuthenticationErrorCode.SignupDisabled);
   }
 
@@ -219,7 +237,7 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
     return user;
   });
 
-  await onCreateUserHook(createdUser).catch((err) => {
+  await onCreateUserHook(createdUser, { skipPersonalOrganisation: isCustomer }).catch((err) => {
     // Todo: (RR7) Add logging.
     console.error(err);
   });
@@ -232,7 +250,7 @@ const handleOAuthCallback = async (options: HandleOAuthCallbackUrlOptions) => {
     signupMethod: OAUTH_PROVIDER_AUTH_METHODS[clientOptions.id],
   });
 
-  if (clientOptions.id === 'oidc') {
+  if (isStaff) {
     await joinAftergroupWorkspace(createdUser.id);
   }
 
@@ -255,7 +273,11 @@ export const validateOauth = async (options: HandleOAuthCallbackUrlOptions) => {
     requiredScopes: clientOptions.scope,
   });
 
-  const oAuthClient = new OAuth2Client(clientOptions.clientId, clientOptions.clientSecret || null, clientOptions.redirectUrl);
+  const oAuthClient = new OAuth2Client(
+    clientOptions.clientId,
+    clientOptions.clientSecret || null,
+    clientOptions.redirectUrl,
+  );
 
   const code = c.req.query('code');
   const state = c.req.query('state');
