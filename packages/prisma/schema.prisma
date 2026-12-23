@@ -674,6 +674,7 @@ model Recipient {
   expiresAt            DateTime?
   expirationNotifiedAt DateTime?
   sentAt               DateTime?
+  emailFailedAt        DateTime? // When the mail server last refused the signing email. Cleared once one is accepted.
   signedAt             DateTime?
   lastReminderSentAt   DateTime?
   nextReminderAt       DateTime?

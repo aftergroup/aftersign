@@ -51,6 +51,7 @@ export const DocumentPageViewDropdown = ({ envelope }: DocumentPageViewDropdownP
 
   const trpcUtils = trpcReact.useUtils();
 
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isRenameDialogOpen, setRenameDialogOpen] = useState(false);
   const [isSaveAsTemplateDialogOpen, setSaveAsTemplateDialogOpen] = useState(false);
 
@@ -69,7 +70,7 @@ export const DocumentPageViewDropdown = ({ envelope }: DocumentPageViewDropdownP
   const documentsPath = formatDocumentsPath(team.url);
 
   return (
-    <DropdownMenu>
+    <DropdownMenu open={isMenuOpen} onOpenChange={setIsMenuOpen}>
       <DropdownMenuTrigger data-testid="document-page-view-action-btn">
         <MoreHorizontal className="h-5 w-5 text-muted-foreground" />
       </DropdownMenuTrigger>
@@ -175,6 +176,7 @@ export const DocumentPageViewDropdown = ({ envelope }: DocumentPageViewDropdownP
           <EnvelopeRedistributeDialog
             envelope={envelope}
             envelopeType={EnvelopeType.DOCUMENT}
+            onResent={() => setIsMenuOpen(false)}
             trigger={
               <DropdownMenuItem asChild onSelect={(e) => e.preventDefault()}>
                 <div>

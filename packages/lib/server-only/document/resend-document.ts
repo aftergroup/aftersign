@@ -236,6 +236,9 @@ export const resendDocument = async ({ id, userId, recipients, teamId, requestMe
     organisationClaim: claims,
   });
 
+  // One refused address must not stop the emails to the other recipients.
+  const undeliveredRecipientIds: number[] = [];
+
   await Promise.all(
     recipientsToRemind.map(async (recipient) => {
       if (recipient.role === RecipientRole.CC || !isRecipientEmailValidForSending(recipient)) {
@@ -318,23 +321,41 @@ export const resendDocument = async ({ id, userId, recipients, teamId, requestMe
 
       // Send email outside any transaction to avoid holding a connection
       // open during network I/O.
-      await emailTransport.sendMail({
-        to: {
-          address: email,
-          name,
-        },
-        from: senderEmail,
-        replyTo: replyToEmail,
-        subject: envelope.documentMeta.subject
-          ? renderCustomEmailTemplate(i18n._(msg`Reminder: ${envelope.documentMeta.subject}`), customEmailTemplate)
-          : emailSubject,
-        html,
-        text,
-        headers: buildEnvelopeEmailHeaders({
-          userId: envelope.userId,
-          envelopeId: envelope.id,
-          teamId: envelope.teamId,
-        }),
+      try {
+        await emailTransport.sendMail({
+          to: {
+            address: email,
+            name,
+          },
+          from: senderEmail,
+          replyTo: replyToEmail,
+          subject: envelope.documentMeta.subject
+            ? renderCustomEmailTemplate(i18n._(msg`Reminder: ${envelope.documentMeta.subject}`), customEmailTemplate)
+            : emailSubject,
+          html,
+          text,
+          headers: buildEnvelopeEmailHeaders({
+            userId: envelope.userId,
+            envelopeId: envelope.id,
+            teamId: envelope.teamId,
+          }),
+        });
+      } catch (err) {
+        console.error(`Failed to resend the email for recipient ${recipient.id}`, err);
+
+        await prisma.recipient.updateMany({
+          where: { id: recipient.id },
+          data: { emailFailedAt: new Date() },
+        });
+
+        undeliveredRecipientIds.push(recipient.id);
+
+        return;
+      }
+
+      await prisma.recipient.updateMany({
+        where: { id: recipient.id, emailFailedAt: { not: null } },
+        data: { emailFailedAt: null },
       });
 
       // Mark the recipient as sent if they were not already sent.
@@ -367,6 +388,13 @@ export const resendDocument = async ({ id, userId, recipients, teamId, requestMe
     }),
   );
 
+  // Nobody was reminded, so there is no reminder to announce.
+  const hasDeliveredEmail = undeliveredRecipientIds.length < validRecipients.length;
+
+  if (undeliveredRecipientIds.length > 0 && !hasDeliveredEmail) {
+    throw buildEmailDeliveryError(undeliveredRecipientIds);
+  }
+
   await triggerWebhook({
     event: WebhookTriggerEvents.DOCUMENT_REMINDER_SENT,
     data: ZWebhookDocumentSchema.parse(mapEnvelopeToWebhookDocumentPayload(envelope)),
@@ -374,5 +402,15 @@ export const resendDocument = async ({ id, userId, recipients, teamId, requestMe
     teamId: envelope.teamId,
   });
 
+  if (undeliveredRecipientIds.length > 0) {
+    throw buildEmailDeliveryError(undeliveredRecipientIds);
+  }
+
   return envelope;
 };
+
+const buildEmailDeliveryError = (recipientIds: number[]) =>
+  new AppError('EMAIL_DELIVERY_FAILED', {
+    message: `The email could not be delivered to recipient(s) ${recipientIds.join(', ')}`,
+    statusCode: 400,
+  });

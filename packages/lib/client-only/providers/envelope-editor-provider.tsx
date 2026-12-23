@@ -765,6 +765,7 @@ const mapLocalRecipientsToRecipients = ({
       readStatus: foundRecipient?.readStatus || ReadStatus.NOT_OPENED,
       signingStatus: foundRecipient?.signingStatus || SigningStatus.NOT_SIGNED,
       sendStatus: foundRecipient?.sendStatus || SendStatus.NOT_SENT,
+      emailFailedAt: foundRecipient?.emailFailedAt || null,
       expiresAt: foundRecipient?.expiresAt || null,
       expirationNotifiedAt: foundRecipient?.expirationNotifiedAt || null,
     };

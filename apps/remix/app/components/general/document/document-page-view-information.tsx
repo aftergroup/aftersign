@@ -27,7 +27,7 @@ export const DocumentPageViewInformation = ({ envelope, userId }: DocumentPageVi
         description: msg`Created`,
         value: DateTime.fromJSDate(envelope.createdAt)
           .setLocale(i18n.locales?.[0] || i18n.locale)
-          .toFormat('MMMM d, yyyy'),
+          .toLocaleString(DateTime.DATE_FULL),
       },
       {
         description: msg`Last modified`,

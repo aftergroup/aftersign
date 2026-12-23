@@ -377,6 +377,7 @@ const EnvelopeCreatePage = ({ embedAuthoringOptions }: EnvelopeCreatePageProps) 
       rejectionReason: null,
       expiresAt: null,
       expirationNotifiedAt: null,
+      emailFailedAt: null,
     }));
 
     const type = embedAuthoringOptions.type;
