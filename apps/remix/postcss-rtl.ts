@@ -37,7 +37,10 @@ const mirrorTranslateVariables = (): Plugin => ({
       rule.each((node) => {
         const isHorizontalOffset = node.type === 'decl' && HORIZONTAL_OFFSET_VARIABLES.includes(node.prop);
 
-        if (isHorizontalOffset && !/^0(px)?$/.test(node.value)) {
+        // Radix reports swipe distances in physical pixels.
+        const isMirrored = isHorizontalOffset && !/^0(px)?$/.test(node.value) && !node.value.includes('--radix-');
+
+        if (isMirrored) {
           mirrored.append(node.clone({ value: `calc(${node.value} * -1)` }));
         }
       });

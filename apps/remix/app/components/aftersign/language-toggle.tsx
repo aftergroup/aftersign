@@ -1,5 +1,5 @@
 import { formatPath } from '@documenso/lib/constants/app';
-import { getLanguageDirection, type SupportedLanguageCodes } from '@documenso/lib/constants/i18n';
+import type { SupportedLanguageCodes } from '@documenso/lib/constants/i18n';
 import { dynamicActivate } from '@documenso/lib/utils/i18n';
 import { cn } from '@documenso/ui/lib/utils';
 import {
@@ -70,7 +70,6 @@ export const AfterLanguageToggle = ({ className }: { className?: string }) => {
               key={language.code}
               value={language.code}
               lang={language.code}
-              dir={getLanguageDirection(language.code)}
               className="cursor-pointer"
             >
               {language.name}

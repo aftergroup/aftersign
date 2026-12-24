@@ -1,5 +1,4 @@
 export {
-  Body,
   Button,
   Column,
   Container,
@@ -16,4 +15,4 @@ export {
   Tailwind,
   Text,
 } from 'react-email';
-export { Html } from './aftersign-html';
+export { Body, Html } from './aftersign-direction';

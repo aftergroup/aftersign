@@ -37,6 +37,13 @@ export const mirrorPageForRtl = (page: Konva.Layer, pageWidth: number, locale: s
     shape.x(pageWidth - positions[index] - width);
 
     if (shape instanceof Konva.Text) {
+      // A trailing space separates a label from its value. Drawn right to left it would end up on the
+      // label's outer edge, so it is kept as free width instead.
+      if (shape.text().endsWith(' ')) {
+        shape.width(width);
+        shape.text(shape.text().trimEnd());
+      }
+
       shape.direction('rtl');
       shape.align(MIRRORED_ALIGNMENT[shape.align()] ?? shape.align());
     }

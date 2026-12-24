@@ -183,19 +183,6 @@
     letter-spacing: 0 !important;
   }
 
-  /* Arrows that point along the reading direction. */
-  [dir="rtl"]
-    :is(
-      .lucide-chevron-left,
-      .lucide-chevron-right,
-      .lucide-chevrons-left,
-      .lucide-chevrons-right,
-      .lucide-arrow-left,
-      .lucide-arrow-right
-    ) {
-    scale: -1 1;
-  }
-
   ::selection {
     background: hsl(var(--after-blush) / 0.35);
   }
@@ -204,6 +191,22 @@
   textarea {
     caret-color: hsl(var(--after-blush));
   }
+}
+
+/*
+ * Arrows that point along the reading direction. Kept out of the layers, where Tailwind drops
+ * classes it can't find in our own source.
+ */
+[dir="rtl"]
+  :is(
+    .lucide-chevron-left,
+    .lucide-chevron-right,
+    .lucide-chevrons-left,
+    .lucide-chevrons-right,
+    .lucide-arrow-left,
+    .lucide-arrow-right
+  ) {
+  scale: -1 1;
 }
 
 @layer utilities {
