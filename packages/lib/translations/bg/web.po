@@ -174,6 +174,9 @@ msgid "{0, plural, one {# exempt organisation} other {# exempt organisations}}"
 msgstr "{0, plural, one {# изключена организация} other {# изключени организации}}"
 
 #. placeholder {0}: assistantFields.filter((field) => field.recipientId === r.id).length
+#. placeholder {0}: r.fields.length
+#: apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
+#: apps/remix/app/components/general/document-signing/document-signing-form.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-form.tsx
 msgid "{0, plural, one {# field} other {# fields}}"
 msgstr "{0, plural, one {# поле} other {# полета}}"
@@ -1094,9 +1097,21 @@ msgstr "1 месец"
 msgid "12 months"
 msgstr "12 месеца"
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "21 CFR Part 11"
+msgstr "21 CFR Part 11"
+
 #: apps/remix/app/components/general/document-signing/document-signing-auth-dialog.tsx
 msgid "2FA"
 msgstr "Двуфакторна защита"
+
+#: packages/lib/constants/auth.ts
+msgid "2FA Disabled"
+msgstr "Двуфакторната защита е изключена"
+
+#: packages/lib/constants/auth.ts
+msgid "2FA Enabled"
+msgstr "Двуфакторната защита е включена"
 
 #: apps/remix/app/components/dialogs/admin-user-reset-two-factor-dialog.tsx
 msgid "2FA Reset"
@@ -1283,6 +1298,18 @@ msgstr "Нов член се присъедини към организация�
 msgid "A password reset email has been sent, if you have an account you should see it in your inbox shortly."
 msgstr "Ако имате акаунт, скоро ще получите имейл за нова парола."
 
+#: packages/lib/constants/validation-messages.ts
+msgid "A read-only field must have a value greater than 0"
+msgstr "Поле само за четене трябва да има стойност, по-голяма от 0"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "A read-only field must have text"
+msgstr "Поле само за четене трябва да съдържа текст"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "A reason is required"
+msgstr "Посочете причина"
+
 #: packages/email/template-components/template-recipient-removed-by-admin.tsx
 #: packages/lib/jobs/definitions/emails/send-admin-recipient-removed-emails.handler.ts
 msgid "A recipient has been removed from your document"
@@ -1399,6 +1426,7 @@ msgstr "Достъпът е изключен"
 msgid "Access enabled"
 msgstr "Достъпът е включен"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-dialog.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 #: apps/remix/app/components/general/unified-settings-layout.tsx
@@ -1558,6 +1586,7 @@ msgstr "Активни абонаменти"
 msgid "Activity"
 msgstr "Активност"
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
 #: apps/remix/app/components/dialogs/team-email-add-dialog.tsx
 #: apps/remix/app/components/general/document/document-attachments-popover.tsx
 #: apps/remix/app/components/general/document/embedded-editor-attachment-popover.tsx
@@ -1777,11 +1806,20 @@ msgstr "Добави получатели"
 msgid "Add recipients to your document"
 msgstr "Добавете получатели към документа"
 
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+msgid "Add seats to your subscription, or remove a member or an invitation first."
+msgstr "Добавете работни места към абонамента си или първо премахнете член или покана."
+
 #: apps/remix/app/components/embed/authoring/configure-document-recipients.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx
 #: packages/ui/primitives/document-flow/add-signers.tsx
 msgid "Add Signer"
 msgstr "Добави подписващ"
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+#: apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx
+msgid "Add signer by ЕИК"
+msgstr "Добавяне на подписващ по ЕИК"
 
 #: apps/remix/app/components/general/document/document-edit-form.tsx
 msgid "Add Signers"
@@ -1835,6 +1873,10 @@ msgstr "Добавете този адрес към разрешените ад�
 msgid "Add transport"
 msgstr "Добави транспорт"
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "Added"
+msgstr "Добавено"
+
 #: apps/remix/app/components/tables/admin-tags-table.tsx
 #: apps/remix/app/components/tables/admin-tags-table.tsx
 msgid "Added by"
@@ -1872,6 +1914,7 @@ msgstr "Администратор"
 msgid "Admin Actions"
 msgstr "Администраторски действия"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 msgid "Admin panel"
 msgstr "Администраторски панел"
@@ -1928,7 +1971,7 @@ msgid "After submission, a document will be automatically generated and added to
 msgstr "След изпращане документът ще бъде създаден автоматично и добавен в страницата с документи. Ще получите и известие по имейл."
 
 #: apps/remix/app/components/aftersign/after-footer.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: packages/email/template-components/template-footer.tsx
 msgid "Aftergroup Ltd."
 msgstr "Афтъргруп ЕООД"
@@ -2000,9 +2043,13 @@ msgid "All recipients will be notified"
 msgstr "Всички получатели ще бъдат уведомени"
 
 #: apps/remix/app/components/aftersign/after-footer.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 msgid "All rights reserved."
 msgstr "Всички права запазени."
+
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+msgid "All seats are taken"
+msgstr "Всички работни места са заети"
 
 #: packages/email/template-components/template-document-cancel.tsx
 msgid "All signatures have been voided."
@@ -2423,9 +2470,9 @@ msgstr "Възникна неизвестна грешка при изтрива
 msgid "An unknown error occurred while moving the folder."
 msgstr "Възникна неизвестна грешка при преместването на папката."
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/analytics/analytics-page-header.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.analytics._index.tsx
@@ -2574,6 +2621,10 @@ msgctxt "Recipient role progressive verb"
 msgid "Approving"
 msgstr "Одобряване"
 
+#: packages/lib/constants/i18n.ts
+msgid "Arabic"
+msgstr "Арабски"
+
 #: apps/remix/app/components/dialogs/assistant-confirmation-dialog.tsx
 msgid "Are you sure you want to complete the document? This action cannot be undone. Please ensure that you have completed prefilling all relevant fields before proceeding."
 msgstr "Сигурни ли сте, че искате да завършите документа? Това не може да бъде отменено. Уверете се, че сте попълнили предварително всички нужни полета."
@@ -2693,6 +2744,10 @@ msgstr "Помощ"
 msgid "At least one signature type must be enabled"
 msgstr "Трябва да е разрешен поне един вид подпис"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "At least one signer is required"
+msgstr "Необходим е поне един подписващ"
+
 #: apps/remix/app/components/general/document/document-attachments-popover.tsx
 #: apps/remix/app/components/general/document/embedded-editor-attachment-popover.tsx
 msgid "Attachment added successfully."
@@ -2735,6 +2790,10 @@ msgstr "Одитни дневници"
 #: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Authentication Level"
 msgstr "Ниво на удостоверяване"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Authentication portal"
+msgstr "Портал за вход"
 
 #: apps/remix/app/routes/_unauthenticated+/o.$orgUrl.signin.tsx
 msgid "Authentication Portal Not Found"
@@ -2972,7 +3031,7 @@ msgstr "URL на марката"
 msgid "Browser"
 msgstr "Браузър"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 msgid "Built on Documenso (AGPL-3.0)"
 msgstr "Изграден върху Documenso (AGPL-3.0)"
 
@@ -3165,7 +3224,6 @@ msgstr "Не намирате някого?"
 #: apps/remix/app/components/general/document/embedded-editor-attachment-popover.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: apps/remix/app/components/general/teams/team-email-usage.tsx
-#: apps/remix/app/components/tables/documents-table-action-dropdown.tsx
 #: apps/remix/app/components/tables/envelopes-table-bulk-action-bar.tsx
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
@@ -3178,6 +3236,7 @@ msgid "Cancel"
 msgstr "Отказ"
 
 #: apps/remix/app/components/dialogs/envelope-cancel-dialog.tsx
+#: apps/remix/app/components/tables/documents-table-action-dropdown.tsx
 msgid "Cancel document"
 msgstr "Отмени документа"
 
@@ -3200,6 +3259,10 @@ msgstr "Отменен"
 #: apps/remix/app/components/dialogs/passkey-create-dialog.tsx
 msgid "Cancelled by user"
 msgstr "Отменен от потребителя"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Cannot be more than 72 characters in length"
+msgstr "Не може да е повече от 72 знака"
 
 #: apps/remix/app/components/embed/authoring/configure-document-upload.tsx
 msgid "Cannot remove document"
@@ -3245,6 +3308,12 @@ msgstr "Получатели на копие"
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/date-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/email-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/initials-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/name-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Center"
 msgstr "Център"
 
@@ -3303,6 +3372,7 @@ msgstr "Проверете имейла си"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Checkbox"
 msgstr "Отметка"
@@ -3473,6 +3543,10 @@ msgstr "Въведете Client Secret"
 #: packages/ui/primitives/sheet.tsx
 msgid "Close"
 msgstr "Затвори"
+
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Close menu"
+msgstr "Затвори менюто"
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Code from the sender"
@@ -3924,6 +3998,10 @@ msgstr "Копирано"
 msgid "Copy"
 msgstr "Копирай"
 
+#: apps/remix/app/components/general/template/template-direct-link-badge.tsx
+msgid "Copy direct link"
+msgstr "Копиране на директния линк"
+
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 msgid "Copy it now to verify requests. You won't be able to see it again."
 msgstr "Копирайте го сега, за да проверявате заявките. Няма да можете да го видите отново."
@@ -3992,6 +4070,10 @@ msgstr "Броячът е нулиран."
 msgid "Create"
 msgstr "Създай"
 
+#: packages/ui/primitives/multiselect.tsx
+msgid "Create \"{inputValue}\""
+msgstr "Създаване на „{inputValue}“"
+
 #: packages/email/template-components/template-document-self-signed.tsx
 msgid "Create a <0>free account</0> to access your signed documents at any time."
 msgstr "Създайте <0>безплатен профил</0>, за да виждате подписаните си документи по всяко време."
@@ -4048,8 +4130,8 @@ msgid "Create an organisation to get started."
 msgstr "Създайте организация, за да започнете."
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
-msgid "Create and manage API tokens. See our <0>documentation</0> for more information."
-msgstr "Създавайте и управлявайте API токени. Повече вижте в <0>документацията</0>."
+msgid "Create and manage API tokens. The <0>API reference</0> lists every endpoint."
+msgstr "Създавайте и управлявайте API токени. В <0>описанието на API</0> са изброени всички заявки."
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Create and send"
@@ -4315,6 +4397,10 @@ msgstr "Имейл домейните засега могат да се наст
 msgid "Custom {0} MB file"
 msgstr "Файл до {0} MB"
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Custom branding"
+msgstr "Собствено брандиране"
+
 #: apps/remix/app/components/dialogs/branding-preferences-reset-dialog.tsx
 msgid "Custom branding enabled setting"
 msgstr "Настройка за собствено брандиране"
@@ -4392,6 +4478,7 @@ msgstr "Пунктир"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Date"
 msgstr "Дата"
@@ -4621,6 +4708,7 @@ msgstr "Изтрий акаунта"
 #: apps/remix/app/components/dialogs/account-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-user-delete-dialog.tsx
 msgid "Delete Account"
 msgstr "Изтрий акаунта"
 
@@ -4744,10 +4832,19 @@ msgstr "Изтриваме акаунта..."
 msgid "Deletion scheduled"
 msgstr "Изтриването е насрочено"
 
+#: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 #: apps/remix/app/components/forms/admin-rule-form.tsx
 #: apps/remix/app/components/forms/admin-tag-form.tsx
 msgid "Description"
 msgstr "Описание"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Description cannot be longer than 256 characters"
+msgstr "Описанието не може да е по-дълго от 256 знака"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Description is required"
+msgstr "Описанието е задължително"
 
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
 msgid "Destination"
@@ -4907,6 +5004,7 @@ msgstr "Деактивирай акаунта"
 
 #: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
 msgid "Disable Account"
 msgstr "Деактивирай акаунта"
 
@@ -4945,10 +5043,6 @@ msgstr "Деактивирането на потребителя не спира
 #: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
 msgid "Disabling the user results in the user not being able to use the account. It also disables all the related contents such as subscription, webhooks, teams, and API keys."
 msgstr "Деактивираният потребител не може да използва акаунта си. Деактивират се и свързаните с него абонамент, уебхукове, екипи и API ключове."
-
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Discord"
-msgstr "Discord"
 
 #: apps/remix/app/components/dialogs/organisation-email-create-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-email-update-dialog.tsx
@@ -5414,13 +5508,9 @@ msgstr "Брой документи"
 msgid "Document will be permanently deleted"
 msgstr "Документът ще бъде изтрит завинаги"
 
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Documentation"
-msgstr "Документация"
-
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-nav-desktop.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
 #: apps/remix/app/components/general/claim-limit-fields.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-upload-page.tsx
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
@@ -5571,6 +5661,7 @@ msgstr "Без повторение"
 msgid "Don't transfer (Delete all documents)"
 msgstr "Без прехвърляне (изтрий всички документи)"
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 msgid "Done"
@@ -5653,6 +5744,10 @@ msgstr "Чернови"
 msgid "Drafted Documents"
 msgstr "Чернови"
 
+#: apps/remix/app/components/aftersign/documents-status-overview.tsx
+msgid "Drafts"
+msgstr "Чернови"
+
 #: packages/ui/primitives/document-dropzone.tsx
 msgid "Drag & drop your document here."
 msgstr "Пуснете документа тук."
@@ -5685,6 +5780,7 @@ msgstr "Пуснете документа тук"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx
 #: packages/ui/primitives/document-flow/add-fields.tsx
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Dropdown"
 msgstr "Падащо меню"
@@ -5892,6 +5988,7 @@ msgstr "Информация за електронния подпис"
 #: packages/ui/primitives/document-flow/add-signers.tsx
 #: packages/ui/primitives/document-flow/add-subject.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 #: packages/ui/primitives/template-flow/add-template-placeholder-recipients.tsx
 #: packages/ui/primitives/template-flow/add-template-placeholder-recipients.tsx
@@ -5957,6 +6054,10 @@ msgstr "Имейл домейнът не е намерен"
 msgid "Email Domain Settings"
 msgstr "Настройки на имейл домейна"
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Email domains"
+msgstr "Имейл домейни"
+
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains._index.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains._index.tsx
@@ -5977,6 +6078,13 @@ msgstr "Имейлът е задължителен"
 #: packages/lib/constants/admin-rules-translations.ts
 msgid "Email is sent"
 msgstr "Имейлът е изпратен"
+
+#: apps/remix/app/components/general/document/document-page-view-recipients.tsx
+#: apps/remix/app/components/tables/documents-table.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Email not delivered"
+msgstr "Имейлът не е доставен"
 
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "Email Options"
@@ -6098,6 +6206,10 @@ msgstr "Имейлът за потвърждение е изпратен отн�
 msgid "Emails"
 msgstr "Имейли"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Emails must be unique"
+msgstr "Имейлите трябва да са различни"
+
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Emails the organisation owner to let them know their limits have been updated. No email is sent if no limits changed."
 msgstr "Изпраща имейл на собственика на организацията, че лимитите му са обновени. Ако нищо не е променено, имейл не се изпраща."
@@ -6105,6 +6217,22 @@ msgstr "Изпраща имейл на собственика на органи�
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
 msgid "Embed sessions"
 msgstr "Вградени сесии"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Embedded document editor"
+msgstr "Вграден редактор на документи"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Embedded editor without our brand"
+msgstr "Вграден редактор без нашия бранд"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Embedded signing"
+msgstr "Вградено подписване"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Embedded signing without our brand"
+msgstr "Вградено подписване без нашия бранд"
 
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 msgid "Embedding, 5 members included and more"
@@ -6135,6 +6263,7 @@ msgstr "Разреши достъпа"
 msgid "Enable account"
 msgstr "Активирай акаунта"
 
+#: apps/remix/app/components/dialogs/admin-user-enable-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-enable-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-enable-dialog.tsx
 msgid "Enable Account"
@@ -6318,6 +6447,10 @@ msgstr "Въведете текст"
 #: apps/remix/app/components/forms/2fa/two-factor-code-dialog.tsx
 msgid "Enter the code from your authenticator app to continue."
 msgstr "Въведете кода от приложението за удостоверяване, за да продължите."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "Enter the company's ЕИК to see who can sign for it according to the Commercial Register."
+msgstr "Въведете ЕИК на фирмата, за да видите кой я представлява според Търговския регистър."
 
 #: apps/remix/app/components/dialogs/organisation-email-domain-create-dialog.tsx
 msgid "Enter the domain you want to use for sending emails (without http:// or www)"
@@ -6603,10 +6736,6 @@ msgstr "Всички подписаха"
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed! You will receive an email copy of the signed document."
 msgstr "Всички подписаха! Ще получите копие на подписания документ по имейл."
-
-#: packages/ui/components/document/document-visibility-select.tsx
-msgid "Examples"
-msgstr "Примери"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Exceeded"
@@ -6975,6 +7104,10 @@ msgstr "Филтър по роля"
 msgid "Filter by status"
 msgstr "Филтър по статус"
 
+#: apps/remix/app/components/aftersign/documents-status-overview.tsx
+msgid "Finished"
+msgstr "Завършени"
+
 #: packages/lib/utils/settings-nav.test.ts
 msgid "First"
 msgstr "Първи"
@@ -7270,6 +7403,10 @@ msgstr "Отидете в <0>настройките на публичния пр
 msgid "Go to your settings"
 msgstr "Към настройките"
 
+#: packages/lib/constants/i18n.ts
+msgid "Greek"
+msgstr "Гръцки"
+
 #: packages/ui/primitives/signature-pad/signature-pad-color-picker.tsx
 msgid "Green"
 msgstr "Зелено"
@@ -7453,6 +7590,10 @@ msgstr "Скрий лицензния ключ"
 msgid "Hide Option Labels"
 msgstr "Скрий етикетите на опциите"
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Hide the \"Powered by\" line"
+msgstr "Скриване на реда „Powered by“"
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-content-drag-drop.tsx
 #: packages/lib/utils/envelope-content-translations.ts
 msgid "Highlight"
@@ -7465,6 +7606,10 @@ msgstr "Цвят на маркирането"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 msgid "Highlight Settings"
 msgstr "Настройки на маркирането"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "HIPAA"
+msgstr "HIPAA"
 
 #: apps/remix/app/components/dialogs/folder-move-dialog.tsx
 #: apps/remix/app/components/general/folder/folder-grid.tsx
@@ -7640,8 +7785,7 @@ msgctxt "Subscription status"
 msgid "Inactive"
 msgstr "Неактивен"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/document/document-status.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 msgid "Inbox"
@@ -7746,6 +7890,7 @@ msgstr "Наследен абонаментен план"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Initials"
 msgstr "Инициали"
@@ -7779,14 +7924,23 @@ msgstr "Грешен код. Опитайте отново."
 msgid "Invalid direct link template"
 msgstr "Невалиден шаблон с директна връзка"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Invalid domain name"
+msgstr "Невалидно име на домейн"
+
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Invalid domains"
 msgstr "Невалидни домейни"
 
 #: apps/remix/app/components/general/default-recipients-multiselect-combobox.tsx
+#: packages/lib/constants/validation-messages.ts
 #: packages/ui/primitives/document-flow/add-signers.types.ts
 msgid "Invalid email"
 msgstr "Невалиден имейл"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Invalid email address"
+msgstr "Невалиден имейл адрес"
 
 #: apps/remix/app/routes/embed+/v2+/authoring+/envelope.create._index.tsx
 #: apps/remix/app/routes/embed+/v2+/authoring+/envelope.edit.$id.tsx
@@ -7828,6 +7982,10 @@ msgstr "Невалиден токен"
 #: apps/remix/app/components/forms/reset-password.tsx
 msgid "Invalid token provided. Please try again."
 msgstr "Невалиден токен. Опитайте отново."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Invalid URL"
+msgstr "Невалиден URL адрес"
 
 #: apps/remix/app/components/general/organisations/organisation-invitations.tsx
 msgid "Invitation accepted"
@@ -8000,10 +8158,6 @@ msgstr "Присъединете се към {organisationName} в Aftersign"
 msgid "Join conditions with"
 msgstr "Свържи условията с"
 
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Join our community on <0>Discord</0> for community support and discussion."
-msgstr "Присъединете се към общността в <0>Discord</0> за помощ и дискусии."
-
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
@@ -8039,6 +8193,11 @@ msgstr "Корейски"
 msgid "Label"
 msgstr "Етикет"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Label is required"
+msgstr "Етикетът е задължителен"
+
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
@@ -8173,6 +8332,12 @@ msgstr "Напусни организацията"
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/date-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/email-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/initials-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/name-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Left"
 msgstr "Ляво"
 
@@ -8271,6 +8436,14 @@ msgstr "Връзката не е достъпна"
 msgid "Link your Documenso account"
 msgstr "Свържете профила си в Aftersign"
 
+#: packages/lib/constants/auth.ts
+msgid "Linked account to organisation"
+msgstr "Акаунтът е свързан с организация"
+
+#: packages/lib/constants/auth.ts
+msgid "Linked account to SSO"
+msgstr "Акаунтът е свързан с SSO"
+
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
@@ -8320,6 +8493,10 @@ msgstr "Зареждаме предложения..."
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
 msgid "Loading..."
 msgstr "Зареждане..."
+
+#: packages/ui/components/common/local-time.tsx
+msgid "Local"
+msgstr "Местно"
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "Local timezone"
@@ -8654,6 +8831,10 @@ msgstr "Членове"
 msgid "Members that currently belong to this team."
 msgstr "Текущи членове на екипа."
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Menu"
+msgstr "Меню"
+
 #: apps/remix/app/components/forms/support-ticket-form.tsx
 msgid "Message"
 msgstr "Съобщение"
@@ -8665,6 +8846,10 @@ msgstr "Съобщение"
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "Message <0>(Optional)</0>"
 msgstr "Съобщение <0>(по избор)</0>"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Message must be at least 10 characters"
+msgstr "Съобщението трябва да е поне 10 знака"
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
@@ -8679,6 +8864,10 @@ msgstr "Мин."
 #: apps/remix/app/components/general/admin-rules/admin-rule-condition-fields.tsx
 msgid "min, max"
 msgstr "мин., макс."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Minimum value cannot be greater than maximum value"
+msgstr "Минималната стойност не може да е по-голяма от максималната"
 
 #: apps/remix/app/utils/toast-error-messages.ts
 #: apps/remix/app/utils/toast-error-messages.ts
@@ -8798,6 +8987,14 @@ msgstr "Премести нагоре"
 msgid "Multiple access methods can be selected."
 msgstr "Можете да изберете няколко начина за достъп."
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Must be at least 6 characters in length"
+msgstr "Трябва да е поне 6 знака"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Must be at least 8 characters in length"
+msgstr "Трябва да е поне 8 знака"
+
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
 msgid "Must use HTTPS and respond within 5 seconds."
@@ -8812,6 +9009,10 @@ msgstr "Моята папка"
 #: apps/remix/app/components/tables/internal-audit-log-table.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/render-audit-logs.ts
+#: packages/lib/server-only/pdf/render-audit-logs.ts
+#: packages/lib/server-only/pdf/render-audit-logs.ts
+#: packages/lib/server-only/pdf/render-audit-logs.ts
+#: packages/lib/server-only/pdf/render-certificate.ts
 msgid "N/A"
 msgstr "Няма"
 
@@ -8851,6 +9052,7 @@ msgstr "Няма"
 #: packages/ui/primitives/document-flow/add-signers.tsx
 #: packages/ui/primitives/document-flow/add-signers.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 #: packages/ui/primitives/template-flow/add-template-placeholder-recipients.tsx
 #: packages/ui/primitives/template-flow/add-template-placeholder-recipients.tsx
@@ -8865,7 +9067,20 @@ msgstr "Име (А–Я)"
 msgid "Name (Z-A)"
 msgstr "Име (Я–А)"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Name cannot be more than 100 characters."
+msgstr "Името не може да е повече от 100 знака."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Name cannot contain URLs."
+msgstr "Името не може да съдържа линкове."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Name contains invalid characters."
+msgstr "Името съдържа непозволени знаци."
+
 #: apps/remix/app/components/dialogs/sign-field-name-dialog.tsx
+#: packages/lib/constants/validation-messages.ts
 msgid "Name is required"
 msgstr "Името е задължително"
 
@@ -8881,9 +9096,17 @@ msgstr "Именувани изпращачи с настройки по под�
 msgid "Navigate"
 msgstr "Навигация"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Navigation"
+msgstr "Навигация"
+
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Near limit"
 msgstr "Близо до лимита"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
+msgid "Need help with Aftersign? Here is how to reach us."
+msgstr "Имате нужда от помощ с Aftersign? Ето как да се свържете с нас."
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Need to sign documents?"
@@ -8968,6 +9191,7 @@ msgstr "Име на следващия получател"
 #: apps/remix/app/components/forms/certificate-preferences-form.tsx
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 #: apps/remix/app/components/forms/email-preferences-form.tsx
+#: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 #: apps/remix/app/components/tables/admin-document-recipients-table.tsx
 msgid "No"
 msgstr "Не"
@@ -8999,6 +9223,10 @@ msgstr "Няма активност през последните 90 дни."
 #: apps/remix/app/utils/analytics.ts
 msgid "No activity in the selected range."
 msgstr "Няма активност в избрания период."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "No company with this ЕИК was found in the Commercial Register."
+msgstr "В Търговския регистър няма фирма с този ЕИК."
 
 #: apps/remix/app/components/general/pdf-viewer/envelope-pdf-viewer.tsx
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer.tsx
@@ -9340,6 +9568,7 @@ msgstr "Уведоми организацията за промяната на �
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Number"
 msgstr "Число"
@@ -9374,6 +9603,10 @@ msgstr "от изпратените документи са завършени"
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Off"
 msgstr "Изключено"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Old document format"
+msgstr "Стар формат на документите"
 
 #: apps/remix/app/components/general/folder/folder-sort-dropdown.tsx
 msgid "Oldest first"
@@ -9419,6 +9652,14 @@ msgstr "След промяна на DNS записите може да мина
 msgid "Once your template is set up, share the link anywhere you want. The person who opens the link will be able to enter their information in the direct link recipient field and complete any other fields assigned to them."
 msgstr "Когато шаблонът е готов, споделете линка където искате. Човекът, който го отвори, ще въведе данните си в полето за получател по директен линк и ще попълни останалите си полета."
 
+#: packages/lib/constants/validation-messages.ts
+msgid "One lowercase character"
+msgstr "Трябва да има поне една малка буква"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "One number"
+msgstr "Трябва да има поне една цифра"
+
 #: apps/remix/app/components/embed/multisign/multi-sign-document-list.tsx
 msgid "One of the documents in the current bundle has a signing role that is not compatible with the current signing experience."
 msgstr "Един от документите в пакета има роля за подписване, която не се поддържа в текущия режим на подписване."
@@ -9434,6 +9675,14 @@ msgstr "Един или повече елементи за изображени�
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "One or more of your required fields have not been saved. Please refresh the page, complete any empty required fields, and try again."
 msgstr "Едно или повече задължителни полета не са запазени. Презаредете страницата, попълнете празните задължителни полета и опитайте отново."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "One special character is required"
+msgstr "Трябва да има поне един специален знак"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "One uppercase character"
+msgstr "Трябва да има поне една главна буква"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Only .jpg, .png, and .webp files are accepted"
@@ -9487,6 +9736,7 @@ msgstr "Плътност"
 msgid "Open"
 msgstr "Отвори"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "Open menu"
 msgstr "Отвори менюто"
@@ -9840,9 +10090,17 @@ msgstr "Ключ за достъп"
 msgid "Passkey already exists for the provided authenticator"
 msgstr "Вече има ключ за достъп за това устройство"
 
+#: packages/lib/constants/auth.ts
+msgid "Passkey created"
+msgstr "Създаден ключ за достъп"
+
 #: apps/remix/app/components/dialogs/passkey-create-dialog.tsx
 msgid "Passkey creation cancelled due to one of the following reasons:"
 msgstr "Създаването на ключ за достъп е прекъснато по една от следните причини:"
+
+#: packages/lib/constants/auth.ts
+msgid "Passkey deleted"
+msgstr "Изтрит ключ за достъп"
 
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
 msgid "Passkey has been removed"
@@ -9860,6 +10118,14 @@ msgstr "Име на ключа за достъп"
 #: packages/lib/server-only/pdf/generate-certificate-pdf.ts
 msgid "Passkey Re-Authentication"
 msgstr "Повторно потвърждение с ключ за достъп"
+
+#: packages/lib/constants/auth.ts
+msgid "Passkey sign in failed"
+msgstr "Неуспешен вход с ключ за достъп"
+
+#: packages/lib/constants/auth.ts
+msgid "Passkey updated"
+msgstr "Обновен ключ за достъп"
 
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.passkeys.tsx
@@ -9892,10 +10158,22 @@ msgstr "Парола"
 msgid "Password authentication unavailable"
 msgstr "Влизането с парола не е налично"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Password is required"
+msgstr "Паролата е задължителна"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Password must be at most 72 characters long"
+msgstr "Паролата трябва да е най-много 72 знака"
+
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/generate-certificate-pdf.ts
 msgid "Password Re-Authentication"
 msgstr "Повторно потвърждение с парола"
+
+#: packages/lib/constants/auth.ts
+msgid "Password reset"
+msgstr "Паролата е нулирана"
 
 #: packages/email/templates/forgot-password.tsx
 msgid "Password Reset Requested"
@@ -9924,12 +10202,21 @@ msgstr "Входът с парола е изключен. Свържете се 
 
 #: apps/remix/app/components/forms/password.tsx
 #: apps/remix/app/components/forms/reset-password.tsx
+#: packages/lib/constants/auth.ts
 msgid "Password updated"
 msgstr "Паролата е обновена"
 
 #: packages/email/template-components/template-reset-password.tsx
 msgid "Password updated!"
 msgstr "Паролата е обновена!"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Passwords do not match"
+msgstr "Паролите не съвпадат"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Passwords don't match"
+msgstr "Паролите не съвпадат"
 
 #: apps/remix/app/components/general/admin-license-card.tsx
 #: apps/remix/app/components/tables/user-billing-organisations-table.tsx
@@ -10164,6 +10451,10 @@ msgstr "Не затваряйте този раздел. Доставчикът 
 msgid "Please enter a number"
 msgstr "Въведете число"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Please enter a valid name."
+msgstr "Въведете валидно име."
+
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 msgid "Please enter a valid number"
 msgstr "Въведете валидно число"
@@ -10171,6 +10462,10 @@ msgstr "Въведете валидно число"
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Please enter a valid URL"
 msgstr "Въведете валиден URL"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Please enter a valid URL, make sure you include http:// or https:// part of the url."
+msgstr "Въведете валиден URL адрес, включително http:// или https://."
 
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 msgid "Please enter a value"
@@ -10420,6 +10715,7 @@ msgstr "Продължи"
 msgid "Processing document"
 msgstr "Документът се обработва"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/profile.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/profile.tsx
@@ -10442,6 +10738,7 @@ msgstr "Промяната на профила е блокирана"
 
 #: apps/remix/app/components/forms/profile.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
+#: packages/lib/constants/auth.ts
 msgid "Profile updated"
 msgstr "Профилът е обновен"
 
@@ -10500,6 +10797,7 @@ msgstr "Бързи действия"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Radio"
 msgstr "Избор (радио)"
@@ -10538,10 +10836,6 @@ msgstr "Само за четене"
 #: packages/ui/components/document/envelope-recipient-field-tooltip.tsx
 msgid "Read Only"
 msgstr "Само за четене"
-
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Read our documentation to get started with Documenso."
-msgstr "Прочетете документацията, за да започнете с Aftersign."
 
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "Read Status"
@@ -11157,6 +11451,10 @@ msgstr "Изисквай ключ за достъп (passkey)"
 msgid "Require password"
 msgstr "Изисквай парола"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Required"
+msgstr "Задължително"
+
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/checkbox-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
@@ -11259,6 +11557,7 @@ msgstr "Нулирайте двуфакторната защита на потр
 msgid "Reset to defaults"
 msgstr "Върни стойностите по подразбиране"
 
+#: apps/remix/app/components/dialogs/admin-user-reset-two-factor-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-reset-two-factor-dialog.tsx
 msgid "Reset Two Factor Authentication"
 msgstr "Нулирай двуфакторната защита"
@@ -11372,6 +11671,12 @@ msgstr "Прекрати всички сесии"
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/date-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/email-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/initials-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/name-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Right"
 msgstr "Дясно"
 
@@ -11404,6 +11709,10 @@ msgstr "Роля"
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
 msgid "Roles"
 msgstr "Роли"
+
+#: packages/lib/constants/i18n.ts
+msgid "Romanian"
+msgstr "Румънски"
 
 #. placeholder {0}: rowError.row
 #. placeholder {1}: rowError.column
@@ -11553,6 +11862,9 @@ msgstr "Запечатването е стартирано"
 msgid "Sealing job started"
 msgstr "Запечатването започна"
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/app-nav-desktop.tsx
 #: apps/remix/app/components/tables/webhook-calls-table.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.members.tsx
@@ -11706,6 +12018,10 @@ msgstr "Тайна"
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 msgid "Secret copied to clipboard"
 msgstr "Тайната е копирана"
+
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Sections"
+msgstr "Раздели"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
@@ -11927,6 +12243,7 @@ msgstr "Изберете членовете, които да включите в
 msgid "Select triggers"
 msgstr "Изберете тригери"
 
+#: apps/remix/app/components/general/multiselect-role-combobox.tsx
 #: packages/ui/primitives/multi-select-combobox.tsx
 msgid "Select values..."
 msgstr "Изберете стойности..."
@@ -12109,7 +12426,12 @@ msgstr "Изпратени през периода"
 msgid "Separate branding per team"
 msgstr "Отделно брандиране за всеки екип"
 
+#: packages/lib/constants/i18n.ts
+msgid "Serbian"
+msgstr "Сръбски"
+
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
+#: packages/lib/constants/auth.ts
 msgid "Session revoked"
 msgstr "Сесията е прекратена"
 
@@ -12154,10 +12476,9 @@ msgstr "Настройте шаблона и данните за получат�
 msgid "Set your password for Documenso"
 msgstr "Задайте парола за Aftersign"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
 #: apps/remix/app/components/general/folder/folder-card.tsx
@@ -12327,10 +12648,19 @@ msgstr "Подпишете тук"
 #: apps/remix/app/components/forms/signin.tsx
 #: apps/remix/app/routes/_unauthenticated+/o.$orgUrl.signin.tsx
 #: apps/remix/app/routes/_unauthenticated+/o.$orgUrl.signin.tsx
+#: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 #: apps/remix/app/routes/_unauthenticated+/signin.tsx
 #: packages/email/template-components/template-reset-password.tsx
 msgid "Sign In"
 msgstr "Вход"
+
+#: packages/lib/constants/auth.ts
+msgid "Sign in 2FA attempt failed"
+msgstr "Неуспешен код за двуфакторна защита"
+
+#: packages/lib/constants/auth.ts
+msgid "Sign in attempt failed"
+msgstr "Неуспешен опит за вход"
 
 #: apps/remix/app/routes/embed+/auth+/complete.tsx
 msgid "Sign in did not complete. Close this window and try again."
@@ -12370,7 +12700,7 @@ msgstr "Вход при доставчика за подписване"
 msgid "Sign in with your signing provider to continue"
 msgstr "Влезте при доставчика за подписване, за да продължите"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 msgid "Sign Out"
 msgstr "Изход"
@@ -12416,11 +12746,13 @@ msgstr "Регистрация с OIDC"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-form.tsx
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
+#: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/render-certificate.ts
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Signature"
@@ -12475,6 +12807,14 @@ msgstr "Подписан"
 msgid "Signed in"
 msgstr "Влязъл"
 
+#: packages/lib/constants/auth.ts
+msgid "Signed In"
+msgstr "Вход"
+
+#: packages/lib/constants/auth.ts
+msgid "Signed Out"
+msgstr "Изход"
+
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 msgid "Signer"
 msgstr "Подписващ"
@@ -12493,6 +12833,10 @@ msgstr "Действия на подписващия"
 msgctxt "Recipient role plural name"
 msgid "Signers"
 msgstr "Подписващи"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Signers must have unique names"
+msgstr "Подписващите трябва да имат различни имена"
 
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "Signers that Signed Up"
@@ -12570,6 +12914,10 @@ msgstr "Ред на подписване"
 msgid "Signing order is enabled."
 msgstr "Редът на подписване е включен."
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Signing reminders"
+msgstr "Напомняния за подписване"
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 msgid "Signing Reminders"
 msgstr "Напомняния за подписване"
@@ -12606,6 +12954,10 @@ msgstr "Срокът за подписване на „{documentName}“ от �
 #: packages/lib/utils/document-audit-logs.ts
 msgid "Signing window expired for {0}"
 msgstr "Срокът за подписване на {0} изтече"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Signing with a qualified certificate (CSC)"
+msgstr "Подписване с квалифицирано удостоверение (CSC)"
 
 #: apps/remix/app/components/embed/embed-popup-auth.tsx
 msgid "Signing you in..."
@@ -12953,6 +13305,10 @@ msgstr "Тема"
 msgid "Subject <0>(Optional)</0>"
 msgstr "Тема <0>(по избор)</0>"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Subject is required"
+msgstr "Темата е задължителна"
+
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Submission blocked"
 msgstr "Изпращането е блокирано"
@@ -12991,6 +13347,11 @@ msgstr "Абонаментният план е обновен."
 #: apps/remix/app/routes/_authenticated+/admin+/claims.tsx
 msgid "Subscription Claims"
 msgstr "Абонаментни планове"
+
+#. placeholder {0}: i18n._(SUBSCRIPTION_STATUS_MAP[organisation.subscription.status])
+#: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
+msgid "Subscription found: {0}"
+msgstr "Намерен е абонамент: {0}"
 
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 msgid "Subscription invalid"
@@ -13344,6 +13705,7 @@ msgstr "Адрес на екипа"
 msgid "Team URL"
 msgstr "Адрес на екипа"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
@@ -13473,9 +13835,9 @@ msgstr "Шаблонът е качен"
 msgid "Template usage"
 msgstr "Използване на шаблони"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-nav-desktop.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
@@ -13548,6 +13910,7 @@ msgstr "test@example.com"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Text"
 msgstr "Текст"
@@ -13626,6 +13989,10 @@ msgstr "Методи за удостоверяване, нужни на полу
 #: packages/ui/components/document/document-global-auth-access-select.tsx
 msgid "The authentication methods required for recipients to view the document."
 msgstr "Методи за удостоверяване, нужни на получателите, за да видят документа."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "The Commercial Register cannot be reached right now. Add the signer by hand or try again later."
+msgstr "В момента няма връзка с Търговския регистър. Добавете подписващия ръчно или опитайте по-късно."
 
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The content to show in the banner, HTML is allowed"
@@ -13782,6 +14149,10 @@ msgstr "Имейлът, който ще се показва в полето „�
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "The email blocklist has been updated successfully."
 msgstr "Списъкът с блокирани имейли е обновен."
+
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "The email could not be delivered to at least one recipient. Check the address and try again."
+msgstr "Имейлът не стигна до поне един получател. Проверете адреса и опитайте отново."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains.$id.tsx
 msgid "The email domain you are looking for may have been removed, renamed or may have never existed."
@@ -13962,6 +14333,22 @@ msgstr "Получателят трябва да подпише документ
 msgid "The recipient is required to view the document for it to be completed."
 msgstr "Получателят трябва да прегледа документа, за да бъде завършен."
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "The register does not say here whether they sign together or separately. Add everyone who has to sign."
+msgstr "Тук не се вижда дали представляват фирмата заедно или поотделно. Добавете всички, които трябва да подпишат."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "The register does not show this company as active. Check before you send."
+msgstr "Според регистъра фирмата не е действаща. Проверете, преди да изпратите."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "The register has no email addresses. Type each signer's email after you add them."
+msgstr "В регистъра няма имейл адреси. Въведете имейла на всеки подписващ, след като го добавите."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "The register lists no representatives for this company. Add the signer by hand."
+msgstr "В регистъра няма вписани представляващи за тази фирма. Добавете подписващия ръчно."
+
 #: apps/remix/app/components/general/admin-rules/admin-rule-tester.tsx
 msgid "The rule is disabled, so it would not be evaluated at all."
 msgstr "Правилото е изключено, затова изобщо няма да бъде проверено."
@@ -14037,6 +14424,15 @@ msgstr "Срокът за подписване на документа „{docum
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The site banner is a message that is shown at the top of the site. It can be used to display important information to your users."
 msgstr "Банерът е съобщение в горната част на сайта. С него можете да покажете важна информация на потребителите."
+
+#: apps/remix/app/components/general/document/document-upload-button-legacy.tsx
+#: apps/remix/app/components/general/envelope/envelope-upload-button.tsx
+msgid "The subscription is stopped"
+msgstr "Абонаментът е спрян"
+
+#: apps/remix/app/components/aftersign/subscription-stopped-banner.tsx
+msgid "The subscription is stopped. You can open and download your documents, but not change anything."
+msgstr "Абонаментът е спрян. Можете да отваряте и изтегляте документите си, но не и да променяте нещо."
 
 #: packages/email/templates/team-email-removed.tsx
 msgid "The team email <0>{teamEmail}</0> has been removed from the following team"
@@ -14158,6 +14554,10 @@ msgstr "Няма документи с изтекли линкове за под
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 msgid "There are no rejected documents. Documents that a recipient declines to sign will appear here."
 msgstr "Няма отказани документи. Тук ще се появяват документите, които получател откаже да подпише."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "There cannot be more than one checked option"
+msgstr "Не може да има повече от една отметната опция"
 
 #: packages/email/template-components/template-recipient-removed-by-admin.tsx
 msgid "There is no action required on your side. If you believe this was a mistake, please contact the document sender."
@@ -14497,6 +14897,10 @@ msgstr "Изображението е по-голямо от {APP_CONTENT_IMAGE_
 msgid "This is how the document will reach the recipients once the document is ready for signing."
 msgstr "Така документът ще стигне до получателите, когато е готов за подписване."
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "This is not a valid ЕИК. Check the digits and try again."
+msgstr "Този ЕИК не е валиден. Проверете цифрите и опитайте отново."
+
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "This is the claim that this organisation was initially created with. Any feature flag changes to this claim will be backported into this organisation."
 msgstr "Това е планът, с който организацията е създадена. Промените във флаговете на този план ще се пренасят и към организацията."
@@ -14685,7 +15089,12 @@ msgstr "Часова зона"
 msgid "Time Zone"
 msgstr "Часова зона"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Timezone is required"
+msgstr "Часовата зона е задължителна"
+
 #: apps/remix/app/components/dialogs/envelope-rename-dialog.tsx
+#: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 #: apps/remix/app/components/embed/authoring/configure-document-view.tsx
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
 #: apps/remix/app/components/tables/documents-table.tsx
@@ -14698,13 +15107,29 @@ msgstr "Часова зона"
 msgid "Title"
 msgstr "Заглавие"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Title can't be empty"
+msgstr "Заглавието не може да е празно"
+
 #: packages/ui/primitives/document-flow/add-settings.types.ts
 msgid "Title cannot be empty"
 msgstr "Заглавието не може да е празно"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Title cannot be longer than 50 characters"
+msgstr "Заглавието не може да е по-дълго от 50 знака"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Title is required"
+msgstr "Заглавието е задължително"
+
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "To accept this invitation you must create an account."
 msgstr "За да приемете поканата, трябва да създадете акаунт."
+
+#: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
+msgid "To accept this invitation, sign in with an After account that uses {email}."
+msgstr "За да приемете поканата, влезте с After акаунт с имейл {email}."
 
 #: apps/remix/app/components/dialogs/team-member-create-dialog.tsx
 msgid "To add members to this team, they must first be invited to the organisation. Only organisation admins and managers can invite new members — please contact one of them to invite members on your behalf."
@@ -14751,8 +15176,8 @@ msgid "To assist with this field, you need to be logged in."
 msgstr "За да помогнете с полето, трябва да сте влезли в профила си."
 
 #: apps/remix/app/components/dialogs/team-member-create-dialog.tsx
-msgid "To be able to add members to a team, you must first add them to the organisation. For more information, please see the <0>documentation</0>."
-msgstr "За да добавите членове към екип, първо трябва да ги добавите към организацията. Повече вижте в <0>документацията</0>."
+msgid "To be able to add members to a team, you must first add them to the organisation."
+msgstr "За да добавите членове в екип, първо ги добавете в организацията."
 
 #: apps/remix/app/components/dialogs/team-email-update-dialog.tsx
 msgid "To change the email you must remove and add a new email address."
@@ -14859,6 +15284,7 @@ msgid "Toggle the switch to show your profile to the public."
 msgstr "Включете превключвателя, за да покажете профила си публично."
 
 #: apps/remix/app/components/forms/2fa/enable-authenticator-app-dialog.tsx
+#: apps/remix/app/components/forms/signin.tsx
 msgid "Token"
 msgstr "Токен"
 
@@ -14877,6 +15303,22 @@ msgstr "Токенът е изтрит"
 #: apps/remix/app/components/forms/reset-password.tsx
 msgid "Token has expired. Please try again."
 msgstr "Токенът е изтекъл. Опитайте отново."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Token is required"
+msgstr "Кодът е задължителен"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Token must at least 4 characters long"
+msgstr "Кодът трябва да е поне 4 знака"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Token must be 6 characters long"
+msgstr "Кодът трябва да е 6 знака"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Token must be at most 10 characters long"
+msgstr "Кодът трябва да е най-много 10 знака"
 
 #: apps/remix/app/routes/embed+/v2+/authoring+/_layout.tsx
 msgid "Token Not Found"
@@ -14983,6 +15425,10 @@ msgstr "Опитайте с по-дълъг период."
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Try again"
 msgstr "Опитай отново"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Turn off emails"
+msgstr "Изключване на имейлите"
 
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not retain your data for training."
@@ -15192,6 +15638,7 @@ msgstr "Разгрупирай"
 #: packages/lib/server-only/pdf/render-certificate.ts
 #: packages/lib/server-only/pdf/render-certificate.ts
 #: packages/lib/server-only/pdf/render-certificate.ts
+#: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Unknown"
 msgstr "Неизвестно"
 
@@ -15213,6 +15660,10 @@ msgstr "Неизвестен доставчик за вход."
 msgid "Unlimited"
 msgstr "Без ограничение"
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Unlimited documents"
+msgstr "Неограничен брой документи"
+
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 msgid "Unlimited documents, API and more"
 msgstr "Неограничени документи, API и още"
@@ -15221,6 +15672,14 @@ msgstr "Неограничени документи, API и още"
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 msgid "Unlink"
 msgstr "Разкачи"
+
+#: packages/lib/constants/auth.ts
+msgid "Unlinked account from organisation"
+msgstr "Акаунтът е разкачен от организация"
+
+#: packages/lib/constants/auth.ts
+msgid "Unlinked account from SSO"
+msgstr "Акаунтът е разкачен от SSO"
 
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
 msgid "Unlock Branding Preferences"
@@ -15318,6 +15777,10 @@ msgstr "Обнови полетата"
 msgid "Update organisation member"
 msgstr "Обнови член на организацията"
 
+#: apps/remix/app/components/tables/organisation-members-table.tsx
+msgid "Update organisation member role"
+msgstr "Промяна на ролята на член на организацията"
+
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
 msgid "Update passkey"
 msgstr "Обнови ключа за достъп"
@@ -15358,10 +15821,18 @@ msgstr "Обнови имейла на екипа"
 msgid "Update team group"
 msgstr "Обнови групата в екипа"
 
+#: apps/remix/app/components/tables/team-groups-table.tsx
+msgid "Update team group role"
+msgstr "Промяна на ролята на екипна група"
+
 #: apps/remix/app/components/dialogs/team-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/team-member-update-dialog.tsx
 msgid "Update team member"
 msgstr "Обнови член на екипа"
+
+#: apps/remix/app/components/tables/team-members-table.tsx
+msgid "Update team member role"
+msgstr "Промяна на ролята на член на екипа"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx
 msgid "Update Template"
@@ -15911,10 +16382,6 @@ msgstr "Виж шаблона на организацията"
 msgid "View owner"
 msgstr "Виж собственика"
 
-#: packages/email/template-components/template-document-self-signed.tsx
-msgid "View plans"
-msgstr "Вижте плановете"
-
 #: apps/remix/app/components/forms/2fa/view-recovery-codes-dialog.tsx
 #: apps/remix/app/components/forms/2fa/view-recovery-codes-dialog.tsx
 msgid "View Recovery Codes"
@@ -15995,10 +16462,18 @@ msgstr "Чакаме останалите да подпишат"
 msgid "Waiting for others to sign"
 msgstr "Чака подписите на останалите"
 
+#: apps/remix/app/components/aftersign/documents-status-overview.tsx
+msgid "Waiting for you"
+msgstr "Чакат вас"
+
 #: apps/remix/app/components/embed/embed-document-waiting-for-turn.tsx
 #: apps/remix/app/routes/_recipient+/sign.$token+/waiting.tsx
 msgid "Waiting for Your Turn"
 msgstr "Изчаква вашия ред"
+
+#: apps/remix/app/components/aftersign/documents-status-overview.tsx
+msgid "Waiting on others"
+msgstr "Чакат другите"
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/_index.tsx
 #: apps/remix/app/routes/_recipient+/sign.$token+/_index.tsx
@@ -16685,6 +17160,10 @@ msgstr "ще се изпълни"
 msgid "Write a description to display on your public profile"
 msgstr "Напишете описание за публичния си профил"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
+msgid "Write to us and we will answer by email, usually within one working day."
+msgstr "Пишете ни и ще ви отговорим по имейл, обикновено до един работен ден."
+
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 #: apps/remix/app/components/general/billing-plans.tsx
 msgid "Yearly"
@@ -16695,6 +17174,7 @@ msgstr "Всяка година"
 #: apps/remix/app/components/forms/certificate-preferences-form.tsx
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 #: apps/remix/app/components/forms/email-preferences-form.tsx
+#: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 #: apps/remix/app/components/tables/admin-document-recipients-table.tsx
 msgid "Yes"
 msgstr "Да"
@@ -17411,6 +17891,10 @@ msgstr "За да видите документа, трябва да настр�
 msgid "You need to setup a passkey to view this field."
 msgstr "За да видите полето, трябва да настроите ключ за достъп."
 
+#: packages/lib/constants/validation-messages.ts
+msgid "You need to specify both the validation rule and the number of options"
+msgstr "Трябва да посочите както правилото за валидиране, така и броя на опциите"
+
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You opened the document"
 msgstr "Отворихте документа"
@@ -17675,10 +18159,6 @@ msgstr "Планът ви {currentProductName} е просрочен. Обнов
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Your current license does not include these features."
 msgstr "Текущият ви лиценз не включва тези функции."
-
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Your current plan includes the following support channels:"
-msgstr "Текущият ви план включва следните канали за поддръжка:"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.billing.tsx
 msgid "Your current plan is inactive."
@@ -18051,251 +18531,15 @@ msgstr "Увеличи"
 msgid "Zoom out"
 msgstr "Намали"
 
-msgid "Menu"
-msgstr "Меню"
-
-msgid "Navigation"
-msgstr "Навигация"
-
-msgid "Sections"
-msgstr "Раздели"
-
-msgid "Close menu"
-msgstr "Затвори менюто"
-
-msgid "Linked account to SSO"
-msgstr "Акаунтът е свързан с SSO"
-
-msgid "Unlinked account from SSO"
-msgstr "Акаунтът е разкачен от SSO"
-
-msgid "Linked account to organisation"
-msgstr "Акаунтът е свързан с организация"
-
-msgid "Unlinked account from organisation"
-msgstr "Акаунтът е разкачен от организация"
-
-msgid "2FA Disabled"
-msgstr "Двуфакторната защита е изключена"
-
-msgid "2FA Enabled"
-msgstr "Двуфакторната защита е включена"
-
-msgid "Passkey created"
-msgstr "Създаден ключ за достъп"
-
-msgid "Passkey deleted"
-msgstr "Изтрит ключ за достъп"
-
-msgid "Passkey updated"
-msgstr "Обновен ключ за достъп"
-
-msgid "Password reset"
-msgstr "Паролата е нулирана"
-
-msgid "Signed Out"
-msgstr "Изход"
-
-msgid "Signed In"
-msgstr "Вход"
-
-msgid "Sign in attempt failed"
-msgstr "Неуспешен опит за вход"
-
-msgid "Passkey sign in failed"
-msgstr "Неуспешен вход с ключ за достъп"
-
-msgid "Sign in 2FA attempt failed"
-msgstr "Неуспешен код за двуфакторна защита"
-
-msgid "Write to us and we will answer by email, usually within one working day."
-msgstr "Пишете ни и ще ви отговорим по имейл, обикновено до един работен ден."
-
-msgid "Need help with Aftersign? Here is how to reach us."
-msgstr "Имате нужда от помощ с Aftersign? Ето как да се свържете с нас."
-
-msgid "Waiting for you"
-msgstr "Чакат вас"
-
-msgid "Drafts"
-msgstr "Чернови"
-
-msgid "Waiting on others"
-msgstr "Чакат другите"
-
-msgid "Finished"
-msgstr "Завършени"
-
-msgid "Unlimited documents"
-msgstr "Неограничен брой документи"
-
-msgid "Custom branding"
-msgstr "Собствено брандиране"
-
-msgid "Hide the \"Powered by\" line"
-msgstr "Скриване на реда „Powered by“"
-
-msgid "Email domains"
-msgstr "Имейл домейни"
-
-msgid "Embedded document editor"
-msgstr "Вграден редактор на документи"
-
-msgid "Embedded signing"
-msgstr "Вградено подписване"
-
-msgid "Embedded editor without our brand"
-msgstr "Вграден редактор без нашия бранд"
-
-msgid "Embedded signing without our brand"
-msgstr "Вградено подписване без нашия бранд"
-
-msgid "21 CFR Part 11"
-msgstr "21 CFR Part 11"
-
-msgid "HIPAA"
-msgstr "HIPAA"
-
-msgid "Authentication portal"
-msgstr "Портал за вход"
-
-msgid "Old document format"
-msgstr "Стар формат на документите"
-
-msgid "Signing reminders"
-msgstr "Напомняния за подписване"
-
-msgid "Signing with a qualified certificate (CSC)"
-msgstr "Подписване с квалифицирано удостоверение (CSC)"
-
-msgid "Turn off emails"
-msgstr "Изключване на имейлите"
-
-msgid "To be able to add members to a team, you must first add them to the organisation."
-msgstr "За да добавите членове в екип, първо ги добавете в организацията."
-
-msgid "Create and manage API tokens. The <0>API reference</0> lists every endpoint."
-msgstr "Създавайте и управлявайте API токени. В <0>описанието на API</0> са изброени всички заявки."
-
-msgid "Add signer by ЕИК"
-msgstr "Добавяне на подписващ по ЕИК"
-
-msgid "Enter the company's ЕИК to see who can sign for it according to the Commercial Register."
-msgstr "Въведете ЕИК на фирмата, за да видите кой я представлява според Търговския регистър."
-
-msgid "ЕИК, 9 or 13 digits"
-msgstr "ЕИК – 9 или 13 цифри"
-
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
 msgid "ЕИК"
 msgstr "ЕИК"
 
+#. placeholder {0}: company.eik
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
 msgid "ЕИК {0}"
 msgstr "ЕИК {0}"
 
-msgid "This is not a valid ЕИК. Check the digits and try again."
-msgstr "Този ЕИК не е валиден. Проверете цифрите и опитайте отново."
-
-msgid "No company with this ЕИК was found in the Commercial Register."
-msgstr "В Търговския регистър няма фирма с този ЕИК."
-
-msgid "The Commercial Register cannot be reached right now. Add the signer by hand or try again later."
-msgstr "В момента няма връзка с Търговския регистър. Добавете подписващия ръчно или опитайте по-късно."
-
-msgid "The register does not show this company as active. Check before you send."
-msgstr "Според регистъра фирмата не е действаща. Проверете, преди да изпратите."
-
-msgid "The register lists no representatives for this company. Add the signer by hand."
-msgstr "В регистъра няма вписани представляващи за тази фирма. Добавете подписващия ръчно."
-
-msgid "The register does not say here whether they sign together or separately. Add everyone who has to sign."
-msgstr "Тук не се вижда дали представляват фирмата заедно или поотделно. Добавете всички, които трябва да подпишат."
-
-msgid "The register has no email addresses. Type each signer's email after you add them."
-msgstr "В регистъра няма имейл адреси. Въведете имейла на всеки подписващ, след като го добавите."
-
-msgid "Added"
-msgstr "Добавено"
-
-#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
-msgid "Add seats to your subscription, or remove a member or an invitation first."
-msgstr "Добавете работни места към абонамента си или първо премахнете член или покана."
-
-#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
-msgid "All seats are taken"
-msgstr "Всички работни места са заети"
-
-#: apps/remix/app/components/aftersign/subscription-stopped-banner.tsx
-msgid "The subscription is stopped. You can open and download your documents, but not change anything."
-msgstr "Абонаментът е спрян. Можете да отваряте и изтегляте документите си, но не и да променяте нещо."
-
-#: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
-msgid "To accept this invitation, sign in with an After account that uses {email}."
-msgstr "За да приемете поканата, влезте с After акаунт с имейл {email}."
-
-#: apps/remix/app/components/general/document/document-upload-button-legacy.tsx
-#: apps/remix/app/components/general/envelope/envelope-upload-button.tsx
-msgid "The subscription is stopped"
-msgstr "Абонаментът е спрян"
-
-#: packages/lib/constants/validation-messages.ts
-msgid "Invalid email address"
-msgstr "Невалиден имейл адрес"
-
-#: packages/lib/constants/validation-messages.ts
-msgid "Must be at least 6 characters in length"
-msgstr "Трябва да е поне 6 знака"
-
-#: packages/lib/constants/validation-messages.ts
-msgid "Must be at least 8 characters in length"
-msgstr "Трябва да е поне 8 знака"
-
-#: packages/lib/constants/validation-messages.ts
-msgid "Cannot be more than 72 characters in length"
-msgstr "Не може да е повече от 72 знака"
-
-#: packages/lib/constants/validation-messages.ts
-msgid "One uppercase character"
-msgstr "Трябва да има поне една главна буква"
-
-#: packages/lib/constants/validation-messages.ts
-msgid "One lowercase character"
-msgstr "Трябва да има поне една малка буква"
-
-#: packages/lib/constants/validation-messages.ts
-msgid "One number"
-msgstr "Трябва да има поне една цифра"
-
-#: packages/lib/constants/validation-messages.ts
-msgid "One special character is required"
-msgstr "Трябва да има поне един специален знак"
-
-#: packages/lib/constants/validation-messages.ts
-msgid "Passwords do not match"
-msgstr "Паролите не съвпадат"
-
-#: packages/lib/constants/validation-messages.ts
-msgid "Please enter a valid name."
-msgstr "Въведете валидно име."
-
-#: packages/lib/constants/validation-messages.ts
-msgid "Name cannot be more than 100 characters."
-msgstr "Името не може да е повече от 100 знака."
-
-#: packages/lib/constants/validation-messages.ts
-msgid "Name cannot contain URLs."
-msgstr "Името не може да съдържа линкове."
-
-#: packages/lib/constants/validation-messages.ts
-msgid "Name contains invalid characters."
-msgstr "Името съдържа непозволени знаци."
-
-#: apps/remix/app/components/general/document/document-page-view-recipients.tsx
-#: apps/remix/app/components/tables/documents-table.tsx
-#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
-#: apps/remix/app/utils/toast-error-messages.ts
-msgid "Email not delivered"
-msgstr "Имейлът не е доставен"
-
-#: apps/remix/app/utils/toast-error-messages.ts
-msgid "The email could not be delivered to at least one recipient. Check the address and try again."
-msgstr "Имейлът не стигна до поне един получател. Проверете адреса и опитайте отново."
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "ЕИК, 9 or 13 digits"
+msgstr "ЕИК – 9 или 13 цифри"

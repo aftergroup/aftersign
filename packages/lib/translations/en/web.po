@@ -173,6 +173,9 @@ msgid "{0, plural, one {# exempt organisation} other {# exempt organisations}}"
 msgstr "{0, plural, one {# exempt organisation} other {# exempt organisations}}"
 
 #. placeholder {0}: assistantFields.filter((field) => field.recipientId === r.id).length
+#. placeholder {0}: r.fields.length
+#: apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
+#: apps/remix/app/components/general/document-signing/document-signing-form.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-form.tsx
 msgid "{0, plural, one {# field} other {# fields}}"
 msgstr "{0, plural, one {# field} other {# fields}}"
@@ -629,7 +632,7 @@ msgstr "{recipientName} has been removed from the document \"{documentName}\" by
 
 #: packages/email/templates/document-rejected.tsx
 msgid "{recipientName} has rejected the document '{documentName}'"
-msgstr "{recipientName} has rejected the document '{documentName}'"
+msgstr "{recipientName} has rejected the document “{documentName}”"
 
 #: packages/email/template-components/template-document-recipient-signed.tsx
 msgid "{recipientReference} has completed signing the document."
@@ -1093,9 +1096,21 @@ msgstr "1 month"
 msgid "12 months"
 msgstr "12 months"
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "21 CFR Part 11"
+msgstr "21 CFR Part 11"
+
 #: apps/remix/app/components/general/document-signing/document-signing-auth-dialog.tsx
 msgid "2FA"
 msgstr "2FA"
+
+#: packages/lib/constants/auth.ts
+msgid "2FA Disabled"
+msgstr "2FA Disabled"
+
+#: packages/lib/constants/auth.ts
+msgid "2FA Enabled"
+msgstr "2FA Enabled"
 
 #: apps/remix/app/components/dialogs/admin-user-reset-two-factor-dialog.tsx
 msgid "2FA Reset"
@@ -1282,6 +1297,18 @@ msgstr "A new member has joined your organization {organisationName}"
 msgid "A password reset email has been sent, if you have an account you should see it in your inbox shortly."
 msgstr "A password reset email has been sent, if you have an account you should see it in your inbox shortly."
 
+#: packages/lib/constants/validation-messages.ts
+msgid "A read-only field must have a value greater than 0"
+msgstr "A read-only field must have a value greater than 0"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "A read-only field must have text"
+msgstr "A read-only field must have text"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "A reason is required"
+msgstr "A reason is required"
+
 #: packages/email/template-components/template-recipient-removed-by-admin.tsx
 #: packages/lib/jobs/definitions/emails/send-admin-recipient-removed-emails.handler.ts
 msgid "A recipient has been removed from your document"
@@ -1398,6 +1425,7 @@ msgstr "Access disabled"
 msgid "Access enabled"
 msgstr "Access enabled"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-dialog.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 #: apps/remix/app/components/general/unified-settings-layout.tsx
@@ -1557,6 +1585,7 @@ msgstr "Active Subscriptions"
 msgid "Activity"
 msgstr "Activity"
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
 #: apps/remix/app/components/dialogs/team-email-add-dialog.tsx
 #: apps/remix/app/components/general/document/document-attachments-popover.tsx
 #: apps/remix/app/components/general/document/embedded-editor-attachment-popover.tsx
@@ -1776,11 +1805,20 @@ msgstr "Add Recipients"
 msgid "Add recipients to your document"
 msgstr "Add recipients to your document"
 
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+msgid "Add seats to your subscription, or remove a member or an invitation first."
+msgstr "Add seats to your subscription, or remove a member or an invitation first."
+
 #: apps/remix/app/components/embed/authoring/configure-document-recipients.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx
 #: packages/ui/primitives/document-flow/add-signers.tsx
 msgid "Add Signer"
 msgstr "Add Signer"
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+#: apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx
+msgid "Add signer by ЕИК"
+msgstr "Add signer by ЕИК"
 
 #: apps/remix/app/components/general/document/document-edit-form.tsx
 msgid "Add Signers"
@@ -1834,6 +1872,10 @@ msgstr "Add this URL to your provider's allowed redirect URIs"
 msgid "Add transport"
 msgstr "Add transport"
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "Added"
+msgstr "Added"
+
 #: apps/remix/app/components/tables/admin-tags-table.tsx
 #: apps/remix/app/components/tables/admin-tags-table.tsx
 msgid "Added by"
@@ -1871,6 +1913,7 @@ msgstr "Admin"
 msgid "Admin Actions"
 msgstr "Admin Actions"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 msgid "Admin panel"
 msgstr "Admin panel"
@@ -1927,7 +1970,7 @@ msgid "After submission, a document will be automatically generated and added to
 msgstr "After submission, a document will be automatically generated and added to your documents page. You will also receive a notification via email."
 
 #: apps/remix/app/components/aftersign/after-footer.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: packages/email/template-components/template-footer.tsx
 msgid "Aftergroup Ltd."
 msgstr "Aftergroup Ltd."
@@ -1999,9 +2042,13 @@ msgid "All recipients will be notified"
 msgstr "All recipients will be notified"
 
 #: apps/remix/app/components/aftersign/after-footer.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 msgid "All rights reserved."
 msgstr "All rights reserved."
+
+#: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
+msgid "All seats are taken"
+msgstr "All seats are taken"
 
 #: packages/email/template-components/template-document-cancel.tsx
 msgid "All signatures have been voided."
@@ -2422,9 +2469,9 @@ msgstr "An unknown error occurred while deleting the folder."
 msgid "An unknown error occurred while moving the folder."
 msgstr "An unknown error occurred while moving the folder."
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/analytics/analytics-page-header.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.analytics._index.tsx
@@ -2573,6 +2620,10 @@ msgctxt "Recipient role progressive verb"
 msgid "Approving"
 msgstr "Approving"
 
+#: packages/lib/constants/i18n.ts
+msgid "Arabic"
+msgstr "Arabic"
+
 #: apps/remix/app/components/dialogs/assistant-confirmation-dialog.tsx
 msgid "Are you sure you want to complete the document? This action cannot be undone. Please ensure that you have completed prefilling all relevant fields before proceeding."
 msgstr "Are you sure you want to complete the document? This action cannot be undone. Please ensure that you have completed prefilling all relevant fields before proceeding."
@@ -2692,6 +2743,10 @@ msgstr "Assisting"
 msgid "At least one signature type must be enabled"
 msgstr "At least one signature type must be enabled"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "At least one signer is required"
+msgstr "At least one signer is required"
+
 #: apps/remix/app/components/general/document/document-attachments-popover.tsx
 #: apps/remix/app/components/general/document/embedded-editor-attachment-popover.tsx
 msgid "Attachment added successfully."
@@ -2734,6 +2789,10 @@ msgstr "Audit Logs"
 #: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Authentication Level"
 msgstr "Authentication Level"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Authentication portal"
+msgstr "Authentication portal"
 
 #: apps/remix/app/routes/_unauthenticated+/o.$orgUrl.signin.tsx
 msgid "Authentication Portal Not Found"
@@ -2971,7 +3030,7 @@ msgstr "Branding URL"
 msgid "Browser"
 msgstr "Browser"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 msgid "Built on Documenso (AGPL-3.0)"
 msgstr "Built on Documenso (AGPL-3.0)"
 
@@ -3164,7 +3223,6 @@ msgstr "Can't find someone?"
 #: apps/remix/app/components/general/document/embedded-editor-attachment-popover.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: apps/remix/app/components/general/teams/team-email-usage.tsx
-#: apps/remix/app/components/tables/documents-table-action-dropdown.tsx
 #: apps/remix/app/components/tables/envelopes-table-bulk-action-bar.tsx
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
@@ -3177,6 +3235,7 @@ msgid "Cancel"
 msgstr "Cancel"
 
 #: apps/remix/app/components/dialogs/envelope-cancel-dialog.tsx
+#: apps/remix/app/components/tables/documents-table-action-dropdown.tsx
 msgid "Cancel document"
 msgstr "Cancel document"
 
@@ -3199,6 +3258,10 @@ msgstr "Canceled"
 #: apps/remix/app/components/dialogs/passkey-create-dialog.tsx
 msgid "Cancelled by user"
 msgstr "Canceled by user"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Cannot be more than 72 characters in length"
+msgstr "Cannot be more than 72 characters in length"
 
 #: apps/remix/app/components/embed/authoring/configure-document-upload.tsx
 msgid "Cannot remove document"
@@ -3244,6 +3307,12 @@ msgstr "Ccers"
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/date-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/email-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/initials-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/name-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Center"
 msgstr "Center"
 
@@ -3302,6 +3371,7 @@ msgstr "Check your email"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Checkbox"
 msgstr "Checkbox"
@@ -3472,6 +3542,10 @@ msgstr "Client secret is required"
 #: packages/ui/primitives/sheet.tsx
 msgid "Close"
 msgstr "Close"
+
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Close menu"
+msgstr "Close menu"
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "Code from the sender"
@@ -3923,6 +3997,10 @@ msgstr "Copied to clipboard"
 msgid "Copy"
 msgstr "Copy"
 
+#: apps/remix/app/components/general/template/template-direct-link-badge.tsx
+msgid "Copy direct link"
+msgstr "Copy direct link"
+
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 msgid "Copy it now to verify requests. You won't be able to see it again."
 msgstr "Copy it now to verify requests. You won't be able to see it again."
@@ -3991,6 +4069,10 @@ msgstr "Counter reset."
 msgid "Create"
 msgstr "Create"
 
+#: packages/ui/primitives/multiselect.tsx
+msgid "Create \"{inputValue}\""
+msgstr "Create \"{inputValue}\""
+
 #: packages/email/template-components/template-document-self-signed.tsx
 msgid "Create a <0>free account</0> to access your signed documents at any time."
 msgstr "Create a <0>free account</0> to access your signed documents at any time."
@@ -4047,8 +4129,8 @@ msgid "Create an organisation to get started."
 msgstr "Create an organization to get started."
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
-msgid "Create and manage API tokens. See our <0>documentation</0> for more information."
-msgstr "Create and manage API tokens. See our <0>documentation</0> for more information."
+msgid "Create and manage API tokens. The <0>API reference</0> lists every endpoint."
+msgstr "Create and manage API tokens. The <0>API reference</0> lists every endpoint."
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Create and send"
@@ -4314,6 +4396,10 @@ msgstr "Currently email domains can only be configured for Platform and above pl
 msgid "Custom {0} MB file"
 msgstr "Custom {0} MB file"
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Custom branding"
+msgstr "Custom branding"
+
 #: apps/remix/app/components/dialogs/branding-preferences-reset-dialog.tsx
 msgid "Custom branding enabled setting"
 msgstr "Custom branding enabled setting"
@@ -4391,6 +4477,7 @@ msgstr "Dashed"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Date"
 msgstr "Date"
@@ -4620,6 +4707,7 @@ msgstr "Delete account"
 #: apps/remix/app/components/dialogs/account-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-delete-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-user-delete-dialog.tsx
 msgid "Delete Account"
 msgstr "Delete Account"
 
@@ -4743,10 +4831,19 @@ msgstr "Deleting account..."
 msgid "Deletion scheduled"
 msgstr "Deletion scheduled"
 
+#: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 #: apps/remix/app/components/forms/admin-rule-form.tsx
 #: apps/remix/app/components/forms/admin-tag-form.tsx
 msgid "Description"
 msgstr "Description"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Description cannot be longer than 256 characters"
+msgstr "Description cannot be longer than 256 characters"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Description is required"
+msgstr "Description is required"
 
 #: apps/remix/app/components/general/webhook-logs-sheet.tsx
 msgid "Destination"
@@ -4906,6 +5003,7 @@ msgstr "Disable account"
 
 #: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
+#: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
 msgid "Disable Account"
 msgstr "Disable Account"
 
@@ -4944,10 +5042,6 @@ msgstr "Disabling the user doesn't stop the event that triggered the rule. We re
 #: apps/remix/app/components/dialogs/admin-user-disable-dialog.tsx
 msgid "Disabling the user results in the user not being able to use the account. It also disables all the related contents such as subscription, webhooks, teams, and API keys."
 msgstr "Disabling the user results in the user not being able to use the account. It also disables all the related contents such as subscription, webhooks, teams, and API keys."
-
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Discord"
-msgstr "Discord"
 
 #: apps/remix/app/components/dialogs/organisation-email-create-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-email-update-dialog.tsx
@@ -5413,13 +5507,9 @@ msgstr "Document Volume"
 msgid "Document will be permanently deleted"
 msgstr "Document will be permanently deleted"
 
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Documentation"
-msgstr "Documentation"
-
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-nav-desktop.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
 #: apps/remix/app/components/general/claim-limit-fields.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-upload-page.tsx
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
@@ -5570,6 +5660,7 @@ msgstr "Don't repeat"
 msgid "Don't transfer (Delete all documents)"
 msgstr "Don't transfer (Delete all documents)"
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 #: apps/remix/app/components/dialogs/token-create-dialog.tsx
 msgid "Done"
@@ -5652,6 +5743,10 @@ msgstr "Draft documents"
 msgid "Drafted Documents"
 msgstr "Drafted Documents"
 
+#: apps/remix/app/components/aftersign/documents-status-overview.tsx
+msgid "Drafts"
+msgstr "Drafts"
+
 #: packages/ui/primitives/document-dropzone.tsx
 msgid "Drag & drop your document here."
 msgstr "Drag & drop your document here."
@@ -5684,6 +5779,7 @@ msgstr "Drop your document here"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx
 #: packages/ui/primitives/document-flow/add-fields.tsx
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Dropdown"
 msgstr "Dropdown"
@@ -5891,6 +5987,7 @@ msgstr "Electronic Signature Disclosure"
 #: packages/ui/primitives/document-flow/add-signers.tsx
 #: packages/ui/primitives/document-flow/add-subject.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 #: packages/ui/primitives/template-flow/add-template-placeholder-recipients.tsx
 #: packages/ui/primitives/template-flow/add-template-placeholder-recipients.tsx
@@ -5956,6 +6053,10 @@ msgstr "Email domain not found"
 msgid "Email Domain Settings"
 msgstr "Email Domain Settings"
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Email domains"
+msgstr "Email domains"
+
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains._index.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains._index.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains._index.tsx
@@ -5976,6 +6077,13 @@ msgstr "Email is required"
 #: packages/lib/constants/admin-rules-translations.ts
 msgid "Email is sent"
 msgstr "Email is sent"
+
+#: apps/remix/app/components/general/document/document-page-view-recipients.tsx
+#: apps/remix/app/components/tables/documents-table.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "Email not delivered"
+msgstr "Email not delivered"
 
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "Email Options"
@@ -6097,6 +6205,10 @@ msgstr "Email verification has been resent"
 msgid "Emails"
 msgstr "Emails"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Emails must be unique"
+msgstr "Emails must be unique"
+
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Emails the organisation owner to let them know their limits have been updated. No email is sent if no limits changed."
 msgstr "Emails the organisation owner to let them know their limits have been updated. No email is sent if no limits changed."
@@ -6104,6 +6216,22 @@ msgstr "Emails the organisation owner to let them know their limits have been up
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
 msgid "Embed sessions"
 msgstr "Embed sessions"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Embedded document editor"
+msgstr "Embedded document editor"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Embedded editor without our brand"
+msgstr "Embedded editor without our brand"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Embedded signing"
+msgstr "Embedded signing"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Embedded signing without our brand"
+msgstr "Embedded signing without our brand"
 
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 msgid "Embedding, 5 members included and more"
@@ -6134,6 +6262,7 @@ msgstr "Enable access"
 msgid "Enable account"
 msgstr "Enable account"
 
+#: apps/remix/app/components/dialogs/admin-user-enable-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-enable-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-enable-dialog.tsx
 msgid "Enable Account"
@@ -6317,6 +6446,10 @@ msgstr "Enter Text"
 #: apps/remix/app/components/forms/2fa/two-factor-code-dialog.tsx
 msgid "Enter the code from your authenticator app to continue."
 msgstr "Enter the code from your authenticator app to continue."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "Enter the company's ЕИК to see who can sign for it according to the Commercial Register."
+msgstr "Enter the company's ЕИК to see who can sign for it according to the Commercial Register."
 
 #: apps/remix/app/components/dialogs/organisation-email-domain-create-dialog.tsx
 msgid "Enter the domain you want to use for sending emails (without http:// or www)"
@@ -6602,10 +6735,6 @@ msgstr "Everyone has signed"
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed! You will receive an email copy of the signed document."
 msgstr "Everyone has signed! You will receive an email copy of the signed document."
-
-#: packages/ui/components/document/document-visibility-select.tsx
-msgid "Examples"
-msgstr "Examples"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Exceeded"
@@ -6974,6 +7103,10 @@ msgstr "Filter by role"
 msgid "Filter by status"
 msgstr "Filter by status"
 
+#: apps/remix/app/components/aftersign/documents-status-overview.tsx
+msgid "Finished"
+msgstr "Finished"
+
 #: packages/lib/utils/settings-nav.test.ts
 msgid "First"
 msgstr "First"
@@ -7269,6 +7402,10 @@ msgstr "Go to your <0>public profile settings</0> to add documents."
 msgid "Go to your settings"
 msgstr "Go to your settings"
 
+#: packages/lib/constants/i18n.ts
+msgid "Greek"
+msgstr "Greek"
+
 #: packages/ui/primitives/signature-pad/signature-pad-color-picker.tsx
 msgid "Green"
 msgstr "Green"
@@ -7452,6 +7589,10 @@ msgstr "Hide license key"
 msgid "Hide Option Labels"
 msgstr "Hide Option Labels"
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Hide the \"Powered by\" line"
+msgstr "Hide the \"Powered by\" line"
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-content-drag-drop.tsx
 #: packages/lib/utils/envelope-content-translations.ts
 msgid "Highlight"
@@ -7464,6 +7605,10 @@ msgstr "Highlight color"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 msgid "Highlight Settings"
 msgstr "Highlight Settings"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "HIPAA"
+msgstr "HIPAA"
 
 #: apps/remix/app/components/dialogs/folder-move-dialog.tsx
 #: apps/remix/app/components/general/folder/folder-grid.tsx
@@ -7639,8 +7784,7 @@ msgctxt "Subscription status"
 msgid "Inactive"
 msgstr "Inactive"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/document/document-status.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 msgid "Inbox"
@@ -7745,6 +7889,7 @@ msgstr "Inherited subscription claim"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Initials"
 msgstr "Initials"
@@ -7778,14 +7923,23 @@ msgstr "Invalid code. Please try again."
 msgid "Invalid direct link template"
 msgstr "Invalid direct link template"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Invalid domain name"
+msgstr "Invalid domain name"
+
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Invalid domains"
 msgstr "Invalid domains"
 
 #: apps/remix/app/components/general/default-recipients-multiselect-combobox.tsx
+#: packages/lib/constants/validation-messages.ts
 #: packages/ui/primitives/document-flow/add-signers.types.ts
 msgid "Invalid email"
 msgstr "Invalid email"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Invalid email address"
+msgstr "Invalid email address"
 
 #: apps/remix/app/routes/embed+/v2+/authoring+/envelope.create._index.tsx
 #: apps/remix/app/routes/embed+/v2+/authoring+/envelope.edit.$id.tsx
@@ -7827,6 +7981,10 @@ msgstr "Invalid Token"
 #: apps/remix/app/components/forms/reset-password.tsx
 msgid "Invalid token provided. Please try again."
 msgstr "Invalid token provided. Please try again."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Invalid URL"
+msgstr "Invalid URL"
 
 #: apps/remix/app/components/general/organisations/organisation-invitations.tsx
 msgid "Invitation accepted"
@@ -7999,10 +8157,6 @@ msgstr "Join {organisationName} on Documenso"
 msgid "Join conditions with"
 msgstr "Join conditions with"
 
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Join our community on <0>Discord</0> for community support and discussion."
-msgstr "Join our community on <0>Discord</0> for community support and discussion."
-
 #: apps/remix/app/components/tables/organisation-insights-table.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/teams.$id.tsx
@@ -8038,6 +8192,11 @@ msgstr "Korean"
 msgid "Label"
 msgstr "Label"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Label is required"
+msgstr "Label is required"
+
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/embed/authoring/configure-document-advanced-settings.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
@@ -8172,6 +8331,12 @@ msgstr "Leave organization"
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/date-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/email-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/initials-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/name-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Left"
 msgstr "Left"
 
@@ -8270,6 +8435,14 @@ msgstr "Link unavailable"
 msgid "Link your Documenso account"
 msgstr "Link your Documenso account"
 
+#: packages/lib/constants/auth.ts
+msgid "Linked account to organisation"
+msgstr "Linked account to organisation"
+
+#: packages/lib/constants/auth.ts
+msgid "Linked account to SSO"
+msgstr "Linked account to SSO"
+
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
@@ -8319,6 +8492,10 @@ msgstr "Loading suggestions..."
 #: apps/remix/app/routes/_authenticated+/admin+/email-domains.$id.tsx
 msgid "Loading..."
 msgstr "Loading..."
+
+#: packages/ui/components/common/local-time.tsx
+msgid "Local"
+msgstr "Local"
 
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 msgid "Local timezone"
@@ -8653,6 +8830,10 @@ msgstr "Members"
 msgid "Members that currently belong to this team."
 msgstr "Members that currently belong to this team."
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Menu"
+msgstr "Menu"
+
 #: apps/remix/app/components/forms/support-ticket-form.tsx
 msgid "Message"
 msgstr "Message"
@@ -8664,6 +8845,10 @@ msgstr "Message"
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
 msgid "Message <0>(Optional)</0>"
 msgstr "Message <0>(Optional)</0>"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Message must be at least 10 characters"
+msgstr "Message must be at least 10 characters"
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
@@ -8678,6 +8863,10 @@ msgstr "Min"
 #: apps/remix/app/components/general/admin-rules/admin-rule-condition-fields.tsx
 msgid "min, max"
 msgstr "min, max"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Minimum value cannot be greater than maximum value"
+msgstr "Minimum value cannot be greater than maximum value"
 
 #: apps/remix/app/utils/toast-error-messages.ts
 #: apps/remix/app/utils/toast-error-messages.ts
@@ -8797,6 +8986,14 @@ msgstr "Move up"
 msgid "Multiple access methods can be selected."
 msgstr "Multiple access methods can be selected."
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Must be at least 6 characters in length"
+msgstr "Must be at least 6 characters in length"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Must be at least 8 characters in length"
+msgstr "Must be at least 8 characters in length"
+
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-edit-dialog.tsx
 msgid "Must use HTTPS and respond within 5 seconds."
@@ -8811,6 +9008,10 @@ msgstr "My Folder"
 #: apps/remix/app/components/tables/internal-audit-log-table.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/render-audit-logs.ts
+#: packages/lib/server-only/pdf/render-audit-logs.ts
+#: packages/lib/server-only/pdf/render-audit-logs.ts
+#: packages/lib/server-only/pdf/render-audit-logs.ts
+#: packages/lib/server-only/pdf/render-certificate.ts
 msgid "N/A"
 msgstr "N/A"
 
@@ -8850,6 +9051,7 @@ msgstr "N/A"
 #: packages/ui/primitives/document-flow/add-signers.tsx
 #: packages/ui/primitives/document-flow/add-signers.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 #: packages/ui/primitives/template-flow/add-template-placeholder-recipients.tsx
 #: packages/ui/primitives/template-flow/add-template-placeholder-recipients.tsx
@@ -8864,7 +9066,20 @@ msgstr "Name (A-Z)"
 msgid "Name (Z-A)"
 msgstr "Name (Z-A)"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Name cannot be more than 100 characters."
+msgstr "Name cannot be more than 100 characters."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Name cannot contain URLs."
+msgstr "Name cannot contain URLs."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Name contains invalid characters."
+msgstr "Name contains invalid characters."
+
 #: apps/remix/app/components/dialogs/sign-field-name-dialog.tsx
+#: packages/lib/constants/validation-messages.ts
 msgid "Name is required"
 msgstr "Name is required"
 
@@ -8880,9 +9095,17 @@ msgstr "Named senders with defaults per team, template or document"
 msgid "Navigate"
 msgstr "Navigate"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Navigation"
+msgstr "Navigation"
+
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Near limit"
 msgstr "Near limit"
+
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
+msgid "Need help with Aftersign? Here is how to reach us."
+msgstr "Need help with Aftersign? Here is how to reach us."
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Need to sign documents?"
@@ -8967,6 +9190,7 @@ msgstr "Next Recipient Name"
 #: apps/remix/app/components/forms/certificate-preferences-form.tsx
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 #: apps/remix/app/components/forms/email-preferences-form.tsx
+#: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 #: apps/remix/app/components/tables/admin-document-recipients-table.tsx
 msgid "No"
 msgstr "No"
@@ -8998,6 +9222,10 @@ msgstr "No activity in the last 90 days."
 #: apps/remix/app/utils/analytics.ts
 msgid "No activity in the selected range."
 msgstr "No activity in the selected range."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "No company with this ЕИК was found in the Commercial Register."
+msgstr "No company with this ЕИК was found in the Commercial Register."
 
 #: apps/remix/app/components/general/pdf-viewer/envelope-pdf-viewer.tsx
 #: apps/remix/app/components/general/pdf-viewer/pdf-viewer.tsx
@@ -9339,6 +9567,7 @@ msgstr "Notify the organisation about limit changes"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Number"
 msgstr "Number"
@@ -9373,6 +9602,10 @@ msgstr "of sent documents completed"
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Off"
 msgstr "Off"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Old document format"
+msgstr "Old document format"
 
 #: apps/remix/app/components/general/folder/folder-sort-dropdown.tsx
 msgid "Oldest first"
@@ -9418,6 +9651,14 @@ msgstr "Once you update your DNS records, it may take up to 48 hours for it to b
 msgid "Once your template is set up, share the link anywhere you want. The person who opens the link will be able to enter their information in the direct link recipient field and complete any other fields assigned to them."
 msgstr "Once your template is set up, share the link anywhere you want. The person who opens the link will be able to enter their information in the direct link recipient field and complete any other fields assigned to them."
 
+#: packages/lib/constants/validation-messages.ts
+msgid "One lowercase character"
+msgstr "One lowercase character"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "One number"
+msgstr "One number"
+
 #: apps/remix/app/components/embed/multisign/multi-sign-document-list.tsx
 msgid "One of the documents in the current bundle has a signing role that is not compatible with the current signing experience."
 msgstr "One of the documents in the current bundle has a signing role that is not compatible with the current signing experience."
@@ -9433,6 +9674,14 @@ msgstr "One or more image contents have no image. Upload an image for each of th
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "One or more of your required fields have not been saved. Please refresh the page, complete any empty required fields, and try again."
 msgstr "One or more of your required fields have not been saved. Please refresh the page, complete any empty required fields, and try again."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "One special character is required"
+msgstr "One special character is required"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "One uppercase character"
+msgstr "One uppercase character"
 
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Only .jpg, .png, and .webp files are accepted"
@@ -9486,6 +9735,7 @@ msgstr "Opacity"
 msgid "Open"
 msgstr "Open"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "Open menu"
 msgstr "Open menu"
@@ -9839,9 +10089,17 @@ msgstr "Passkey"
 msgid "Passkey already exists for the provided authenticator"
 msgstr "Passkey already exists for the provided authenticator"
 
+#: packages/lib/constants/auth.ts
+msgid "Passkey created"
+msgstr "Passkey created"
+
 #: apps/remix/app/components/dialogs/passkey-create-dialog.tsx
 msgid "Passkey creation cancelled due to one of the following reasons:"
 msgstr "Passkey creation canceled due to one of the following reasons:"
+
+#: packages/lib/constants/auth.ts
+msgid "Passkey deleted"
+msgstr "Passkey deleted"
 
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
 msgid "Passkey has been removed"
@@ -9859,6 +10117,14 @@ msgstr "Passkey name"
 #: packages/lib/server-only/pdf/generate-certificate-pdf.ts
 msgid "Passkey Re-Authentication"
 msgstr "Passkey Re-Authentication"
+
+#: packages/lib/constants/auth.ts
+msgid "Passkey sign in failed"
+msgstr "Passkey sign in failed"
+
+#: packages/lib/constants/auth.ts
+msgid "Passkey updated"
+msgstr "Passkey updated"
 
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.passkeys.tsx
@@ -9891,10 +10157,22 @@ msgstr "Password"
 msgid "Password authentication unavailable"
 msgstr "Password authentication unavailable"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Password is required"
+msgstr "Password is required"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Password must be at most 72 characters long"
+msgstr "Password must be at most 72 characters long"
+
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/generate-certificate-pdf.ts
 msgid "Password Re-Authentication"
 msgstr "Password Re-Authentication"
+
+#: packages/lib/constants/auth.ts
+msgid "Password reset"
+msgstr "Password reset"
 
 #: packages/email/templates/forgot-password.tsx
 msgid "Password Reset Requested"
@@ -9923,12 +10201,21 @@ msgstr "Password sign in is disabled for this instance. Please contact support."
 
 #: apps/remix/app/components/forms/password.tsx
 #: apps/remix/app/components/forms/reset-password.tsx
+#: packages/lib/constants/auth.ts
 msgid "Password updated"
 msgstr "Password updated"
 
 #: packages/email/template-components/template-reset-password.tsx
 msgid "Password updated!"
 msgstr "Password updated!"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Passwords do not match"
+msgstr "Passwords do not match"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Passwords don't match"
+msgstr "Passwords don't match"
 
 #: apps/remix/app/components/general/admin-license-card.tsx
 #: apps/remix/app/components/tables/user-billing-organisations-table.tsx
@@ -10163,6 +10450,10 @@ msgstr "Please don't close this tab. The signing provider is finalizing your sig
 msgid "Please enter a number"
 msgstr "Please enter a number"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Please enter a valid name."
+msgstr "Please enter a valid name."
+
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 msgid "Please enter a valid number"
 msgstr "Please enter a valid number"
@@ -10170,6 +10461,10 @@ msgstr "Please enter a valid number"
 #: apps/remix/app/components/forms/branding-preferences-form.tsx
 msgid "Please enter a valid URL"
 msgstr "Please enter a valid URL"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Please enter a valid URL, make sure you include http:// or https:// part of the url."
+msgstr "Please enter a valid URL, make sure you include http:// or https:// part of the url."
 
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 msgid "Please enter a value"
@@ -10419,6 +10714,7 @@ msgstr "Proceed"
 msgid "Processing document"
 msgstr "Processing document"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/profile.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/profile.tsx
@@ -10441,6 +10737,7 @@ msgstr "Profile update blocked"
 
 #: apps/remix/app/components/forms/profile.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
+#: packages/lib/constants/auth.ts
 msgid "Profile updated"
 msgstr "Profile updated"
 
@@ -10499,6 +10796,7 @@ msgstr "Quick Actions"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Radio"
 msgstr "Radio"
@@ -10537,10 +10835,6 @@ msgstr "Read only"
 #: packages/ui/components/document/envelope-recipient-field-tooltip.tsx
 msgid "Read Only"
 msgstr "Read Only"
-
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Read our documentation to get started with Documenso."
-msgstr "Read our documentation to get started with Documenso."
 
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 msgid "Read Status"
@@ -11156,6 +11450,10 @@ msgstr "Require passkey"
 msgid "Require password"
 msgstr "Require password"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Required"
+msgstr "Required"
+
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/checkbox-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/dropdown-field.tsx
 #: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
@@ -11258,6 +11556,7 @@ msgstr "Reset the users two factor authentication. This action is irreversible a
 msgid "Reset to defaults"
 msgstr "Reset to defaults"
 
+#: apps/remix/app/components/dialogs/admin-user-reset-two-factor-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-user-reset-two-factor-dialog.tsx
 msgid "Reset Two Factor Authentication"
 msgstr "Reset Two Factor Authentication"
@@ -11371,6 +11670,12 @@ msgstr "Revoke all sessions"
 
 #: apps/remix/app/components/forms/editor/editor-field-generic-field-forms.tsx
 #: apps/remix/app/components/general/envelope-editor/canvas/envelope-canvas-content-actions.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/date-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/email-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/initials-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/name-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/number-field.tsx
+#: packages/ui/primitives/document-flow/field-items-advanced-settings/text-field.tsx
 msgid "Right"
 msgstr "Right"
 
@@ -11403,6 +11708,10 @@ msgstr "Role"
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
 msgid "Roles"
 msgstr "Roles"
+
+#: packages/lib/constants/i18n.ts
+msgid "Romanian"
+msgstr "Romanian"
 
 #. placeholder {0}: rowError.row
 #. placeholder {1}: rowError.column
@@ -11552,6 +11861,9 @@ msgstr "Seal job triggered"
 msgid "Sealing job started"
 msgstr "Sealing job started"
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/app-nav-desktop.tsx
 #: apps/remix/app/components/tables/webhook-calls-table.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.members.tsx
@@ -11705,6 +12017,10 @@ msgstr "Secret"
 #: apps/remix/app/components/dialogs/external-2fa-endpoint-create-dialog.tsx
 msgid "Secret copied to clipboard"
 msgstr "Secret copied to clipboard"
+
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Sections"
+msgstr "Sections"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security._index.tsx
@@ -11926,6 +12242,7 @@ msgstr "Select the members to include in this group"
 msgid "Select triggers"
 msgstr "Select triggers"
 
+#: apps/remix/app/components/general/multiselect-role-combobox.tsx
 #: packages/ui/primitives/multi-select-combobox.tsx
 msgid "Select values..."
 msgstr "Select values..."
@@ -12108,7 +12425,12 @@ msgstr "Sent this period"
 msgid "Separate branding per team"
 msgstr "Separate branding per team"
 
+#: packages/lib/constants/i18n.ts
+msgid "Serbian"
+msgstr "Serbian"
+
 #: apps/remix/app/routes/_authenticated+/settings+/security.sessions.tsx
+#: packages/lib/constants/auth.ts
 msgid "Session revoked"
 msgstr "Session revoked"
 
@@ -12153,10 +12475,9 @@ msgstr "Set up your template properties and recipient information"
 msgid "Set your password for Documenso"
 msgstr "Set your password for Documenso"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor.tsx
 #: apps/remix/app/components/general/folder/folder-card.tsx
@@ -12326,10 +12647,19 @@ msgstr "Sign Here"
 #: apps/remix/app/components/forms/signin.tsx
 #: apps/remix/app/routes/_unauthenticated+/o.$orgUrl.signin.tsx
 #: apps/remix/app/routes/_unauthenticated+/o.$orgUrl.signin.tsx
+#: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 #: apps/remix/app/routes/_unauthenticated+/signin.tsx
 #: packages/email/template-components/template-reset-password.tsx
 msgid "Sign In"
 msgstr "Sign In"
+
+#: packages/lib/constants/auth.ts
+msgid "Sign in 2FA attempt failed"
+msgstr "Sign in 2FA attempt failed"
+
+#: packages/lib/constants/auth.ts
+msgid "Sign in attempt failed"
+msgstr "Sign in attempt failed"
 
 #: apps/remix/app/routes/embed+/auth+/complete.tsx
 msgid "Sign in did not complete. Close this window and try again."
@@ -12369,7 +12699,7 @@ msgstr "Sign in with your signing provider"
 msgid "Sign in with your signing provider to continue"
 msgstr "Sign in with your signing provider to continue"
 
-#: apps/remix/app/components/general/app-nav-mobile.tsx
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 msgid "Sign Out"
 msgstr "Sign Out"
@@ -12415,11 +12745,13 @@ msgstr "Sign Up with OIDC"
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-drag-drop.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-form.tsx
 #: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
+#: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/render-certificate.ts
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Signature"
@@ -12474,6 +12806,14 @@ msgstr "Signed"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: packages/lib/constants/auth.ts
+msgid "Signed In"
+msgstr "Signed In"
+
+#: packages/lib/constants/auth.ts
+msgid "Signed Out"
+msgstr "Signed Out"
+
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 msgid "Signer"
 msgstr "Signer"
@@ -12492,6 +12832,10 @@ msgstr "Signer Events"
 msgctxt "Recipient role plural name"
 msgid "Signers"
 msgstr "Signers"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Signers must have unique names"
+msgstr "Signers must have unique names"
 
 #: apps/remix/app/routes/_authenticated+/admin+/stats.tsx
 msgid "Signers that Signed Up"
@@ -12569,6 +12913,10 @@ msgstr "Signing Order"
 msgid "Signing order is enabled."
 msgstr "Signing order is enabled."
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Signing reminders"
+msgstr "Signing reminders"
+
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 msgid "Signing Reminders"
 msgstr "Signing Reminders"
@@ -12605,6 +12953,10 @@ msgstr "Signing window expired for \"{displayName}\" on \"{documentName}\""
 #: packages/lib/utils/document-audit-logs.ts
 msgid "Signing window expired for {0}"
 msgstr "Signing window expired for {0}"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Signing with a qualified certificate (CSC)"
+msgstr "Signing with a qualified certificate (CSC)"
 
 #: apps/remix/app/components/embed/embed-popup-auth.tsx
 msgid "Signing you in..."
@@ -12952,6 +13304,10 @@ msgstr "Subject"
 msgid "Subject <0>(Optional)</0>"
 msgstr "Subject <0>(Optional)</0>"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Subject is required"
+msgstr "Subject is required"
+
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "Submission blocked"
 msgstr "Submission blocked"
@@ -12990,6 +13346,11 @@ msgstr "Subscription claim updated successfully."
 #: apps/remix/app/routes/_authenticated+/admin+/claims.tsx
 msgid "Subscription Claims"
 msgstr "Subscription Claims"
+
+#. placeholder {0}: i18n._(SUBSCRIPTION_STATUS_MAP[organisation.subscription.status])
+#: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
+msgid "Subscription found: {0}"
+msgstr "Subscription found: {0}"
 
 #: apps/remix/app/components/general/organisations/organisation-billing-banner.tsx
 msgid "Subscription invalid"
@@ -13343,6 +13704,7 @@ msgstr "Team url"
 msgid "Team URL"
 msgstr "Team URL"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
@@ -13472,9 +13834,9 @@ msgstr "Template uploaded"
 msgid "Template usage"
 msgstr "Template usage"
 
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-nav-desktop.tsx
-#: apps/remix/app/components/general/app-nav-mobile.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates._index.tsx
@@ -13547,6 +13909,7 @@ msgstr "test@example.com"
 #: packages/lib/utils/fields.ts
 #: packages/ui/primitives/document-flow/add-fields.tsx
 #: packages/ui/primitives/document-flow/types.ts
+#: packages/ui/primitives/field-selector.tsx
 #: packages/ui/primitives/template-flow/add-template-fields.tsx
 msgid "Text"
 msgstr "Text"
@@ -13625,6 +13988,10 @@ msgstr "The authentication methods required for recipients to sign the signature
 #: packages/ui/components/document/document-global-auth-access-select.tsx
 msgid "The authentication methods required for recipients to view the document."
 msgstr "The authentication methods required for recipients to view the document."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "The Commercial Register cannot be reached right now. Add the signer by hand or try again later."
+msgstr "The Commercial Register cannot be reached right now. Add the signer by hand or try again later."
 
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The content to show in the banner, HTML is allowed"
@@ -13781,6 +14148,10 @@ msgstr "The email address which will show up in the \"Reply To\" field in emails
 #: apps/remix/app/components/general/admin-email-blocklist-section.tsx
 msgid "The email blocklist has been updated successfully."
 msgstr "The email blocklist has been updated successfully."
+
+#: apps/remix/app/utils/toast-error-messages.ts
+msgid "The email could not be delivered to at least one recipient. Check the address and try again."
+msgstr "The email could not be delivered to at least one recipient. Check the address and try again."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email-domains.$id.tsx
 msgid "The email domain you are looking for may have been removed, renamed or may have never existed."
@@ -13961,6 +14332,22 @@ msgstr "The recipient is required to sign the document for it to be completed."
 msgid "The recipient is required to view the document for it to be completed."
 msgstr "The recipient is required to view the document for it to be completed."
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "The register does not say here whether they sign together or separately. Add everyone who has to sign."
+msgstr "The register does not say here whether they sign together or separately. Add everyone who has to sign."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "The register does not show this company as active. Check before you send."
+msgstr "The register does not show this company as active. Check before you send."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "The register has no email addresses. Type each signer's email after you add them."
+msgstr "The register has no email addresses. Type each signer's email after you add them."
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "The register lists no representatives for this company. Add the signer by hand."
+msgstr "The register lists no representatives for this company. Add the signer by hand."
+
 #: apps/remix/app/components/general/admin-rules/admin-rule-tester.tsx
 msgid "The rule is disabled, so it would not be evaluated at all."
 msgstr "The rule is disabled, so it would not be evaluated at all."
@@ -14036,6 +14423,15 @@ msgstr "The signing window for {displayName} on document \"{documentName}\" has 
 #: apps/remix/app/components/general/admin-site-banner-section.tsx
 msgid "The site banner is a message that is shown at the top of the site. It can be used to display important information to your users."
 msgstr "The site banner is a message that is shown at the top of the site. It can be used to display important information to your users."
+
+#: apps/remix/app/components/general/document/document-upload-button-legacy.tsx
+#: apps/remix/app/components/general/envelope/envelope-upload-button.tsx
+msgid "The subscription is stopped"
+msgstr "The subscription is stopped"
+
+#: apps/remix/app/components/aftersign/subscription-stopped-banner.tsx
+msgid "The subscription is stopped. You can open and download your documents, but not change anything."
+msgstr "The subscription is stopped. You can open and download your documents, but not change anything."
 
 #: packages/email/templates/team-email-removed.tsx
 msgid "The team email <0>{teamEmail}</0> has been removed from the following team"
@@ -14157,6 +14553,10 @@ msgstr "There are no documents with expired signing links. You can redistribute 
 #: apps/remix/app/components/tables/documents-table-empty-state.tsx
 msgid "There are no rejected documents. Documents that a recipient declines to sign will appear here."
 msgstr "There are no rejected documents. Documents that a recipient declines to sign will appear here."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "There cannot be more than one checked option"
+msgstr "There cannot be more than one checked option"
 
 #: packages/email/template-components/template-recipient-removed-by-admin.tsx
 msgid "There is no action required on your side. If you believe this was a mistake, please contact the document sender."
@@ -14496,6 +14896,10 @@ msgstr "This image is larger than {APP_CONTENT_IMAGE_UPLOAD_SIZE_LIMIT} MB."
 msgid "This is how the document will reach the recipients once the document is ready for signing."
 msgstr "This is how the document will reach the recipients once the document is ready for signing."
 
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "This is not a valid ЕИК. Check the digits and try again."
+msgstr "This is not a valid ЕИК. Check the digits and try again."
+
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "This is the claim that this organisation was initially created with. Any feature flag changes to this claim will be backported into this organisation."
 msgstr "This is the claim that this organization was initially created with. Any feature flag changes to this claim will be backported into this organization."
@@ -14684,7 +15088,12 @@ msgstr "Time zone"
 msgid "Time Zone"
 msgstr "Time Zone"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Timezone is required"
+msgstr "Timezone is required"
+
 #: apps/remix/app/components/dialogs/envelope-rename-dialog.tsx
+#: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 #: apps/remix/app/components/embed/authoring/configure-document-view.tsx
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
 #: apps/remix/app/components/tables/documents-table.tsx
@@ -14697,13 +15106,29 @@ msgstr "Time Zone"
 msgid "Title"
 msgstr "Title"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Title can't be empty"
+msgstr "Title can't be empty"
+
 #: packages/ui/primitives/document-flow/add-settings.types.ts
 msgid "Title cannot be empty"
 msgstr "Title cannot be empty"
 
+#: packages/lib/constants/validation-messages.ts
+msgid "Title cannot be longer than 50 characters"
+msgstr "Title cannot be longer than 50 characters"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Title is required"
+msgstr "Title is required"
+
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "To accept this invitation you must create an account."
 msgstr "To accept this invitation you must create an account."
+
+#: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
+msgid "To accept this invitation, sign in with an After account that uses {email}."
+msgstr "To accept this invitation, sign in with an After account that uses {email}."
 
 #: apps/remix/app/components/dialogs/team-member-create-dialog.tsx
 msgid "To add members to this team, they must first be invited to the organisation. Only organisation admins and managers can invite new members — please contact one of them to invite members on your behalf."
@@ -14750,8 +15175,8 @@ msgid "To assist with this field, you need to be logged in."
 msgstr "To assist with this field, you need to be logged in."
 
 #: apps/remix/app/components/dialogs/team-member-create-dialog.tsx
-msgid "To be able to add members to a team, you must first add them to the organisation. For more information, please see the <0>documentation</0>."
-msgstr "To be able to add members to a team, you must first add them to the organization. For more information, please see the <0>documentation</0>."
+msgid "To be able to add members to a team, you must first add them to the organisation."
+msgstr "To be able to add members to a team, you must first add them to the organisation."
 
 #: apps/remix/app/components/dialogs/team-email-update-dialog.tsx
 msgid "To change the email you must remove and add a new email address."
@@ -14858,6 +15283,7 @@ msgid "Toggle the switch to show your profile to the public."
 msgstr "Toggle the switch to show your profile to the public."
 
 #: apps/remix/app/components/forms/2fa/enable-authenticator-app-dialog.tsx
+#: apps/remix/app/components/forms/signin.tsx
 msgid "Token"
 msgstr "Token"
 
@@ -14876,6 +15302,22 @@ msgstr "Token deleted"
 #: apps/remix/app/components/forms/reset-password.tsx
 msgid "Token has expired. Please try again."
 msgstr "Token has expired. Please try again."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Token is required"
+msgstr "Token is required"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Token must at least 4 characters long"
+msgstr "Token must at least 4 characters long"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Token must be 6 characters long"
+msgstr "Token must be 6 characters long"
+
+#: packages/lib/constants/validation-messages.ts
+msgid "Token must be at most 10 characters long"
+msgstr "Token must be at most 10 characters long"
 
 #: apps/remix/app/routes/embed+/v2+/authoring+/_layout.tsx
 msgid "Token Not Found"
@@ -14982,6 +15424,10 @@ msgstr "Try a longer range."
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-csc-status.tsx
 msgid "Try again"
 msgstr "Try again"
+
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Turn off emails"
+msgstr "Turn off emails"
 
 #: apps/remix/app/components/dialogs/ai-features-enable-dialog.tsx
 msgid "Turn on AI detection to automatically find recipients and fields in your documents. AI providers do not retain your data for training."
@@ -15191,6 +15637,7 @@ msgstr "Ungroup"
 #: packages/lib/server-only/pdf/render-certificate.ts
 #: packages/lib/server-only/pdf/render-certificate.ts
 #: packages/lib/server-only/pdf/render-certificate.ts
+#: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Unknown"
 msgstr "Unknown"
 
@@ -15212,6 +15659,10 @@ msgstr "Unknown sign in provider."
 msgid "Unlimited"
 msgstr "Unlimited"
 
+#: packages/lib/constants/aftersign-claim-flags.ts
+msgid "Unlimited documents"
+msgstr "Unlimited documents"
+
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 msgid "Unlimited documents, API and more"
 msgstr "Unlimited documents, API and more"
@@ -15220,6 +15671,14 @@ msgstr "Unlimited documents, API and more"
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 msgid "Unlink"
 msgstr "Unlink"
+
+#: packages/lib/constants/auth.ts
+msgid "Unlinked account from organisation"
+msgstr "Unlinked account from organisation"
+
+#: packages/lib/constants/auth.ts
+msgid "Unlinked account from SSO"
+msgstr "Unlinked account from SSO"
 
 #: apps/remix/app/components/general/settings-upsell/branding-upsell.tsx
 msgid "Unlock Branding Preferences"
@@ -15317,6 +15776,10 @@ msgstr "Update Fields"
 msgid "Update organisation member"
 msgstr "Update organization member"
 
+#: apps/remix/app/components/tables/organisation-members-table.tsx
+msgid "Update organisation member role"
+msgstr "Update organisation member role"
+
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
 msgid "Update passkey"
 msgstr "Update passkey"
@@ -15357,10 +15820,18 @@ msgstr "Update team email"
 msgid "Update team group"
 msgstr "Update team group"
 
+#: apps/remix/app/components/tables/team-groups-table.tsx
+msgid "Update team group role"
+msgstr "Update team group role"
+
 #: apps/remix/app/components/dialogs/team-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/team-member-update-dialog.tsx
 msgid "Update team member"
 msgstr "Update team member"
+
+#: apps/remix/app/components/tables/team-members-table.tsx
+msgid "Update team member role"
+msgstr "Update team member role"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx
 msgid "Update Template"
@@ -15910,10 +16381,6 @@ msgstr "View organization template"
 msgid "View owner"
 msgstr "View owner"
 
-#: packages/email/template-components/template-document-self-signed.tsx
-msgid "View plans"
-msgstr "View plans"
-
 #: apps/remix/app/components/forms/2fa/view-recovery-codes-dialog.tsx
 #: apps/remix/app/components/forms/2fa/view-recovery-codes-dialog.tsx
 msgid "View Recovery Codes"
@@ -15994,10 +16461,18 @@ msgstr "Waiting for others to complete signing"
 msgid "Waiting for others to sign"
 msgstr "Waiting for others to sign"
 
+#: apps/remix/app/components/aftersign/documents-status-overview.tsx
+msgid "Waiting for you"
+msgstr "Waiting for you"
+
 #: apps/remix/app/components/embed/embed-document-waiting-for-turn.tsx
 #: apps/remix/app/routes/_recipient+/sign.$token+/waiting.tsx
 msgid "Waiting for Your Turn"
 msgstr "Waiting for Your Turn"
+
+#: apps/remix/app/components/aftersign/documents-status-overview.tsx
+msgid "Waiting on others"
+msgstr "Waiting on others"
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/_index.tsx
 #: apps/remix/app/routes/_recipient+/sign.$token+/_index.tsx
@@ -16684,6 +17159,10 @@ msgstr "would run"
 msgid "Write a description to display on your public profile"
 msgstr "Write a description to display on your public profile"
 
+#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
+msgid "Write to us and we will answer by email, usually within one working day."
+msgstr "Write to us and we will answer by email, usually within one working day."
+
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 #: apps/remix/app/components/general/billing-plans.tsx
 msgid "Yearly"
@@ -16694,6 +17173,7 @@ msgstr "Yearly"
 #: apps/remix/app/components/forms/certificate-preferences-form.tsx
 #: apps/remix/app/components/forms/document-preferences-form.tsx
 #: apps/remix/app/components/forms/email-preferences-form.tsx
+#: apps/remix/app/components/tables/admin-document-recipient-item-table.tsx
 #: apps/remix/app/components/tables/admin-document-recipients-table.tsx
 msgid "Yes"
 msgstr "Yes"
@@ -17214,7 +17694,7 @@ msgstr "You have reached your document limit. <0>Upgrade your account to continu
 
 #: packages/email/templates/document-rejection-confirmed.tsx
 msgid "You have rejected the document '{documentName}'"
-msgstr "You have rejected the document '{documentName}'"
+msgstr "You have rejected the document “{documentName}”"
 
 #: apps/remix/app/components/embed/embed-document-rejected.tsx
 #: apps/remix/app/routes/_recipient+/sign.$token+/rejected.tsx
@@ -17304,7 +17784,7 @@ msgstr "You moved the document to team"
 #: apps/remix/app/components/dialogs/token-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-delete-dialog.tsx
 msgid "You must enter '{deleteMessage}' to proceed"
-msgstr "You must enter '{deleteMessage}' to proceed"
+msgstr "You must enter “{deleteMessage}” to proceed"
 
 #: apps/remix/app/components/dialogs/envelope-redistribute-dialog.tsx
 msgid "You must select at least one item"
@@ -17313,7 +17793,7 @@ msgstr "You must select at least one item"
 #: apps/remix/app/components/dialogs/folder-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-email-domain-delete-dialog.tsx
 msgid "You must type '{deleteMessage}' to confirm"
-msgstr "You must type '{deleteMessage}' to confirm"
+msgstr "You must type “{deleteMessage}” to confirm"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 msgid "You need at least one recipient to add fields"
@@ -17409,6 +17889,10 @@ msgstr "You need to setup a passkey to view this document."
 #: apps/remix/app/components/general/document-signing/document-signing-auth-passkey.tsx
 msgid "You need to setup a passkey to view this field."
 msgstr "You need to setup a passkey to view this field."
+
+#: packages/lib/constants/validation-messages.ts
+msgid "You need to specify both the validation rule and the number of options"
+msgstr "You need to specify both the validation rule and the number of options"
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You opened the document"
@@ -17674,10 +18158,6 @@ msgstr "Your current {currentProductName} plan is past due. Please update your p
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "Your current license does not include these features."
 msgstr "Your current license does not include these features."
-
-#: apps/remix/app/routes/_authenticated+/o.$orgUrl.support.tsx
-msgid "Your current plan includes the following support channels:"
-msgstr "Your current plan includes the following support channels:"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.billing.tsx
 msgid "Your current plan is inactive."
@@ -18049,3 +18529,16 @@ msgstr "Zoom in"
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Zoom out"
 msgstr "Zoom out"
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "ЕИК"
+msgstr "ЕИК"
+
+#. placeholder {0}: company.eik
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "ЕИК {0}"
+msgstr "ЕИК {0}"
+
+#: apps/remix/app/components/aftersign/company-lookup-dialog.tsx
+msgid "ЕИК, 9 or 13 digits"
+msgstr "ЕИК, 9 or 13 digits"

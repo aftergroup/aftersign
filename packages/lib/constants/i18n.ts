@@ -71,6 +71,22 @@ export const SUPPORTED_LANGUAGES: Record<string, SupportedLanguage> = {
     short: 'zh',
     full: msg`Chinese`,
   },
+  el: {
+    short: 'el',
+    full: msg`Greek`,
+  },
+  ro: {
+    short: 'ro',
+    full: msg`Romanian`,
+  },
+  'sr-Latn': {
+    short: 'sr-Latn',
+    full: msg`Serbian`,
+  },
+  ar: {
+    short: 'ar',
+    full: msg`Arabic`,
+  },
 } satisfies Record<SupportedLanguageCodes, SupportedLanguage>;
 
 export const isValidLanguageCode = (code: unknown): code is SupportedLanguageCodes =>

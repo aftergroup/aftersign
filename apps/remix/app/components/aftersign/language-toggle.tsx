@@ -1,26 +1,47 @@
 import { formatPath } from '@documenso/lib/constants/app';
+import { getLanguageDirection, type SupportedLanguageCodes } from '@documenso/lib/constants/i18n';
 import { dynamicActivate } from '@documenso/lib/utils/i18n';
 import { cn } from '@documenso/ui/lib/utils';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from '@documenso/ui/primitives/dropdown-menu';
 import { useLingui } from '@lingui/react';
+import { GlobeIcon } from 'lucide-react';
 
-// Aftersign: one tap between Bulgarian and English. The choice is stored with an "explicit"
-// flag so it also wins over a document's own language on signing pages.
-const LANGS = [
+type LanguageOption = {
+  code: SupportedLanguageCodes;
+  label: string;
+  name: string;
+};
+
+// Aftersign: the fully translated languages, each under its own name. The rest stay available from
+// the command menu. The choice is stored with an "explicit" flag so it also wins over a document's
+// own language on signing pages.
+const LANGUAGE_OPTIONS: LanguageOption[] = [
   { code: 'bg', label: 'БГ', name: 'Български' },
   { code: 'en', label: 'EN', name: 'English' },
-] as const;
+  { code: 'el', label: 'ΕΛ', name: 'Ελληνικά' },
+  { code: 'es', label: 'ES', name: 'Español' },
+  { code: 'ro', label: 'RO', name: 'Română' },
+  { code: 'sr-Latn', label: 'SR', name: 'Srpski' },
+  { code: 'ar', label: 'ع', name: 'العربية' },
+  { code: 'zh', label: '中', name: '简体中文' },
+];
 
 export const AfterLanguageToggle = ({ className }: { className?: string }) => {
   const { i18n } = useLingui();
-  const current = i18n.locale === 'bg' ? 'bg' : 'en';
+  const current = LANGUAGE_OPTIONS.find((language) => language.code === i18n.locale);
 
   const choose = async (lang: string) => {
-    if (lang === current) {
+    if (lang === i18n.locale) {
       return;
     }
 
     await dynamicActivate(lang);
-    document.documentElement.lang = lang;
 
     const formData = new FormData();
     formData.append('lang', lang);
@@ -30,27 +51,33 @@ export const AfterLanguageToggle = ({ className }: { className?: string }) => {
   };
 
   return (
-    <div
-      role="group"
-      aria-label="Език / Language"
-      className={cn('inline-flex h-8 items-center rounded-t-arch border border-border p-0.5 text-xs', className)}
-    >
-      {LANGS.map((lang) => (
-        <button
-          key={lang.code}
-          type="button"
-          lang={lang.code}
-          title={lang.name}
-          aria-pressed={current === lang.code}
-          onClick={() => void choose(lang.code)}
-          className={cn(
-            'h-full min-w-9 rounded-t-arch px-2 font-semibold tracking-wide transition-colors duration-150',
-            current === lang.code ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground',
-          )}
-        >
-          {lang.label}
-        </button>
-      ))}
-    </div>
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={`Език / Language: ${current?.name ?? i18n.locale}`}
+        className={cn(
+          'inline-flex h-8 items-center gap-1.5 rounded-t-arch border border-border px-2.5 font-semibold text-xs tracking-wide outline-none transition-colors duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-accent',
+          className,
+        )}
+      >
+        <GlobeIcon aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />
+        {current?.label ?? i18n.locale.toUpperCase()}
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent align="end" className="z-[60]">
+        <DropdownMenuRadioGroup value={i18n.locale} onValueChange={(lang) => void choose(lang)}>
+          {LANGUAGE_OPTIONS.map((language) => (
+            <DropdownMenuRadioItem
+              key={language.code}
+              value={language.code}
+              lang={language.code}
+              dir={getLanguageDirection(language.code)}
+              className="cursor-pointer"
+            >
+              {language.name}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 };

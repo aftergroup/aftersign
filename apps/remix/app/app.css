@@ -63,6 +63,15 @@
   font-display: swap;
 }
 
+/* Arabic noto sans */
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("/fonts/noto-sans-arabic.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   html {
     @apply antialiased;
@@ -71,8 +80,8 @@
   }
 
   :root {
-    --font-sans: "IBM Plex Sans", "Inter";
+    --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", "Inter";
     --font-signature: "Caveat";
-    --font-noto: "Noto Sans", "Noto Sans Korean", "Noto Sans Japanese", "Noto Sans Chinese";
+    --font-noto: "Noto Sans", "Noto Sans Korean", "Noto Sans Japanese", "Noto Sans Chinese", "Noto Sans Arabic";
   }
 }

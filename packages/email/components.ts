@@ -7,7 +7,6 @@ export {
   Head,
   Heading,
   Hr,
-  Html,
   Img,
   Link,
   Preview,
@@ -17,3 +16,4 @@ export {
   Tailwind,
   Text,
 } from 'react-email';
+export { Html } from './aftersign-html';
