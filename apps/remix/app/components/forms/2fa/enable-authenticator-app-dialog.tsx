@@ -34,14 +34,25 @@ export type TEnable2FAForm = z.infer<typeof ZEnable2FAForm>;
 
 export type EnableAuthenticatorAppDialogProps = {
   onSuccess?: () => void;
+  /**
+   * The parent must keep this dialog mounted while it is open. Two-factor authentication is already
+   * on when the backup codes appear, and any session refresh tells the parent so.
+   */
+  onOpenChange?: (isOpen: boolean) => void;
 };
 
-export const EnableAuthenticatorAppDialog = ({ onSuccess }: EnableAuthenticatorAppDialogProps) => {
+export const EnableAuthenticatorAppDialog = ({ onSuccess, onOpenChange }: EnableAuthenticatorAppDialogProps) => {
   const { _ } = useLingui();
   const { toast } = useToast();
   const { refreshSession } = useSession();
 
   const [isOpen, setIsOpen] = useState(false);
+
+  const handleOpenChange = (value: boolean) => {
+    setIsOpen(value);
+    onOpenChange?.(value);
+  };
+
   const [recoveryCodes, setRecoveryCodes] = useState<string[] | null>(null);
   const [isSettingUp2FA, setIsSettingUp2FA] = useState(false);
   const [setup2FAData, setSetup2FAData] = useState<{ uri: string; secret: string } | null>(null);
@@ -84,7 +95,6 @@ export const EnableAuthenticatorAppDialog = ({ onSuccess }: EnableAuthenticatorA
   const onEnable2FAFormSubmit = async ({ token }: TEnable2FAForm) => {
     try {
       const data = await authClient.twoFactor.enable({ code: token });
-      await refreshSession();
 
       setRecoveryCodes(data.recoveryCodes);
       onSuccess?.();
@@ -93,6 +103,8 @@ export const EnableAuthenticatorAppDialog = ({ onSuccess }: EnableAuthenticatorA
         title: _(msg`Two-factor authentication enabled`),
         description: _(msg`You will now be required to enter a code from your authenticator app when signing in.`),
       });
+
+      void refreshSession();
     } catch (_err) {
       toast({
         title: _(msg`Unable to setup two-factor authentication`),
@@ -111,7 +123,7 @@ export const EnableAuthenticatorAppDialog = ({ onSuccess }: EnableAuthenticatorA
       });
 
       downloadFile({
-        filename: 'documenso-2FA-recovery-codes.txt',
+        filename: 'aftersign-2FA-recovery-codes.txt',
         data: blob,
       });
     }
@@ -122,7 +134,7 @@ export const EnableAuthenticatorAppDialog = ({ onSuccess }: EnableAuthenticatorA
       await setup2FA();
     }
 
-    setIsOpen(true);
+    handleOpenChange(true);
   };
 
   useEffect(() => {
@@ -136,7 +148,7 @@ export const EnableAuthenticatorAppDialog = ({ onSuccess }: EnableAuthenticatorA
   }, [isOpen]);
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild={true}>
         <Button
           className="flex-shrink-0"

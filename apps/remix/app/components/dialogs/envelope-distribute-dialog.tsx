@@ -39,6 +39,7 @@ import { AlertTriangleIcon, InfoIcon } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
+import { isDeepEqual } from 'remeda';
 import { match } from 'ts-pattern';
 import * as z from 'zod';
 import { getDistributeErrorMessage } from '~/utils/toast-error-messages';
@@ -80,24 +81,27 @@ export const EnvelopeDistributeDialog = ({
 
   const { mutateAsync: distributeEnvelope } = trpcReact.envelope.distribute.useMutation();
 
-  const form = useForm<TEnvelopeDistributeFormSchema>({
-    defaultValues: {
-      meta: {
-        emailId: envelope.documentMeta?.emailId ?? null,
-        emailReplyTo: envelope.documentMeta?.emailReplyTo || undefined,
-        subject: envelope.documentMeta?.subject ?? '',
-        message: envelope.documentMeta?.message ?? '',
-        distributionMethod: envelope.documentMeta?.distributionMethod || DocumentDistributionMethod.EMAIL,
-      },
+  const savedValues: TEnvelopeDistributeFormSchema = {
+    meta: {
+      emailId: envelope.documentMeta?.emailId ?? null,
+      emailReplyTo: envelope.documentMeta?.emailReplyTo ?? '',
+      subject: envelope.documentMeta?.subject ?? '',
+      message: envelope.documentMeta?.message ?? '',
+      distributionMethod: envelope.documentMeta?.distributionMethod || DocumentDistributionMethod.EMAIL,
     },
+  };
+
+  const form = useForm<TEnvelopeDistributeFormSchema>({
+    defaultValues: savedValues,
     resolver: zodResolver(ZEnvelopeDistributeFormSchema),
   });
 
   const {
     handleSubmit,
+    reset,
     setValue,
     watch,
-    formState: { isSubmitting },
+    formState: { isSubmitting, defaultValues },
   } = form;
 
   const { data: emailData, isLoading: isLoadingEmails } = trpc.enterprise.organisation.email.find.useQuery(
@@ -278,6 +282,14 @@ export const EnvelopeDistributeDialog = ({
       void handleSync();
     }
   }, [isOpen]);
+
+  // The document settings can change after this form is created, and sending overwrites them with
+  // this form. Text typed here is kept as long as the saved settings stay the same.
+  useEffect(() => {
+    if (isOpen && !isDeepEqual(defaultValues, savedValues)) {
+      reset(savedValues);
+    }
+  }, [isOpen, envelope.documentMeta]);
 
   if (envelope.status !== DocumentStatus.DRAFT || envelope.type !== EnvelopeType.DOCUMENT) {
     return null;

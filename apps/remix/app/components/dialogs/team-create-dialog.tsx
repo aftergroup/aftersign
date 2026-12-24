@@ -3,6 +3,7 @@ import { useCurrentOrganisation } from '@documenso/lib/client-only/providers/org
 import { useSession } from '@documenso/lib/client-only/providers/session';
 import { IS_BILLING_ENABLED, NEXT_PUBLIC_WEBAPP_URL, SUPPORT_EMAIL } from '@documenso/lib/constants/app';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import { mapTextToTeamUrl } from '@documenso/lib/utils/team-url';
 import { trpc } from '@documenso/trpc/react';
 import { ZCreateTeamRequestSchema } from '@documenso/trpc/server/team-router/create-team.types';
 import { Alert, AlertDescription } from '@documenso/ui/primitives/alert';
@@ -121,14 +122,6 @@ export const TeamCreateDialog = ({ trigger, onCreated, ...props }: TeamCreateDia
     }
   };
 
-  const mapTextToUrl = (text: string) => {
-    return text
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(/\s+/g, '-');
-  };
-
   const dialogState = useMemo(() => {
     if (!fullOrganisation) {
       return 'loading';
@@ -219,8 +212,8 @@ export const TeamCreateDialog = ({ trigger, onCreated, ...props }: TeamCreateDia
                           className="bg-background"
                           {...field}
                           onChange={(event) => {
-                            const oldGeneratedUrl = mapTextToUrl(field.value);
-                            const newGeneratedUrl = mapTextToUrl(event.target.value);
+                            const oldGeneratedUrl = mapTextToTeamUrl(field.value);
+                            const newGeneratedUrl = mapTextToTeamUrl(event.target.value);
 
                             const urlField = form.getValues('teamUrl');
                             if (urlField === oldGeneratedUrl) {

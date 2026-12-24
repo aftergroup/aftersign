@@ -50,6 +50,7 @@ export const DocumentSigningAuth2FA = ({
   });
 
   const [is2FASetupSuccessful, setIs2FASetupSuccessful] = useState(false);
+  const [is2FASetupOpen, setIs2FASetupOpen] = useState(false);
   const [formErrorCode, setFormErrorCode] = useState<string | null>(null);
 
   const onFormSubmit = async ({ token }: T2FAAuthFormSchema) => {
@@ -85,7 +86,7 @@ export const DocumentSigningAuth2FA = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  if (!user?.twoFactorEnabled && !is2FASetupSuccessful) {
+  if (is2FASetupOpen || (!user?.twoFactorEnabled && !is2FASetupSuccessful)) {
     return (
       <div className="space-y-4">
         <Alert variant="warning">
@@ -137,7 +138,10 @@ export const DocumentSigningAuth2FA = ({
             <Trans>Close</Trans>
           </Button>
 
-          <EnableAuthenticatorAppDialog onSuccess={() => setIs2FASetupSuccessful(true)} />
+          <EnableAuthenticatorAppDialog
+            onSuccess={() => setIs2FASetupSuccessful(true)}
+            onOpenChange={setIs2FASetupOpen}
+          />
         </DialogFooter>
       </div>
     );

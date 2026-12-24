@@ -8,6 +8,7 @@ import { Button } from '@documenso/ui/primitives/button';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
+import { useState } from 'react';
 import { Link } from 'react-router';
 
 import { DisableAuthenticatorAppDialog } from '~/components/forms/2fa/disable-authenticator-app-dialog';
@@ -39,6 +40,8 @@ export default function SettingsSecurity({ loaderData }: Route.ComponentProps) {
 
   const { _ } = useLingui();
   const { user } = useSession();
+
+  const [is2FASetupOpen, setIs2FASetupOpen] = useState(false);
 
   const isEmailPasswordSigninEnabled = isSigninEnabledForProvider('email');
 
@@ -88,7 +91,11 @@ export default function SettingsSecurity({ loaderData }: Route.ComponentProps) {
           </AlertDescription>
         </div>
 
-        {user.twoFactorEnabled ? <DisableAuthenticatorAppDialog /> : <EnableAuthenticatorAppDialog />}
+        {user.twoFactorEnabled && !is2FASetupOpen ? (
+          <DisableAuthenticatorAppDialog />
+        ) : (
+          <EnableAuthenticatorAppDialog onOpenChange={setIs2FASetupOpen} />
+        )}
       </Alert>
 
       {user.twoFactorEnabled && (

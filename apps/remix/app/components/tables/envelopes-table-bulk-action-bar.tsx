@@ -96,7 +96,7 @@ export const EnvelopesTableBulkActionBar = ({
           className="h-8 gap-x-1.5 py-1.5 pr-2.5 pl-2"
         >
           <XCircleIcon className="size-4 shrink-0" />
-          <Trans>Cancel</Trans>
+          <Trans context="Cancel the selected documents">Cancel</Trans>
         </Button>
       )}
 

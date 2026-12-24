@@ -1,8 +1,10 @@
 import { prisma } from '@documenso/prisma';
+import { msg } from '@lingui/core/macro';
 import { DocumentSource, EnvelopeType, WebhookTriggerEvents } from '@prisma/client';
 import pMap from 'p-map';
 import { omit } from 'remeda';
 
+import { getI18nInstance } from '../../client-only/providers/i18n-server';
 import { AppError, AppErrorCode } from '../../errors/app-error';
 import { DOCUMENT_AUDIT_LOG_TYPE } from '../../types/document-audit-logs';
 import { ZSignatureLevelSchema } from '../../types/signature-level';
@@ -147,6 +149,8 @@ export const duplicateEnvelope = async ({
     strict: false,
   });
 
+  const i18n = await getI18nInstance(envelope.documentMeta.language);
+
   const duplicatedEnvelope = await prisma.envelope.create({
     data: {
       id: prefixedId('envelope'),
@@ -156,7 +160,7 @@ export const duplicateEnvelope = async ({
       signatureLevel: duplicatedSignatureLevel,
       userId,
       teamId,
-      title: `${envelope.title} (copy)`,
+      title: i18n._(msg`${envelope.title} (copy)`),
       documentMetaId: createdDocumentMeta.id,
       authOptions: envelope.authOptions || undefined,
       visibility: envelope.visibility,

@@ -1,4 +1,5 @@
 import { getSession } from '@documenso/auth/server/lib/utils/get-session';
+import { RECIPIENT_ROLES_DESCRIPTION } from '@documenso/lib/constants/recipient-roles';
 import { getEnvelopeById } from '@documenso/lib/server-only/envelope/get-envelope-by-id';
 import { getTeamByUrl } from '@documenso/lib/server-only/team/get-team';
 import { mapSecondaryIdToDocumentId } from '@documenso/lib/utils/envelope';
@@ -130,7 +131,7 @@ export default function DocumentsLogsPage({ loaderData }: Route.ComponentProps) 
       text = `${recipient.name} (${recipient.email})`;
     }
 
-    return `[${recipient.role}] ${text}`;
+    return `[${_(RECIPIENT_ROLES_DESCRIPTION[recipient.role].roleName)}] ${text}`;
   };
   return (
     <div className="mx-auto -mt-4 w-full max-w-screen-xl px-4 md:px-8">
