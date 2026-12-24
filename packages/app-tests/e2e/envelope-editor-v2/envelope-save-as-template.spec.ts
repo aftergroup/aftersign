@@ -27,6 +27,9 @@ const V2_API_BASE_URL = `${WEBAPP_BASE_URL}/api/v2-beta`;
 
 const examplePdfBuffer = fs.readFileSync(path.join(__dirname, '../../../../assets/example.pdf'));
 
+// A copy is named in the language of its document, and new organisations write in Bulgarian.
+const COPY_SUFFIX = / \((copy|копие)\)$/;
+
 /**
  * Place a field on the PDF canvas in the envelope editor.
  */
@@ -199,7 +202,7 @@ test.describe('document editor', () => {
 
     expect(templateEnvelopes.length).toBeGreaterThanOrEqual(1);
 
-    const createdTemplate = templateEnvelopes.find((e) => e.title.includes('(copy)'));
+    const createdTemplate = templateEnvelopes.find((e) => COPY_SUFFIX.test(e.title));
     expect(createdTemplate).toBeDefined();
 
     // CRITICAL: Verify the secondaryId uses the template_ prefix, not document_.
@@ -260,7 +263,7 @@ test.describe('document editor', () => {
       },
     });
 
-    const createdTemplate = templateEnvelopes.find((e) => e.title.includes('(copy)'));
+    const createdTemplate = templateEnvelopes.find((e) => COPY_SUFFIX.test(e.title));
     expect(createdTemplate).toBeDefined();
 
     // CRITICAL: Verify the secondaryId uses the template_ prefix.
@@ -317,7 +320,7 @@ test.describe('document editor', () => {
       },
     });
 
-    const createdTemplate = templateEnvelopes.find((e) => e.title.includes('(copy)'));
+    const createdTemplate = templateEnvelopes.find((e) => COPY_SUFFIX.test(e.title));
     expect(createdTemplate).toBeDefined();
 
     // CRITICAL: Verify the secondaryId uses the template_ prefix.
@@ -379,7 +382,7 @@ test.describe('documents table', () => {
       },
     });
 
-    const createdTemplate = templateEnvelopes.find((e) => e.title.includes('(copy)'));
+    const createdTemplate = templateEnvelopes.find((e) => COPY_SUFFIX.test(e.title));
     expect(createdTemplate).toBeDefined();
 
     // CRITICAL: Verify the secondaryId uses the template_ prefix.
@@ -432,7 +435,7 @@ test.describe('document index page', () => {
       },
     });
 
-    const createdTemplate = templateEnvelopes.find((e) => e.title.includes('(copy)'));
+    const createdTemplate = templateEnvelopes.find((e) => COPY_SUFFIX.test(e.title));
     expect(createdTemplate).toBeDefined();
 
     // CRITICAL: Verify the secondaryId uses the template_ prefix.
