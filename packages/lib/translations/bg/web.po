@@ -400,7 +400,7 @@ msgstr "{0}"
 #. placeholder {0}: team.name
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 msgid "{0} direct signing templates"
-msgstr "{0} шаблона за директно подписване"
+msgstr "Шаблони за директно подписване на екип „{0}“"
 
 #. placeholder {0}: parseMessageDescriptor(_, FRIENDLY_FIELD_TYPE[field.type])
 #. placeholder {0}: t(FRIENDLY_FIELD_TYPE[field.type])
@@ -2724,12 +2724,12 @@ msgstr "Дневник на действията"
 
 #: apps/remix/app/components/tables/admin-document-logs-table.tsx
 msgid "Audit Log Details"
-msgstr "Подробности от одитния дневник"
+msgstr "Подробности от дневника на действията"
 
 #: apps/remix/app/components/general/document/document-page-view-dropdown.tsx
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "Audit Logs"
-msgstr "Одитни дневници"
+msgstr "Дневник на действията"
 
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/render-certificate.ts
@@ -6728,7 +6728,7 @@ msgstr "Транспортът не можа да бъде изтрит."
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "Failed to download audit logs. Please try again later."
-msgstr "Одитният дневник не можа да бъде изтеглен. Опитайте отново по-късно."
+msgstr "Дневникът на действията не можа да бъде изтеглен. Опитайте отново по-късно."
 
 #: apps/remix/app/components/embed/multisign/multi-sign-document-signing-view.tsx
 msgid "Failed to load document"
@@ -7653,7 +7653,7 @@ msgstr "Входящи документи"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Include audit log"
-msgstr "Включи одитния дневник"
+msgstr "Включи дневника на действията"
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "Include contents"
@@ -15835,7 +15835,7 @@ msgstr "Вижте и управлявайте всички начини за в
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "View Audit Logs"
-msgstr "Виж одитните дневници"
+msgstr "Виж дневника на действията"
 
 #: apps/remix/app/components/forms/2fa/view-recovery-codes-dialog.tsx
 msgid "View Codes"
@@ -15973,7 +15973,7 @@ msgstr "Видимост"
 
 #: apps/remix/app/components/dialogs/admin-recipient-delete-dialog.tsx
 msgid "Visible to the document owner in the audit log."
-msgstr "Вижда се от собственика на документа в одитния дневник."
+msgstr "Вижда се от собственика на документа в дневника на действията."
 
 #: apps/remix/app/components/general/analytics/analytics-overview-cards.tsx
 msgid "vs. previous period"
@@ -18299,3 +18299,13 @@ msgstr "Имейлът не е доставен"
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "The email could not be delivered to at least one recipient. Check the address and try again."
 msgstr "Имейлът не стигна до поне един получател. Проверете адреса и опитайте отново."
+
+#: apps/remix/app/components/tables/envelopes-table-bulk-action-bar.tsx
+msgctxt "Cancel the selected documents"
+msgid "Cancel"
+msgstr "Отмени"
+
+#. placeholder {0}: envelope.title
+#: packages/lib/server-only/envelope/duplicate-envelope.ts
+msgid "{0} (copy)"
+msgstr "{0} (копие)"
