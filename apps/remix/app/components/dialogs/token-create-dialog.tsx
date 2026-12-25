@@ -1,4 +1,8 @@
+import { useCurrentOrganisation } from '@documenso/lib/client-only/providers/organisation';
+import { useSession } from '@documenso/lib/client-only/providers/session';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import { isAdmin } from '@documenso/lib/utils/is-admin';
+import { canExecuteOrganisationAction } from '@documenso/lib/utils/organisations';
 import { trpc } from '@documenso/trpc/react';
 import { ZCreateApiTokenRequestSchema } from '@documenso/trpc/server/api-token-router/create-api-token.types';
 import { CopyTextButton } from '@documenso/ui/components/common/copy-text-button';
@@ -28,6 +32,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
+import { ApiTokenScope } from '@prisma/client';
 import type * as DialogPrimitive from '@radix-ui/react-dialog';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -47,9 +52,17 @@ export const EXPIRATION_DATES = {
   [NEVER_EXPIRE]: msg`Never`,
 } as const;
 
+export const TOKEN_SCOPES = {
+  [ApiTokenScope.DOCUMENTS]: msg`Documents and templates`,
+  [ApiTokenScope.TEAM]: msg`Everything in this team`,
+  [ApiTokenScope.ORGANISATION]: msg`Everything in the organisation`,
+  [ApiTokenScope.ADMIN]: msg`The whole app, as an admin`,
+} as const;
+
 const ZCreateTokenFormSchema = ZCreateApiTokenRequestSchema.pick({
   tokenName: true,
   expirationDate: true,
+  scope: true,
 });
 
 type TCreateTokenFormSchema = z.infer<typeof ZCreateTokenFormSchema>;
@@ -62,7 +75,18 @@ export const TokenCreateDialog = ({ trigger, ...props }: TokenCreateDialogProps)
   const { _ } = useLingui();
   const { toast } = useToast();
 
+  const { user } = useSession();
+  const organisation = useCurrentOrganisation();
   const team = useCurrentTeam();
+
+  const availableScopes = [
+    ApiTokenScope.DOCUMENTS,
+    ApiTokenScope.TEAM,
+    ...(canExecuteOrganisationAction('MANAGE_ORGANISATION', organisation.currentOrganisationRole)
+      ? [ApiTokenScope.ORGANISATION]
+      : []),
+    ...(isAdmin(user) ? [ApiTokenScope.ADMIN] : []),
+  ];
 
   const [open, setOpen] = useState(false);
   const [createdToken, setCreatedToken] = useState<string | null>(null);
@@ -72,17 +96,19 @@ export const TokenCreateDialog = ({ trigger, ...props }: TokenCreateDialogProps)
     defaultValues: {
       tokenName: '',
       expirationDate: 'THREE_MONTHS',
+      scope: ApiTokenScope.DOCUMENTS,
     },
   });
 
   const { mutateAsync: createToken } = trpc.apiToken.create.useMutation();
 
-  const onSubmit = async ({ tokenName, expirationDate }: TCreateTokenFormSchema) => {
+  const onSubmit = async ({ tokenName, expirationDate, scope }: TCreateTokenFormSchema) => {
     try {
       const { token } = await createToken({
         teamId: team.id,
         tokenName,
-        expirationDate: expirationDate === NEVER_EXPIRE ? null : expirationDate,
+        expirationDate,
+        scope,
       });
 
       setCreatedToken(token);
@@ -202,6 +228,40 @@ export const TokenCreateDialog = ({ trigger, ...props }: TokenCreateDialogProps)
 
                   <FormField
                     control={form.control}
+                    name="scope"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>
+                          <Trans>Access</Trans>
+                        </FormLabel>
+
+                        <FormControl>
+                          <Select value={field.value} onValueChange={field.onChange}>
+                            <SelectTrigger className="bg-background" data-testid="token-scope">
+                              <SelectValue />
+                            </SelectTrigger>
+
+                            <SelectContent>
+                              {availableScopes.map((scope) => (
+                                <SelectItem key={scope} value={scope}>
+                                  {_(TOKEN_SCOPES[scope])}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </FormControl>
+
+                        <FormDescription>
+                          <Trans>What this token can read and change. Pick the narrowest one that does the job.</Trans>
+                        </FormDescription>
+
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
                     name="expirationDate"
                     render={({ field }) => (
                       <FormItem>
@@ -210,7 +270,10 @@ export const TokenCreateDialog = ({ trigger, ...props }: TokenCreateDialogProps)
                         </FormLabel>
 
                         <FormControl>
-                          <Select value={field.value ?? NEVER_EXPIRE} onValueChange={field.onChange}>
+                          <Select
+                            value={field.value ?? NEVER_EXPIRE}
+                            onValueChange={(value) => field.onChange(value === NEVER_EXPIRE ? null : value)}
+                          >
                             <SelectTrigger className="bg-background">
                               <SelectValue />
                             </SelectTrigger>

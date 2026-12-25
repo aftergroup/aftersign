@@ -2,7 +2,22 @@ import { ZNameSchema } from '@documenso/lib/types/name';
 import { z } from 'zod';
 
 import { ZTeamUrlSchema } from '../team-router/schema';
+import type { TrpcRouteMeta } from '../trpc';
 import { ZCreateSubscriptionClaimRequestSchema } from './create-subscription-claim.types';
+
+export const updateAdminOrganisationMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/admin/organisation/update',
+    summary: 'Update organisation',
+    description: 'Change the name, URL or plan limits of any organisation. Needs a token with admin access.',
+    tags: ['Admin: Organisations'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZUpdateAdminOrganisationRequestSchema = z.object({
   organisationId: z.string(),

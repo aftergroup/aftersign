@@ -1,5 +1,77 @@
 import { IANAZone } from 'luxon';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const getTeamAnalyticsMemberActivityMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/team/{teamId}/analytics/member-activity',
+    summary: 'Get team member activity',
+    description: 'Documents sent and completed by each member. Needs a token with team access.',
+    tags: ['Team Analytics'],
+  },
+  tokenAccess: {
+    scope: 'TEAM',
+    target: 'input',
+  },
+};
+
+export const getTeamAnalyticsTemplateUsageMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/team/{teamId}/analytics/template-usage',
+    summary: 'Get team template usage',
+    description: 'The templates used most in the period. Needs a token with team access.',
+    tags: ['Team Analytics'],
+  },
+  tokenAccess: {
+    scope: 'TEAM',
+    target: 'input',
+  },
+};
+
+export const getTeamAnalyticsStatusBreakdownMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/team/{teamId}/analytics/status-breakdown',
+    summary: 'Get team status breakdown',
+    description: 'Documents of the period by status. Needs a token with team access.',
+    tags: ['Team Analytics'],
+  },
+  tokenAccess: {
+    scope: 'TEAM',
+    target: 'input',
+  },
+};
+
+export const getTeamAnalyticsDocumentsOverTimeMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/team/{teamId}/analytics/documents-over-time',
+    summary: 'Get team documents over time',
+    description: 'Sent and completed documents per day, week or month. Needs a token with team access.',
+    tags: ['Team Analytics'],
+  },
+  tokenAccess: {
+    scope: 'TEAM',
+    target: 'input',
+  },
+};
+
+export const getTeamAnalyticsOverviewMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/team/{teamId}/analytics/overview',
+    summary: 'Get team overview',
+    description:
+      'Sent documents, completion rate and time to complete in the period, next to the period before it. Needs a token with team access.',
+    tags: ['Team Analytics'],
+  },
+  tokenAccess: {
+    scope: 'TEAM',
+    target: 'input',
+  },
+};
 
 /** Preset date ranges supported by analytics, plus a custom [from, to] window. */
 export const ZTeamAnalyticsRangeSchema = z.enum(['7d', '30d', '90d', '12m', 'custom']);

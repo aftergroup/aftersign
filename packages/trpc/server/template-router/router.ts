@@ -38,6 +38,7 @@ import { findTemplatesInternalRoute } from './find-templates-internal';
 import { getTemplatesByIdsRoute } from './get-templates-by-ids';
 import {
   ZBulkSendTemplateMutationSchema,
+  ZBulkSendTemplateResponseSchema,
   ZCreateDocumentFromDirectTemplateRequestSchema,
   ZCreateDocumentFromTemplateRequestSchema,
   ZCreateDocumentFromTemplateResponseSchema,
@@ -114,6 +115,19 @@ export const templateRouter = router({
    * @private
    */
   findOrganisationTemplates: authenticatedProcedure
+    .meta({
+      openapi: {
+        method: 'GET',
+        path: '/organisation-template',
+        summary: 'Find organisation templates',
+        description: 'Search the templates that teams share with the whole organisation.',
+        tags: ['Template'],
+      },
+      tokenAccess: {
+        scope: 'DOCUMENTS',
+        target: 'token',
+      },
+    })
     .input(ZFindOrganisationTemplatesRequestSchema)
     .output(ZFindTemplatesResponseSchema)
     .query(async ({ input, ctx }) => {
@@ -136,6 +150,19 @@ export const templateRouter = router({
    * @private
    */
   getOrganisationTemplateById: authenticatedProcedure
+    .meta({
+      openapi: {
+        method: 'GET',
+        path: '/organisation-template/{envelopeId}',
+        summary: 'Get organisation template',
+        description: 'One template shared with the whole organisation, with its recipients and fields.',
+        tags: ['Template'],
+      },
+      tokenAccess: {
+        scope: 'DOCUMENTS',
+        target: 'token',
+      },
+    })
     .input(ZGetOrganisationTemplateByIdRequestSchema)
     .output(ZGetOrganisationTemplateByIdResponseSchema)
     .query(async ({ input, ctx }) => {
@@ -806,60 +833,77 @@ export const templateRouter = router({
   /**
    * @private
    */
-  uploadBulkSend: authenticatedProcedure.input(ZBulkSendTemplateMutationSchema).mutation(async ({ ctx, input }) => {
-    const { templateId, teamId, csv, sendImmediately } = input;
-    const { user } = ctx;
+  uploadBulkSend: authenticatedProcedure
+    .meta({
+      openapi: {
+        method: 'POST',
+        path: '/template/bulk-send',
+        summary: 'Bulk send template',
+        description:
+          'Create one document per row of a CSV file. The rows run in the background, and the token user gets an email with the result.',
+        tags: ['Template'],
+      },
+      tokenAccess: {
+        scope: 'DOCUMENTS',
+        target: 'input',
+      },
+    })
+    .input(ZBulkSendTemplateMutationSchema)
+    .output(ZBulkSendTemplateResponseSchema)
+    .mutation(async ({ ctx, input }) => {
+      const { templateId, teamId, csv, sendImmediately } = input;
+      const { user } = ctx;
 
-    ctx.logger.info({
-      input: {
-        templateId,
+      ctx.logger.info({
+        input: {
+          templateId,
+          teamId,
+        },
+      });
+
+      if (csv.length > 4 * 1024 * 1024) {
+        throw new AppError(AppErrorCode.LIMIT_EXCEEDED, {
+          message: 'File size exceeds 4MB limit',
+          statusCode: 400,
+        });
+      }
+
+      const template = await getTemplateById({
+        id: {
+          type: 'templateId',
+          id: templateId,
+        },
         teamId,
-      },
-    });
-
-    if (csv.length > 4 * 1024 * 1024) {
-      throw new AppError(AppErrorCode.LIMIT_EXCEEDED, {
-        message: 'File size exceeds 4MB limit',
-        statusCode: 400,
-      });
-    }
-
-    const template = await getTemplateById({
-      id: {
-        type: 'templateId',
-        id: templateId,
-      },
-      teamId,
-      userId: user.id,
-    });
-
-    if (!template) {
-      throw new AppError(AppErrorCode.NOT_FOUND, {
-        message: 'Template not found',
-      });
-    }
-
-    const csvValidationResult = validateBulkSendCsv({
-      csvContent: csv,
-      recipientCount: template.recipients.length,
-    });
-
-    if (!csvValidationResult.success) {
-      return { success: false as const, error: csvValidationResult.error };
-    }
-
-    await jobs.triggerJob({
-      name: 'internal.bulk-send-template',
-      payload: {
         userId: user.id,
-        teamId,
-        templateId,
-        csvContent: csv,
-        sendImmediately,
-        requestMetadata: ctx.metadata.requestMetadata,
-      },
-    });
+      });
 
-    return { success: true as const };
-  }),
+      if (!template) {
+        throw new AppError(AppErrorCode.NOT_FOUND, {
+          message: 'Template not found',
+        });
+      }
+
+      const csvValidationResult = validateBulkSendCsv({
+        csvContent: csv,
+        recipientCount: template.recipients.length,
+      });
+
+      if (!csvValidationResult.success) {
+        return { success: false as const, error: csvValidationResult.error };
+      }
+
+      await jobs.triggerJob({
+        name: 'internal.bulk-send-template',
+        payload: {
+          userId: user.id,
+          teamId,
+          templateId,
+          csvContent: csv,
+          sendImmediately,
+          requestMetadata: ctx.metadata.requestMetadata,
+        },
+      });
+
+      return { success: true as const };
+    }),
 });

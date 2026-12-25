@@ -5,14 +5,16 @@ import { buildOrganisationWhereQuery, isOrganisationRoleWithinUserHierarchy } fr
 import { prisma } from '@documenso/prisma';
 import { OrganisationGroupType } from '@prisma/client';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
 import {
+  deleteOrganisationGroupMeta,
   ZDeleteOrganisationGroupRequestSchema,
   ZDeleteOrganisationGroupResponseSchema,
 } from './delete-organisation-group.types';
 
 export const deleteOrganisationGroupRoute = authenticatedProcedure
-  // .meta(deleteOrganisationGroupMeta)
+  .meta(deleteOrganisationGroupMeta)
   .input(ZDeleteOrganisationGroupRequestSchema)
   .output(ZDeleteOrganisationGroupResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -82,4 +84,6 @@ export const deleteOrganisationGroupRoute = authenticatedProcedure
         organisationId: organisation.id,
       },
     });
+
+    return ZGenericSuccessResponse;
   });

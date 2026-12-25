@@ -5,9 +5,14 @@ import { prisma } from '@documenso/prisma';
 import { EnvelopeType } from '@prisma/client';
 
 import { adminProcedure } from '../trpc';
-import { ZFindDocumentJobsRequestSchema, ZFindDocumentJobsResponseSchema } from './find-document-jobs.types';
+import {
+  findDocumentJobsMeta,
+  ZFindDocumentJobsRequestSchema,
+  ZFindDocumentJobsResponseSchema,
+} from './find-document-jobs.types';
 
 export const findDocumentJobsRoute = adminProcedure
+  .meta(findDocumentJobsMeta)
   .input(ZFindDocumentJobsRequestSchema)
   .output(ZFindDocumentJobsResponseSchema)
   .query(async ({ input }) => {

@@ -7,11 +7,16 @@ import { prisma } from '@documenso/prisma';
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
-import { ZUpdateOrganisationRequestSchema, ZUpdateOrganisationResponseSchema } from './update-organisation.types';
+import {
+  updateOrganisationMeta,
+  ZUpdateOrganisationRequestSchema,
+  ZUpdateOrganisationResponseSchema,
+} from './update-organisation.types';
 
 export const updateOrganisationRoute = authenticatedProcedure
-  //   .meta(updateOrganisationMeta)
+  .meta(updateOrganisationMeta)
   .input(ZUpdateOrganisationRequestSchema)
   .output(ZUpdateOrganisationResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -120,4 +125,6 @@ export const updateOrganisationRoute = authenticatedProcedure
         },
       });
     }
+
+    return ZGenericSuccessResponse;
   });

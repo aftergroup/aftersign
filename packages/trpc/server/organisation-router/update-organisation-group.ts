@@ -8,14 +8,16 @@ import { prisma } from '@documenso/prisma';
 import { OrganisationGroupType } from '@documenso/prisma/generated/types';
 import { unique } from 'remeda';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
 import {
+  updateOrganisationGroupMeta,
   ZUpdateOrganisationGroupRequestSchema,
   ZUpdateOrganisationGroupResponseSchema,
 } from './update-organisation-group.types';
 
 export const updateOrganisationGroupRoute = authenticatedProcedure
-  // .meta(updateOrganisationGroupMeta)
+  .meta(updateOrganisationGroupMeta)
   .input(ZUpdateOrganisationGroupRequestSchema)
   .output(ZUpdateOrganisationGroupResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -139,4 +141,6 @@ export const updateOrganisationGroupRoute = authenticatedProcedure
         });
       }
     });
+
+    return ZGenericSuccessResponse;
   });

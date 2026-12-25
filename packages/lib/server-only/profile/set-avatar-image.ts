@@ -2,7 +2,7 @@ import { prisma } from '@documenso/prisma';
 
 import { ORGANISATION_MEMBER_ROLE_PERMISSIONS_MAP } from '../../constants/organisations';
 import { TEAM_MEMBER_ROLE_PERMISSIONS_MAP } from '../../constants/teams';
-import { AppError } from '../../errors/app-error';
+import { AppError, AppErrorCode } from '../../errors/app-error';
 import type { ApiRequestMetadata } from '../../universal/extract-request-metadata';
 import { optimiseAvatar } from '../../utils/images/avatar';
 import { buildOrganisationWhereQuery } from '../../utils/organisations';
@@ -83,58 +83,69 @@ export const setAvatarImage = async ({ userId, target, bytes, requestMetadata }:
     oldAvatarImageId = user.avatarImageId;
   }
 
-  if (oldAvatarImageId) {
-    await prisma.avatarImage.delete({
-      where: {
-        id: oldAvatarImageId,
-      },
-    });
-  }
-
-  let newAvatarImageId: string | null = null;
-
-  if (bytes) {
-    const optimisedBytes = await optimiseAvatar(bytes);
-
-    const avatarImage = await prisma.avatarImage.create({
-      data: {
-        bytes: optimisedBytes.toString('base64'),
-      },
-    });
-
-    newAvatarImageId = avatarImage.id;
-  }
+  // Read before anything is deleted, so that a broken image leaves the current one in place.
+  const optimisedBytes = bytes ? await readAvatar(bytes) : null;
 
   // TODO: Audit Logs
 
-  if (target.type === 'team') {
-    await prisma.team.update({
-      where: {
-        id: target.teamId,
-      },
-      data: {
-        avatarImageId: newAvatarImageId,
-      },
-    });
-  } else if (target.type === 'organisation') {
-    await prisma.organisation.update({
-      where: {
-        id: target.organisationId,
-      },
-      data: {
-        avatarImageId: newAvatarImageId,
-      },
-    });
-  } else {
-    await prisma.user.update({
-      where: {
-        id: userId,
-      },
-      data: {
-        avatarImageId: newAvatarImageId,
-      },
+  return await prisma.$transaction(async (tx) => {
+    const avatarImage = optimisedBytes
+      ? await tx.avatarImage.create({
+          data: {
+            bytes: optimisedBytes.toString('base64'),
+          },
+        })
+      : null;
+
+    const avatarImageId = avatarImage?.id ?? null;
+
+    if (target.type === 'team') {
+      await tx.team.update({
+        where: {
+          id: target.teamId,
+        },
+        data: {
+          avatarImageId,
+        },
+      });
+    } else if (target.type === 'organisation') {
+      await tx.organisation.update({
+        where: {
+          id: target.organisationId,
+        },
+        data: {
+          avatarImageId,
+        },
+      });
+    } else {
+      await tx.user.update({
+        where: {
+          id: userId,
+        },
+        data: {
+          avatarImageId,
+        },
+      });
+    }
+
+    if (oldAvatarImageId) {
+      await tx.avatarImage.delete({
+        where: {
+          id: oldAvatarImageId,
+        },
+      });
+    }
+
+    return avatarImageId;
+  });
+};
+
+const readAvatar = async (bytes: string) => {
+  try {
+    return await optimiseAvatar(bytes);
+  } catch {
+    throw new AppError(AppErrorCode.INVALID_REQUEST, {
+      message: 'The image could not be read',
     });
   }
-
-  return newAvatarImageId;
 };

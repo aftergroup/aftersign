@@ -6,6 +6,78 @@ import {
   ZGetTeamAnalyticsStatusBreakdownResponseSchema,
   ZTeamAnalyticsResolvedRangeSchema,
 } from '../team-router/get-team-analytics.types';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const getOrganisationAnalyticsTeamActivityMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/organisation/{organisationId}/analytics/team-activity',
+    summary: 'Get organisation team activity',
+    description: 'Documents sent and completed by each team. Needs a token with organisation access.',
+    tags: ['Organisation Analytics'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
+
+export const getOrganisationAnalyticsTemplateUsageMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/organisation/{organisationId}/analytics/template-usage',
+    summary: 'Get organisation template usage',
+    description: 'The templates used most in the period. Needs a token with organisation access.',
+    tags: ['Organisation Analytics'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
+
+export const getOrganisationAnalyticsStatusBreakdownMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/organisation/{organisationId}/analytics/status-breakdown',
+    summary: 'Get organisation status breakdown',
+    description: 'Documents of the period by status. Needs a token with organisation access.',
+    tags: ['Organisation Analytics'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
+
+export const getOrganisationAnalyticsDocumentsOverTimeMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/organisation/{organisationId}/analytics/documents-over-time',
+    summary: 'Get organisation documents over time',
+    description: 'Sent and completed documents per day, week or month. Needs a token with organisation access.',
+    tags: ['Organisation Analytics'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
+
+export const getOrganisationAnalyticsOverviewMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/organisation/{organisationId}/analytics/overview',
+    summary: 'Get organisation overview',
+    description:
+      'Sent documents, completion rate and active teams in the period, next to the period before it. Needs a token with organisation access.',
+    tags: ['Organisation Analytics'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
 
 /**
  * Base request shared by every organisation analytics procedure.

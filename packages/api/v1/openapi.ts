@@ -1,9 +1,10 @@
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
+import { brandOpenApiDocument } from '@documenso/lib/utils/aftersign-openapi';
 import { generateOpenApi } from '@ts-rest/open-api';
 
 import { ApiContractV1 } from './contract';
 
-export const OpenAPIV1 = Object.assign(
+const document = Object.assign(
   generateOpenApi(
     ApiContractV1,
     {
@@ -40,3 +41,5 @@ export const OpenAPIV1 = Object.assign(
     ],
   },
 );
+
+export const OpenAPIV1 = brandOpenApiDocument(document);

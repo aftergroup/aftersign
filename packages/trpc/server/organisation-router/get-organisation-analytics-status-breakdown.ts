@@ -2,11 +2,13 @@ import { getOrganisationAnalyticsStatusBreakdown } from '@documenso/lib/server-o
 
 import { authenticatedProcedure } from '../trpc';
 import {
+  getOrganisationAnalyticsStatusBreakdownMeta,
   ZGetOrganisationAnalyticsStatusBreakdownRequestSchema,
   ZGetOrganisationAnalyticsStatusBreakdownResponseSchema,
 } from './get-organisation-analytics.types';
 
 export const getOrganisationAnalyticsStatusBreakdownRoute = authenticatedProcedure
+  .meta(getOrganisationAnalyticsStatusBreakdownMeta)
   .input(ZGetOrganisationAnalyticsStatusBreakdownRequestSchema)
   .output(ZGetOrganisationAnalyticsStatusBreakdownResponseSchema)
   .query(async ({ input, ctx }) => {

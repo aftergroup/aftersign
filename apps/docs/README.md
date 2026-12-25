@@ -1,6 +1,8 @@
 # @documenso/docs
 
-The Documenso documentation site, built with [Next.js](https://nextjs.org/) and [Fumadocs](https://fumadocs.dev/). Published at [docs.documenso.com](https://docs.documenso.com).
+The Aftersign documentation site, built with [Next.js](https://nextjs.org/) and [Fumadocs](https://fumadocs.dev/). It is not hosted yet.
+
+The pages come from the upstream project and keep its name in the source, so that updates merge cleanly. `src/lib/brand.ts` replaces the name while the site is built, drops the upstream screenshots and leaves out the pages that only apply to that company.
 
 Content lives under `content/docs/` as MDX. See [WRITING_STYLE.md](../../WRITING_STYLE.md) for the documentation writing conventions.
 

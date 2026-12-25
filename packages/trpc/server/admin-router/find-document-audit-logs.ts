@@ -7,11 +7,13 @@ import { EnvelopeType, type Prisma } from '@prisma/client';
 
 import { adminProcedure } from '../trpc';
 import {
+  findDocumentAuditLogsMeta,
   ZFindDocumentAuditLogsRequestSchema,
   ZFindDocumentAuditLogsResponseSchema,
 } from './find-document-audit-logs.types';
 
 export const findDocumentAuditLogsRoute = adminProcedure
+  .meta(findDocumentAuditLogsMeta)
   .input(ZFindDocumentAuditLogsRequestSchema)
   .output(ZFindDocumentAuditLogsResponseSchema)
   .query(async ({ input }) => {

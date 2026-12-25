@@ -1,10 +1,10 @@
 import { findTeams } from '@documenso/lib/server-only/team/find-teams';
 
 import { authenticatedProcedure } from '../trpc';
-import { ZFindTeamsRequestSchema, ZFindTeamsResponseSchema } from './find-teams.types';
+import { findTeamsMeta, ZFindTeamsRequestSchema, ZFindTeamsResponseSchema } from './find-teams.types';
 
 export const findTeamsRoute = authenticatedProcedure
-  //   .meta(getTeamsMeta)
+  .meta(findTeamsMeta)
   .input(ZFindTeamsRequestSchema)
   .output(ZFindTeamsResponseSchema)
   .query(async ({ ctx, input }) => {

@@ -329,6 +329,44 @@ export const ZBulkSendTemplateMutationSchema = z.object({
   sendImmediately: z.boolean(),
 });
 
+const ZBulkSendCsvErrorSchema = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('PARSE_ERROR'),
+  }),
+  z.object({
+    type: z.literal('EMPTY'),
+  }),
+  z.object({
+    type: z.literal('ROW_LIMIT_EXCEEDED'),
+    rowCount: z.number(),
+    maxRows: z.number(),
+  }),
+  z.object({
+    type: z.literal('MISSING_COLUMNS'),
+    missingColumns: z.array(z.string()),
+  }),
+  z.object({
+    type: z.literal('INVALID_RECIPIENTS'),
+    rowErrors: z.array(
+      z.object({
+        row: z.number(),
+        column: z.string(),
+        message: z.string(),
+      }),
+    ),
+  }),
+]);
+
+export const ZBulkSendTemplateResponseSchema = z.discriminatedUnion('success', [
+  z.object({
+    success: z.literal(true),
+  }),
+  z.object({
+    success: z.literal(false),
+    error: ZBulkSendCsvErrorSchema,
+  }),
+]);
+
 export type TCreateTemplatePayloadSchema = z.input<typeof ZCreateTemplatePayloadSchema>;
 export type TCreateTemplateMutationSchema = z.infer<typeof ZCreateTemplateMutationSchema>;
 export type TDuplicateTemplateMutationSchema = z.infer<typeof ZDuplicateTemplateMutationSchema>;

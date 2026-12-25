@@ -4,11 +4,13 @@ import { prisma } from '@documenso/prisma';
 
 import { adminProcedure } from '../../trpc';
 import {
+  createEmailTransportMeta,
   ZCreateEmailTransportRequestSchema,
   ZCreateEmailTransportResponseSchema,
 } from './create-email-transport.types';
 
 export const createEmailTransportRoute = adminProcedure
+  .meta(createEmailTransportMeta)
   .input(ZCreateEmailTransportRequestSchema)
   .output(ZCreateEmailTransportResponseSchema)
   .mutation(async ({ input }) => {

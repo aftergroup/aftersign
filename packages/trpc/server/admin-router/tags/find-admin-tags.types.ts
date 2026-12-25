@@ -5,6 +5,21 @@ import AdminTagSchema from '@documenso/prisma/generated/zod/modelSchema/AdminTag
 import OrganisationSchema from '@documenso/prisma/generated/zod/modelSchema/OrganisationSchema';
 import UserSchema from '@documenso/prisma/generated/zod/modelSchema/UserSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../../trpc';
+
+export const findAdminTagsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/tag',
+    summary: 'Find tags',
+    description: 'The internal notes on users and organisations. Needs a token with admin access.',
+    tags: ['Admin: Tags'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZAdminTagSubjectTypeSchema = z.enum(['user', 'organisation']);
 

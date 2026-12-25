@@ -2,11 +2,13 @@ import { getTeamAnalyticsDocumentsOverTime } from '@documenso/lib/server-only/te
 
 import { authenticatedProcedure } from '../trpc';
 import {
+  getTeamAnalyticsDocumentsOverTimeMeta,
   ZGetTeamAnalyticsDocumentsOverTimeRequestSchema,
   ZGetTeamAnalyticsDocumentsOverTimeResponseSchema,
 } from './get-team-analytics.types';
 
 export const getTeamAnalyticsDocumentsOverTimeRoute = authenticatedProcedure
+  .meta(getTeamAnalyticsDocumentsOverTimeMeta)
   .input(ZGetTeamAnalyticsDocumentsOverTimeRequestSchema)
   .output(ZGetTeamAnalyticsDocumentsOverTimeResponseSchema)
   .query(async ({ input, ctx }) => {

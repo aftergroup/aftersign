@@ -4,9 +4,14 @@ import { prisma } from '@documenso/prisma';
 import { AdminRuleMode } from '@prisma/client';
 
 import { adminProcedure } from '../../trpc';
-import { ZUpdateAdminRuleRequestSchema, ZUpdateAdminRuleResponseSchema } from './update-admin-rule.types';
+import {
+  updateAdminRuleMeta,
+  ZUpdateAdminRuleRequestSchema,
+  ZUpdateAdminRuleResponseSchema,
+} from './update-admin-rule.types';
 
 export const updateAdminRuleRoute = adminProcedure
+  .meta(updateAdminRuleMeta)
   .input(ZUpdateAdminRuleRequestSchema)
   .output(ZUpdateAdminRuleResponseSchema)
   .mutation(async ({ input, ctx }) => {

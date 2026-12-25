@@ -2,10 +2,16 @@ import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { jobs } from '@documenso/lib/jobs/client';
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
-import { ZDeleteOrganisationRequestSchema, ZDeleteOrganisationResponseSchema } from './delete-organisation.types';
+import {
+  deleteOrganisationMeta,
+  ZDeleteOrganisationRequestSchema,
+  ZDeleteOrganisationResponseSchema,
+} from './delete-organisation.types';
 
 export const deleteOrganisationRoute = adminProcedure
+  .meta(deleteOrganisationMeta)
   .input(ZDeleteOrganisationRequestSchema)
   .output(ZDeleteOrganisationResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -51,4 +57,6 @@ export const deleteOrganisationRoute = adminProcedure
         requestedByUserId: user.id,
       },
     });
+
+    return ZGenericSuccessResponse;
   });

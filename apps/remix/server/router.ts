@@ -17,7 +17,7 @@ import { migrateDeletedAccountServiceAccount } from '@documenso/lib/server-only/
 import { migrateLegacyServiceAccount } from '@documenso/lib/server-only/user/service-accounts/legacy-service-account';
 import { env } from '@documenso/lib/utils/env';
 import { logger } from '@documenso/lib/utils/logger';
-import { openApiDocument } from '@documenso/trpc/server/open-api';
+import { openApiAdminDocument, openApiDocument } from '@documenso/trpc/server/open-api';
 import { Hono } from 'hono';
 import { contextStorage } from 'hono/context-storage';
 import { cors } from 'hono/cors';
@@ -146,6 +146,7 @@ app.use('/api/trpc/*', reactRouterTrpcServer);
 
 // Unstable API server routes. Order matters for these two.
 app.get(`/api/v2/openapi.json`, (c) => c.json(openApiDocument));
+app.get(`/api/v2/admin/openapi.json`, (c) => c.json(openApiAdminDocument));
 // Shadows the download routes that tRPC defines since tRPC-to-openapi doesn't support their return types.
 app.route(`/api/v2`, downloadRoute);
 app.use(`/api/v2/*`, async (c) =>

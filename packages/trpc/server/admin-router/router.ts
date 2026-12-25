@@ -46,6 +46,9 @@ import { getAdminRuleRoute } from './rules/get-admin-rule';
 import { getAdminRulesRoute } from './rules/get-admin-rules';
 import { reorderAdminRulesRoute } from './rules/reorder-admin-rules';
 import { updateAdminRuleRoute } from './rules/update-admin-rule';
+import { getSiteSettingsRoute } from './site-settings/get-site-settings';
+import { updateEmailBlocklistRoute } from './site-settings/update-email-blocklist';
+import { updateSiteBannerRoute } from './site-settings/update-site-banner';
 import { swapOrganisationSubscriptionRoute } from './swap-organisation-subscription';
 import { syncOrganisationSubscriptionRoute } from './sync-organisation-subscription';
 import { createAdminTagRoute } from './tags/create-admin-tag';
@@ -152,6 +155,11 @@ export const adminRouter = router({
   },
   teamMember: {
     delete: deleteAdminTeamMemberRoute,
+  },
+  siteSetting: {
+    getMany: getSiteSettingsRoute,
+    updateBanner: updateSiteBannerRoute,
+    updateEmailBlocklist: updateEmailBlocklistRoute,
   },
   search: adminSearchRoute,
   updateSiteSetting: updateSiteSettingRoute,

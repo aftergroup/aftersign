@@ -2,9 +2,10 @@ import { adminFindDocuments } from '@documenso/lib/server-only/admin/admin-find-
 import { mapEnvelopesToDocumentMany } from '@documenso/lib/utils/document';
 
 import { adminProcedure } from '../trpc';
-import { ZFindDocumentsRequestSchema, ZFindDocumentsResponseSchema } from './find-documents.types';
+import { findDocumentsMeta, ZFindDocumentsRequestSchema, ZFindDocumentsResponseSchema } from './find-documents.types';
 
 export const findDocumentsRoute = adminProcedure
+  .meta(findDocumentsMeta)
   .input(ZFindDocumentsRequestSchema)
   .output(ZFindDocumentsResponseSchema)
   .query(async ({ input }) => {

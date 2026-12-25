@@ -1,5 +1,20 @@
 import { ZFindResultResponse, ZFindSearchParamsSchema } from '@documenso/lib/types/search-params';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const findUnsealedDocumentsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/document/unsealed',
+    summary: 'Find unsealed documents',
+    description: 'Documents that everyone signed but that were not sealed. Needs a token with admin access.',
+    tags: ['Admin: Documents'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZFindUnsealedDocumentsRequestSchema = ZFindSearchParamsSchema.pick({
   page: true,

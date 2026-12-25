@@ -3,9 +3,10 @@ import { prisma } from '@documenso/prisma';
 import { Prisma } from '@prisma/client';
 
 import { adminProcedure } from '../../trpc';
-import { ZFindAdminTagsRequestSchema, ZFindAdminTagsResponseSchema } from './find-admin-tags.types';
+import { findAdminTagsMeta, ZFindAdminTagsRequestSchema, ZFindAdminTagsResponseSchema } from './find-admin-tags.types';
 
 export const findAdminTagsRoute = adminProcedure
+  .meta(findAdminTagsMeta)
   .input(ZFindAdminTagsRequestSchema)
   .output(ZFindAdminTagsResponseSchema)
   .query(async ({ input }) => {

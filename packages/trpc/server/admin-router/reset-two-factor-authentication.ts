@@ -1,10 +1,16 @@
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
-import { ZResetTwoFactorRequestSchema, ZResetTwoFactorResponseSchema } from './reset-two-factor-authentication.types';
+import {
+  resetTwoFactorMeta,
+  ZResetTwoFactorRequestSchema,
+  ZResetTwoFactorResponseSchema,
+} from './reset-two-factor-authentication.types';
 
 export const resetTwoFactorRoute = adminProcedure
+  .meta(resetTwoFactorMeta)
   .input(ZResetTwoFactorRequestSchema)
   .output(ZResetTwoFactorResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -16,7 +22,9 @@ export const resetTwoFactorRoute = adminProcedure
       },
     });
 
-    return await resetTwoFactor({ userId });
+    await resetTwoFactor({ userId });
+
+    return ZGenericSuccessResponse;
   });
 
 export type ResetTwoFactorOptions = {

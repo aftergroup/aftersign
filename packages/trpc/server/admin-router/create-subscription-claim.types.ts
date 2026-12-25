@@ -1,6 +1,21 @@
 import { ZNameSchema } from '@documenso/lib/types/name';
 import { ZClaimFlagsSchema, ZRateLimitArraySchema } from '@documenso/lib/types/subscription';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const createSubscriptionClaimMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/admin/plan/create',
+    summary: 'Create plan',
+    description: 'Needs a token with admin access.',
+    tags: ['Admin: Plans'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZCreateSubscriptionClaimRequestSchema = z.object({
   name: ZNameSchema,
@@ -24,6 +39,8 @@ export const ZCreateSubscriptionClaimRequestSchema = z.object({
   emailTransportId: z.string().nullable(),
 });
 
-export const ZCreateSubscriptionClaimResponseSchema = z.void();
+export const ZCreateSubscriptionClaimResponseSchema = z.object({
+  id: z.string(),
+});
 
 export type TCreateSubscriptionClaimRequest = z.infer<typeof ZCreateSubscriptionClaimRequestSchema>;

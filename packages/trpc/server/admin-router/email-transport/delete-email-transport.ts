@@ -1,12 +1,15 @@
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../../schema';
 import { adminProcedure } from '../../trpc';
 import {
+  deleteEmailTransportMeta,
   ZDeleteEmailTransportRequestSchema,
   ZDeleteEmailTransportResponseSchema,
 } from './delete-email-transport.types';
 
 export const deleteEmailTransportRoute = adminProcedure
+  .meta(deleteEmailTransportMeta)
   .input(ZDeleteEmailTransportRequestSchema)
   .output(ZDeleteEmailTransportResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -21,4 +24,6 @@ export const deleteEmailTransportRoute = adminProcedure
         id: input.id,
       },
     });
+
+    return ZGenericSuccessResponse;
   });

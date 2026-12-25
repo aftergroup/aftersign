@@ -2,16 +2,21 @@ import { ZFindResultResponse, ZFindSearchParamsSchema } from '@documenso/lib/typ
 import { OrganisationMemberInviteSchema } from '@documenso/prisma/generated/zod/modelSchema/OrganisationMemberInviteSchema';
 import { OrganisationMemberInviteStatus } from '@prisma/client';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
 
-// export const getOrganisationMemberInvitesMeta: TrpcOpenApiMeta = {
-//   openapi: {
-//     method: 'GET',
-//     path: '/organisation/{teamId}/members/pending',
-//     summary: 'Find organisation members pending',
-//     description: 'Find all members of a organisation pending',
-//     tags: ['Organisation'],
-//   },
-// };
+export const findOrganisationMemberInvitesMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/organisation/{organisationId}/member/invite',
+    summary: 'Find invitations',
+    description: 'Search the invitations to the organisation. Needs a token with organisation access.',
+    tags: ['Organisation Member'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
 
 export const ZFindOrganisationMemberInvitesRequestSchema = ZFindSearchParamsSchema.extend({
   organisationId: z.string(),

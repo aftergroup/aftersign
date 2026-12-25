@@ -2,11 +2,13 @@ import { getOrganisationAnalyticsTemplateUsage } from '@documenso/lib/server-onl
 
 import { authenticatedProcedure } from '../trpc';
 import {
+  getOrganisationAnalyticsTemplateUsageMeta,
   ZGetOrganisationAnalyticsTemplateUsageRequestSchema,
   ZGetOrganisationAnalyticsTemplateUsageResponseSchema,
 } from './get-organisation-analytics.types';
 
 export const getOrganisationAnalyticsTemplateUsageRoute = authenticatedProcedure
+  .meta(getOrganisationAnalyticsTemplateUsageMeta)
   .input(ZGetOrganisationAnalyticsTemplateUsageRequestSchema)
   .output(ZGetOrganisationAnalyticsTemplateUsageResponseSchema)
   .query(async ({ input, ctx }) => {

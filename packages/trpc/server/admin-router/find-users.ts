@@ -3,9 +3,10 @@ import { prisma } from '@documenso/prisma';
 import { EnvelopeType, Prisma } from '@prisma/client';
 
 import { adminProcedure } from '../trpc';
-import { ZFindUsersRequestSchema, ZFindUsersResponseSchema } from './find-users.types';
+import { findUsersMeta, ZFindUsersRequestSchema, ZFindUsersResponseSchema } from './find-users.types';
 
 export const findUsersRoute = adminProcedure
+  .meta(findUsersMeta)
   .input(ZFindUsersRequestSchema)
   .output(ZFindUsersResponseSchema)
   .query(async ({ input }) => {

@@ -8,11 +8,13 @@ import { OrganisationType, Prisma } from '@prisma/client';
 
 import { authenticatedProcedure } from '../trpc';
 import {
+  updateOrganisationSettingsMeta,
   ZUpdateOrganisationSettingsRequestSchema,
   ZUpdateOrganisationSettingsResponseSchema,
 } from './update-organisation-settings.types';
 
 export const updateOrganisationSettingsRoute = authenticatedProcedure
+  .meta(updateOrganisationSettingsMeta)
   .input(ZUpdateOrganisationSettingsRequestSchema)
   .output(ZUpdateOrganisationSettingsResponseSchema)
   .mutation(async ({ ctx, input }) => {

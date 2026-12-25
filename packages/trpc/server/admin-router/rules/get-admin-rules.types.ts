@@ -1,6 +1,21 @@
 import AdminRuleSchema from '@documenso/prisma/generated/zod/modelSchema/AdminRuleSchema';
 import OrganisationSchema from '@documenso/prisma/generated/zod/modelSchema/OrganisationSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../../trpc';
+
+export const getAdminRulesMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/rule',
+    summary: 'List rules',
+    description: 'The automatic rules that watch for abuse, in the order they run. Needs a token with admin access.',
+    tags: ['Admin: Rules'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZGetAdminRulesRequestSchema = z.void();
 

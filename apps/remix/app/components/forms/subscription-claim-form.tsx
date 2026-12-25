@@ -29,7 +29,7 @@ export type SubscriptionClaimFormValues = z.infer<typeof ZCreateSubscriptionClai
 
 type SubscriptionClaimFormProps = {
   subscriptionClaim: Omit<SubscriptionClaim, 'id' | 'createdAt' | 'updatedAt'>;
-  onFormSubmit: (data: SubscriptionClaimFormValues) => Promise<void>;
+  onFormSubmit: (data: SubscriptionClaimFormValues) => Promise<unknown>;
   formSubmitTrigger?: React.ReactNode;
   licenseFlags?: TLicenseClaim;
 };

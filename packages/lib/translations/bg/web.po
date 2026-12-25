@@ -18299,3 +18299,28 @@ msgstr "Имейлът не е доставен"
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "The email could not be delivered to at least one recipient. Check the address and try again."
 msgstr "Имейлът не стигна до поне един получател. Проверете адреса и опитайте отново."
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
+msgid "Access"
+msgstr "Достъп"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Documents and templates"
+msgstr "Документи и шаблони"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in the organisation"
+msgstr "Всичко в организацията"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in this team"
+msgstr "Всичко в този екип"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "The whole app, as an admin"
+msgstr "Цялото приложение, като администратор"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "What this token can read and change. Pick the narrowest one that does the job."
+msgstr "Какво може да чете и променя този токен. Изберете най-тесния достъп, който върши работа."

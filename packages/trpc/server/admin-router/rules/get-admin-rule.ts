@@ -2,10 +2,11 @@ import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { prisma } from '@documenso/prisma';
 
 import { adminProcedure } from '../../trpc';
-import { ZGetAdminRuleRequestSchema, ZGetAdminRuleResponseSchema } from './get-admin-rule.types';
+import { getAdminRuleMeta, ZGetAdminRuleRequestSchema, ZGetAdminRuleResponseSchema } from './get-admin-rule.types';
 import { getAdminRuleListItems } from './get-admin-rules';
 
 export const getAdminRuleRoute = adminProcedure
+  .meta(getAdminRuleMeta)
   .input(ZGetAdminRuleRequestSchema)
   .output(ZGetAdminRuleResponseSchema)
   .query(async ({ input }) => {

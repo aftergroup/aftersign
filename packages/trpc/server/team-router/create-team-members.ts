@@ -7,10 +7,16 @@ import { prisma } from '@documenso/prisma';
 import { OrganisationGroupType, TeamMemberRole } from '@prisma/client';
 import { match } from 'ts-pattern';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
-import { ZCreateTeamMembersRequestSchema, ZCreateTeamMembersResponseSchema } from './create-team-members.types';
+import {
+  createTeamMembersMeta,
+  ZCreateTeamMembersRequestSchema,
+  ZCreateTeamMembersResponseSchema,
+} from './create-team-members.types';
 
 export const createTeamMembersRoute = authenticatedProcedure
+  .meta(createTeamMembersMeta)
   .input(ZCreateTeamMembersRequestSchema)
   .output(ZCreateTeamMembersResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -24,11 +30,13 @@ export const createTeamMembersRoute = authenticatedProcedure
       },
     });
 
-    return await createTeamMembers({
+    await createTeamMembers({
       userId: user.id,
       teamId,
       membersToCreate: organisationMembers,
     });
+
+    return ZGenericSuccessResponse;
   });
 
 type CreateTeamMembersOptions = {

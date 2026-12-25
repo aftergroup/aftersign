@@ -1,6 +1,21 @@
 import { ZDocumentAuditLogSchema } from '@documenso/lib/types/document-audit-logs';
 import { ZFindResultResponse, ZFindSearchParamsSchema } from '@documenso/lib/types/search-params';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const findDocumentAuditLogsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/document/{envelopeId}/audit-log',
+    summary: 'Find document audit log',
+    description: 'Needs a token with admin access.',
+    tags: ['Admin: Documents'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZFindDocumentAuditLogsRequestSchema = ZFindSearchParamsSchema.extend({
   envelopeId: z.string(),

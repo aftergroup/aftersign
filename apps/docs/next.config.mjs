@@ -20,6 +20,7 @@ const config = {
       // ============================================================
 
       // Root
+      { source: '/docs', destination: '/', permanent: false },
       { source: '/users', destination: '/docs/users', permanent: true },
       { source: '/developers', destination: '/docs/developers', permanent: true },
 

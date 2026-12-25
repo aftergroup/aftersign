@@ -1,9 +1,10 @@
 import { getApiTokens } from '@documenso/lib/server-only/public-api/get-api-tokens';
 
 import { authenticatedProcedure } from '../trpc';
-import { ZGetApiTokensRequestSchema, ZGetApiTokensResponseSchema } from './get-api-tokens.types';
+import { getApiTokensMeta, ZGetApiTokensRequestSchema, ZGetApiTokensResponseSchema } from './get-api-tokens.types';
 
 export const getApiTokensRoute = authenticatedProcedure
+  .meta(getApiTokensMeta)
   .input(ZGetApiTokensRequestSchema)
   .output(ZGetApiTokensResponseSchema)
   .query(async ({ ctx }) => {

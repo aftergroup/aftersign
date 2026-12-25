@@ -1,10 +1,13 @@
 import { External2FA } from '@documenso/lib/server-only/external-2fa/external-2fa';
 import { assertTeamManager } from '@documenso/lib/server-only/team/assert-team-manager';
+import { z } from 'zod';
 
 import { authenticatedProcedure } from '../trpc';
-import { ZGetExternal2FAEndpointResponseSchema } from './get-external-2fa-endpoint.types';
+import { getExternal2FAEndpointMeta, ZGetExternal2FAEndpointResponseSchema } from './get-external-2fa-endpoint.types';
 
 export const getExternal2FAEndpointRoute = authenticatedProcedure
+  .meta(getExternal2FAEndpointMeta)
+  .input(z.void())
   .output(ZGetExternal2FAEndpointResponseSchema)
   .query(async ({ ctx }) => {
     await assertTeamManager({

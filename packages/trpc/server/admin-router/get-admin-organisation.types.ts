@@ -9,6 +9,22 @@ import SubscriptionSchema from '@documenso/prisma/generated/zod/modelSchema/Subs
 import TeamSchema from '@documenso/prisma/generated/zod/modelSchema/TeamSchema';
 import UserSchema from '@documenso/prisma/generated/zod/modelSchema/UserSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const getAdminOrganisationMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/organisation/{organisationId}',
+    summary: 'Get organisation',
+    description:
+      'Any organisation with its members, teams, plan limits and monthly usage. Needs a token with admin access.',
+    tags: ['Admin: Organisations'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZGetAdminOrganisationRequestSchema = z.object({
   organisationId: z.string(),

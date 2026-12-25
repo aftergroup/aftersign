@@ -1,13 +1,16 @@
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
 import {
+  deleteSubscriptionClaimMeta,
   ZDeleteSubscriptionClaimRequestSchema,
   ZDeleteSubscriptionClaimResponseSchema,
 } from './delete-subscription-claim.types';
 
 export const deleteSubscriptionClaimRoute = adminProcedure
+  .meta(deleteSubscriptionClaimMeta)
   .input(ZDeleteSubscriptionClaimRequestSchema)
   .output(ZDeleteSubscriptionClaimResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -40,4 +43,6 @@ export const deleteSubscriptionClaimRoute = adminProcedure
         id,
       },
     });
+
+    return ZGenericSuccessResponse;
   });

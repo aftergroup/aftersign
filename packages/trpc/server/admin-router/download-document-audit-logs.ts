@@ -7,11 +7,13 @@ import { EnvelopeType } from '@prisma/client';
 
 import { adminProcedure } from '../trpc';
 import {
+  downloadDocumentAuditLogsMeta,
   ZAdminDownloadDocumentAuditLogsRequestSchema,
   ZAdminDownloadDocumentAuditLogsResponseSchema,
 } from './download-document-audit-logs.types';
 
 export const downloadDocumentAuditLogsRoute = adminProcedure
+  .meta(downloadDocumentAuditLogsMeta)
   .input(ZAdminDownloadDocumentAuditLogsRequestSchema)
   .output(ZAdminDownloadDocumentAuditLogsResponseSchema)
   .mutation(async ({ input, ctx }) => {

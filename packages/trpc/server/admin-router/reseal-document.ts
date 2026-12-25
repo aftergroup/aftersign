@@ -4,10 +4,16 @@ import { isDocumentCompleted } from '@documenso/lib/utils/document';
 import { mapSecondaryIdToDocumentId } from '@documenso/lib/utils/envelope';
 import { EnvelopeType } from '@prisma/client';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
-import { ZResealDocumentRequestSchema, ZResealDocumentResponseSchema } from './reseal-document.types';
+import {
+  resealDocumentMeta,
+  ZResealDocumentRequestSchema,
+  ZResealDocumentResponseSchema,
+} from './reseal-document.types';
 
 export const resealDocumentRoute = adminProcedure
+  .meta(resealDocumentMeta)
   .input(ZResealDocumentRequestSchema)
   .output(ZResealDocumentResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -36,4 +42,6 @@ export const resealDocumentRoute = adminProcedure
         isResealing,
       },
     });
+
+    return ZGenericSuccessResponse;
   });
