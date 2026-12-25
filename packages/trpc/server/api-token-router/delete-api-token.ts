@@ -1,9 +1,15 @@
 import { deleteTokenById } from '@documenso/lib/server-only/public-api/delete-api-token-by-id';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
-import { ZDeleteApiTokenRequestSchema, ZDeleteApiTokenResponseSchema } from './delete-api-token.types';
+import {
+  deleteApiTokenMeta,
+  ZDeleteApiTokenRequestSchema,
+  ZDeleteApiTokenResponseSchema,
+} from './delete-api-token.types';
 
 export const deleteApiTokenRoute = authenticatedProcedure
+  .meta(deleteApiTokenMeta)
   .input(ZDeleteApiTokenRequestSchema)
   .output(ZDeleteApiTokenResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -21,4 +27,6 @@ export const deleteApiTokenRoute = authenticatedProcedure
       teamId,
       userId: ctx.user.id,
     });
+
+    return ZGenericSuccessResponse;
   });

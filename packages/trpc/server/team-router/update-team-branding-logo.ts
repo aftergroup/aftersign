@@ -6,13 +6,16 @@ import { getOrganisationClaimByTeamId } from '@documenso/lib/server-only/organis
 import { buildTeamWhereQuery } from '@documenso/lib/utils/teams';
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
 import {
+  updateTeamBrandingLogoMeta,
   ZUpdateTeamBrandingLogoRequestSchema,
   ZUpdateTeamBrandingLogoResponseSchema,
 } from './update-team-branding-logo.types';
 
 export const updateTeamBrandingLogoRoute = authenticatedProcedure
+  .meta(updateTeamBrandingLogoMeta)
   .input(ZUpdateTeamBrandingLogoRequestSchema)
   .output(ZUpdateTeamBrandingLogoResponseSchema)
   .mutation(async ({ ctx, input }) => {
@@ -66,4 +69,6 @@ export const updateTeamBrandingLogoRoute = authenticatedProcedure
         },
       },
     });
+
+    return ZGenericSuccessResponse;
   });

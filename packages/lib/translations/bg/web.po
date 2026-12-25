@@ -1418,6 +1418,11 @@ msgstr "Приемете заявката за имейл на екипа {teamN
 msgid "Acceptance and Consent"
 msgstr "Приемане и съгласие"
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
+msgid "Access"
+msgstr "Достъп"
+
 #: apps/remix/app/components/dialogs/team-inherit-member-disable-dialog.tsx
 msgid "Access disabled"
 msgstr "Достъпът е изключен"
@@ -5534,6 +5539,10 @@ msgstr "Документи"
 msgid "Documents and resources related to this envelope."
 msgstr "Документи и файлове към този пакет."
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Documents and templates"
+msgstr "Документи и шаблони"
+
 #: apps/remix/app/components/dialogs/envelopes-bulk-cancel-dialog.tsx
 msgid "Documents cancelled"
 msgstr "Документите са отменени"
@@ -6736,6 +6745,14 @@ msgstr "Всички подписаха"
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed! You will receive an email copy of the signed document."
 msgstr "Всички подписаха! Ще получите копие на подписания документ по имейл."
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in the organisation"
+msgstr "Всичко в организацията"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in this team"
+msgstr "Всичко в този екип"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Exceeded"
@@ -14523,6 +14540,10 @@ msgstr "Уебхукът е създаден."
 msgid "The webhook you are looking for may have been removed, renamed or may have never existed."
 msgstr "Уебхукът, който търсите, може да е премахнат, преименуван или никога да не е съществувал."
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "The whole app, as an admin"
+msgstr "Цялото приложение, като администратор"
+
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "Theme"
 msgstr "Тема"
@@ -17078,6 +17099,10 @@ msgstr "Може би искахте да редактирате докумен�
 #: apps/remix/app/components/forms/admin-rule-form.tsx
 msgid "What this rule protects against"
 msgstr "От какво предпазва правилото"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "What this token can read and change. Pick the narrowest one that does the job."
+msgstr "Какво може да чете и променя този токен. Изберете най-тесния достъп, който върши работа."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"

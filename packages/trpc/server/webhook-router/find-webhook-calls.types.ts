@@ -2,16 +2,29 @@ import { ZFindResultResponse, ZFindSearchParamsSchema } from '@documenso/lib/typ
 import WebhookCallSchema from '@documenso/prisma/generated/zod/modelSchema/WebhookCallSchema';
 import { WebhookCallStatus, WebhookTriggerEvents } from '@prisma/client';
 import { z } from 'zod';
+import { zQueryArray } from '../../utils/zod-query';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const findWebhookCallsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/webhook/{webhookId}/call',
+    summary: 'Find webhook calls',
+    description: 'The deliveries of a webhook, with what was sent and answered. Needs a token with team access.',
+    tags: ['Webhook'],
+  },
+  tokenAccess: {
+    scope: 'TEAM',
+    target: 'token',
+  },
+};
 
 export const ZFindWebhookCallsRequestSchema = ZFindSearchParamsSchema.extend({
   webhookId: z.string(),
   status: z.nativeEnum(WebhookCallStatus).optional(),
-  events: z
-    .array(z.nativeEnum(WebhookTriggerEvents))
-    .optional()
-    .refine((arr) => !arr || new Set(arr).size === arr.length, {
-      message: 'Events must be unique',
-    }),
+  events: zQueryArray(z.nativeEnum(WebhookTriggerEvents)).refine((arr) => !arr || new Set(arr).size === arr.length, {
+    message: 'Events must be unique',
+  }),
 });
 
 export const ZFindWebhookCallsResponseSchema = ZFindResultResponse.extend({

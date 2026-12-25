@@ -1,6 +1,8 @@
 import { assertNotStopped } from '@documenso/lib/server-only/aftersign/customer-access';
 import { z } from 'zod';
 
+import { readRawInput } from './read-raw-input';
+
 /**
  * Mutations a stopped customer may still run: they only read, only touch the person's own account,
  * or only take access away.
@@ -26,19 +28,12 @@ const isOwnAccount = (path: string) => {
 };
 
 const ZScopeSchema = z.object({
-  teamId: z.number().optional().catch(undefined),
+  // The API turns text into a number for the route, so text has to count here as well.
+  teamId: z.coerce.number().int().optional().catch(undefined),
   organisationId: z.string().optional().catch(undefined),
 });
 
 const parseScope = (input: unknown) => ZScopeSchema.catch({}).parse(input);
-
-const parseJson = (value: unknown): unknown => {
-  try {
-    return JSON.parse(String(value));
-  } catch {
-    return null;
-  }
-};
 
 type AssertMutationAllowedOptions = {
   path: string;
@@ -55,8 +50,7 @@ export const assertMutationAllowed = async ({ path, teamId, getRawInput }: Asser
     return;
   }
 
-  const rawInput = await getRawInput();
-  const input = parseScope(rawInput instanceof FormData ? parseJson(rawInput.get('payload')) : rawInput);
+  const input = parseScope(readRawInput(await getRawInput()));
 
   await assertNotStopped({
     teamIds: [teamId, input.teamId].filter((id): id is number => id !== undefined && id > 0),

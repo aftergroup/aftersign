@@ -1418,6 +1418,11 @@ msgstr "اقبل طلب البريد الإلكتروني لفريق {teamName} 
 msgid "Acceptance and Consent"
 msgstr "القبول والموافقة"
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
+msgid "Access"
+msgstr "الوصول"
+
 #: apps/remix/app/components/dialogs/team-inherit-member-disable-dialog.tsx
 msgid "Access disabled"
 msgstr "تم تعطيل الوصول"
@@ -5534,6 +5539,10 @@ msgstr "المستندات"
 msgid "Documents and resources related to this envelope."
 msgstr "المستندات والموارد المتعلقة بهذا المظروف."
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Documents and templates"
+msgstr "المستندات والقوالب"
+
 #: apps/remix/app/components/dialogs/envelopes-bulk-cancel-dialog.tsx
 msgid "Documents cancelled"
 msgstr "تم إلغاء المستندات"
@@ -6736,6 +6745,14 @@ msgstr "وقّع الجميع"
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed! You will receive an email copy of the signed document."
 msgstr "وقّع الجميع! ستصلك نسخة من المستند الموقّع عبر البريد الإلكتروني."
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in the organisation"
+msgstr "كل ما في المؤسسة"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in this team"
+msgstr "كل ما في هذا الفريق"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Exceeded"
@@ -14523,6 +14540,10 @@ msgstr "تم إنشاء webhook بنجاح."
 msgid "The webhook you are looking for may have been removed, renamed or may have never existed."
 msgstr "ربما أُزيل webhook الذي تبحث عنه أو أُعيدت تسميته أو لم يكن موجودًا أصلًا."
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "The whole app, as an admin"
+msgstr "التطبيق بالكامل، بصفة مسؤول"
+
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "Theme"
 msgstr "السمة"
@@ -17078,6 +17099,10 @@ msgstr "هل كنت تحاول تعديل هذا المستند بدلًا من 
 #: apps/remix/app/components/forms/admin-rule-form.tsx
 msgid "What this rule protects against"
 msgstr "ما الذي تحمي منه هذه القاعدة"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "What this token can read and change. Pick the narrowest one that does the job."
+msgstr "ما يمكن لهذا الرمز قراءته وتغييره. اختر أضيق نطاق وصول يفي بالغرض."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"

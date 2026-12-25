@@ -1,17 +1,23 @@
 import { ZNameSchema } from '@documenso/lib/types/name';
 import { OrganisationMemberRole } from '@prisma/client';
 import { z } from 'zod';
+import { ZSuccessResponseSchema } from '../schema';
+import type { TrpcRouteMeta } from '../trpc';
 
-// export const updateOrganisationGroupMeta: TrpcOpenApiMeta = {
-//   openapi: {
-//     method: 'POST',
-//     path: '/organisation/groups/{id}',
-//     summary: 'Update organisation group',
-//     description: 'Update an existing group for a organisation',
-//     tags: ['Organisation'],
-//     requiredScopes: ['personal:organisation:write'],
-//   },
-// };
+export const updateOrganisationGroupMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/organisation/group/update',
+    summary: 'Update organisation group',
+    description:
+      'Change the name, role or members of a group. `memberIds` replaces the whole list, so an empty list removes everyone. Leave it out to keep the members. Needs a token with organisation access.',
+    tags: ['Organisation Group'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'organisationGroup',
+  },
+};
 
 export const ZUpdateOrganisationGroupRequestSchema = z.object({
   id: z.string(),
@@ -20,6 +26,6 @@ export const ZUpdateOrganisationGroupRequestSchema = z.object({
   memberIds: z.array(z.string()).optional(),
 });
 
-export const ZUpdateOrganisationGroupResponseSchema = z.void();
+export const ZUpdateOrganisationGroupResponseSchema = ZSuccessResponseSchema;
 
 export type TUpdateOrganisationGroupRequest = z.infer<typeof ZUpdateOrganisationGroupRequestSchema>;

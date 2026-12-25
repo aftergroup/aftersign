@@ -5,9 +5,14 @@ import { EnvelopeType } from '@prisma/client';
 import pMap from 'p-map';
 
 import { authenticatedProcedure } from '../trpc';
-import { ZBulkCancelEnvelopesRequestSchema, ZBulkCancelEnvelopesResponseSchema } from './bulk-cancel-envelopes.types';
+import {
+  bulkCancelEnvelopesMeta,
+  ZBulkCancelEnvelopesRequestSchema,
+  ZBulkCancelEnvelopesResponseSchema,
+} from './bulk-cancel-envelopes.types';
 
 export const bulkCancelEnvelopesRoute = authenticatedProcedure
+  .meta(bulkCancelEnvelopesMeta)
   .input(ZBulkCancelEnvelopesRequestSchema)
   .output(ZBulkCancelEnvelopesResponseSchema)
   .mutation(async ({ input, ctx }) => {

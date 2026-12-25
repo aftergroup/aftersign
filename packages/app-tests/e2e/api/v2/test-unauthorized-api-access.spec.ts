@@ -2312,7 +2312,7 @@ test.describe('Document API V2', () => {
       });
 
       expect(res.ok()).toBeFalsy();
-      expect(res.status()).toBe(500);
+      expect(res.status()).toBe(404);
     });
 
     test('should allow authorized access to template delete endpoint', async ({ request }) => {

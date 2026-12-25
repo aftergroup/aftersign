@@ -1,12 +1,15 @@
 import { createOrganisationMemberInvites } from '@documenso/lib/server-only/organisation/create-organisation-member-invites';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
 import {
+  createOrganisationMemberInvitesMeta,
   ZCreateOrganisationMemberInvitesRequestSchema,
   ZCreateOrganisationMemberInvitesResponseSchema,
 } from './create-organisation-member-invites.types';
 
 export const createOrganisationMemberInvitesRoute = authenticatedProcedure
+  .meta(createOrganisationMemberInvitesMeta)
   .input(ZCreateOrganisationMemberInvitesRequestSchema)
   .output(ZCreateOrganisationMemberInvitesResponseSchema)
   .mutation(async ({ ctx, input }) => {
@@ -26,4 +29,6 @@ export const createOrganisationMemberInvitesRoute = authenticatedProcedure
       organisationId,
       invitations,
     });
+
+    return ZGenericSuccessResponse;
   });

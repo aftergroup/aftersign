@@ -4,9 +4,10 @@ import { DateTime } from 'luxon';
 import pMap from 'p-map';
 
 import { adminProcedure } from '../../trpc';
-import { ZGetAdminRulesRequestSchema, ZGetAdminRulesResponseSchema } from './get-admin-rules.types';
+import { getAdminRulesMeta, ZGetAdminRulesRequestSchema, ZGetAdminRulesResponseSchema } from './get-admin-rules.types';
 
 export const getAdminRulesRoute = adminProcedure
+  .meta(getAdminRulesMeta)
   .input(ZGetAdminRulesRequestSchema)
   .output(ZGetAdminRulesResponseSchema)
   .query(async () => {

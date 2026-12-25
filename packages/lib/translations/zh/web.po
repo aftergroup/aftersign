@@ -1423,6 +1423,11 @@ msgstr "在 Documenso 上接受 {teamName} 的团队邮箱请求"
 msgid "Acceptance and Consent"
 msgstr "接受与同意"
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
+msgid "Access"
+msgstr "访问权限"
+
 #: apps/remix/app/components/dialogs/team-inherit-member-disable-dialog.tsx
 msgid "Access disabled"
 msgstr "访问已禁用"
@@ -5539,6 +5544,10 @@ msgstr "文档"
 msgid "Documents and resources related to this envelope."
 msgstr "与此信封相关的文档和资源。"
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Documents and templates"
+msgstr "文档和模板"
+
 #: apps/remix/app/components/dialogs/envelopes-bulk-cancel-dialog.tsx
 msgid "Documents cancelled"
 msgstr "文档已取消"
@@ -6741,6 +6750,14 @@ msgstr "所有人都已签署"
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed! You will receive an email copy of the signed document."
 msgstr "所有人都已签署！您将收到一份已签署文档的电子邮件副本。"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in the organisation"
+msgstr "组织中的所有内容"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in this team"
+msgstr "此团队中的所有内容"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Exceeded"
@@ -14528,6 +14545,10 @@ msgstr "Webhook 已创建成功。"
 msgid "The webhook you are looking for may have been removed, renamed or may have never existed."
 msgstr "您要查找的 Webhook 可能已被删除、重命名，或从未存在。"
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "The whole app, as an admin"
+msgstr "整个应用（以管理员身份）"
+
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "Theme"
 msgstr "主题"
@@ -17083,6 +17104,10 @@ msgstr "你是想编辑这份文档吗？"
 #: apps/remix/app/components/forms/admin-rule-form.tsx
 msgid "What this rule protects against"
 msgstr "此规则的防护目的"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "What this token can read and change. Pick the narrowest one that does the job."
+msgstr "此令牌可以读取和更改的内容。请选择能满足需要的最小权限。"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"

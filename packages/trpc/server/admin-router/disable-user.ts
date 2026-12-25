@@ -2,10 +2,12 @@ import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { disableUser } from '@documenso/lib/server-only/user/disable-user';
 import { getUserById } from '@documenso/lib/server-only/user/get-user-by-id';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
-import { ZDisableUserRequestSchema, ZDisableUserResponseSchema } from './disable-user.types';
+import { disableUserMeta, ZDisableUserRequestSchema, ZDisableUserResponseSchema } from './disable-user.types';
 
 export const disableUserRoute = adminProcedure
+  .meta(disableUserMeta)
   .input(ZDisableUserRequestSchema)
   .output(ZDisableUserResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -26,4 +28,6 @@ export const disableUserRoute = adminProcedure
     }
 
     await disableUser({ id });
+
+    return ZGenericSuccessResponse;
   });

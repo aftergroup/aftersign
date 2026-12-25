@@ -4,6 +4,22 @@ import AdminRuleMatchSchema from '@documenso/prisma/generated/zod/modelSchema/Ad
 import AdminRuleSchema from '@documenso/prisma/generated/zod/modelSchema/AdminRuleSchema';
 import UserSchema from '@documenso/prisma/generated/zod/modelSchema/UserSchema';
 import { z } from 'zod';
+import { zQueryBoolean } from '../../../utils/zod-query';
+import type { TrpcRouteMeta } from '../../trpc';
+
+export const findAdminRuleMatchesMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/rule-match',
+    summary: 'Find rule matches',
+    description: 'What the rules caught. Needs a token with admin access.',
+    tags: ['Admin: Rules'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZAdminRuleMatchPeriodSchema = z.enum(['24h', '7d', '30d']);
 
@@ -17,7 +33,7 @@ export const ZFindAdminRuleMatchesRequestSchema = ZFindSearchParamsSchema.extend
   /**
    * Only matches where an enforced rule blocked the event.
    */
-  blockedOnly: z.boolean().optional(),
+  blockedOnly: zQueryBoolean(),
 });
 
 /**

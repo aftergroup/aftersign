@@ -2,11 +2,18 @@ import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { External2FA } from '@documenso/lib/server-only/external-2fa/external-2fa';
 import { assertTeamManager } from '@documenso/lib/server-only/team/assert-team-manager';
 import { Webhook } from '@documenso/lib/server-only/webhooks/v2/webhook';
+import { z } from 'zod';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
-import { ZDeleteExternal2FAEndpointResponseSchema } from './delete-external-2fa-endpoint.types';
+import {
+  deleteExternal2FAEndpointMeta,
+  ZDeleteExternal2FAEndpointResponseSchema,
+} from './delete-external-2fa-endpoint.types';
 
 export const deleteExternal2FAEndpointRoute = authenticatedProcedure
+  .meta(deleteExternal2FAEndpointMeta)
+  .input(z.void())
   .output(ZDeleteExternal2FAEndpointResponseSchema)
   .mutation(async ({ ctx }) => {
     ctx.logger.info({
@@ -34,4 +41,6 @@ export const deleteExternal2FAEndpointRoute = authenticatedProcedure
     await Webhook.delete({
       id: webhook.id,
     });
+
+    return ZGenericSuccessResponse;
   });

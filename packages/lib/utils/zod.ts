@@ -6,10 +6,13 @@ import { z } from 'zod';
  * This is more permissive than Zod's built-in `.email()` validator which rejects
  * valid international characters (e.g. "Søren@gmail.com").
  *
+ * The API reference shows this pattern to other languages, so it must also be valid without the `u` flag:
+ * no `\u{...}` escapes.
+ *
  * Compiled once at module level to avoid re-compilation on every validation call.
  */
 const EMAIL_REGEX =
-  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~\u{0080}-\u{FFFF}-]+@[a-zA-Z0-9\u{0080}-\u{FFFF}](?:[a-zA-Z0-9\u{0080}-\u{FFFF}-]{0,61}[a-zA-Z0-9\u{0080}-\u{FFFF}])?(?:\.[a-zA-Z0-9\u{0080}-\u{FFFF}](?:[a-zA-Z0-9\u{0080}-\u{FFFF}-]{0,61}[a-zA-Z0-9\u{0080}-\u{FFFF}])?)*$/u;
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~\u0080-\uFFFF-]+@[a-zA-Z0-9\u0080-\uFFFF](?:[a-zA-Z0-9\u0080-\uFFFF-]{0,61}[a-zA-Z0-9\u0080-\uFFFF])?(?:\.[a-zA-Z0-9\u0080-\uFFFF](?:[a-zA-Z0-9\u0080-\uFFFF-]{0,61}[a-zA-Z0-9\u0080-\uFFFF])?)*$/u;
 
 const DEFAULT_EMAIL_MESSAGE = 'Invalid email address';
 

@@ -1417,6 +1417,11 @@ msgstr "Accept team email request for {teamName} on Documenso"
 msgid "Acceptance and Consent"
 msgstr "Acceptance and Consent"
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
+msgid "Access"
+msgstr "Access"
+
 #: apps/remix/app/components/dialogs/team-inherit-member-disable-dialog.tsx
 msgid "Access disabled"
 msgstr "Access disabled"
@@ -5533,6 +5538,10 @@ msgstr "Documents"
 msgid "Documents and resources related to this envelope."
 msgstr "Documents and resources related to this envelope."
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Documents and templates"
+msgstr "Documents and templates"
+
 #: apps/remix/app/components/dialogs/envelopes-bulk-cancel-dialog.tsx
 msgid "Documents cancelled"
 msgstr "Documents canceled"
@@ -6735,6 +6744,14 @@ msgstr "Everyone has signed"
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed! You will receive an email copy of the signed document."
 msgstr "Everyone has signed! You will receive an email copy of the signed document."
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in the organisation"
+msgstr "Everything in the organisation"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in this team"
+msgstr "Everything in this team"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Exceeded"
@@ -14522,6 +14539,10 @@ msgstr "The webhook was successfully created."
 msgid "The webhook you are looking for may have been removed, renamed or may have never existed."
 msgstr "The webhook you are looking for may have been removed, renamed or may have never existed."
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "The whole app, as an admin"
+msgstr "The whole app, as an admin"
+
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "Theme"
 msgstr "Theme"
@@ -17077,6 +17098,10 @@ msgstr "Were you trying to edit this document instead?"
 #: apps/remix/app/components/forms/admin-rule-form.tsx
 msgid "What this rule protects against"
 msgstr "What this rule protects against"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "What this token can read and change. Pick the narrowest one that does the job."
+msgstr "What this token can read and change. Pick the narrowest one that does the job."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"

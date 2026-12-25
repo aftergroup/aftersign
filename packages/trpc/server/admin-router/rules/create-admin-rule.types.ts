@@ -5,6 +5,21 @@ import {
 } from '@documenso/lib/types/admin-rules';
 import AdminRuleSchema from '@documenso/prisma/generated/zod/modelSchema/AdminRuleSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../../trpc';
+
+export const createAdminRuleMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/admin/rule/create',
+    summary: 'Create rule',
+    description: 'Needs a token with admin access.',
+    tags: ['Admin: Rules'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZAdminRuleDataSchema = z.object({
   name: z.string().trim().min(1).max(100),

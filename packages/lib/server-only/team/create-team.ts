@@ -184,7 +184,7 @@ export const createTeam = async ({
     });
   }
 
-  await prisma
+  return await prisma
     .$transaction(
       async (tx) => {
         const teamSettings = await tx.teamGlobalSettings.create({
@@ -236,6 +236,8 @@ export const createTeam = async ({
             }),
           ),
         );
+
+        return team;
       },
       {
         timeout: 7500,

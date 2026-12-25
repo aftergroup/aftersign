@@ -1,6 +1,21 @@
 import { ZFindResultResponse, ZFindSearchParamsSchema } from '@documenso/lib/types/search-params';
 import BackgroundJobSchema from '@documenso/prisma/generated/zod/modelSchema/BackgroundJobSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const findDocumentJobsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/document/{envelopeId}/job',
+    summary: 'Find document jobs',
+    description: 'The background jobs that ran for a document. Needs a token with admin access.',
+    tags: ['Admin: Documents'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZFindDocumentJobsRequestSchema = ZFindSearchParamsSchema.extend({
   envelopeId: z.string(),

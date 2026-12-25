@@ -4,13 +4,16 @@ import { getHighestOrganisationRoleInGroup } from '@documenso/lib/utils/organisa
 import { prisma } from '@documenso/prisma';
 import { OrganisationGroupType, OrganisationMemberRole } from '@prisma/client';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
 import {
+  promoteMemberToOwnerMeta,
   ZPromoteMemberToOwnerRequestSchema,
   ZPromoteMemberToOwnerResponseSchema,
 } from './promote-member-to-owner.types';
 
 export const promoteMemberToOwnerRoute = adminProcedure
+  .meta(promoteMemberToOwnerMeta)
   .input(ZPromoteMemberToOwnerRequestSchema)
   .output(ZPromoteMemberToOwnerResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -116,4 +119,6 @@ export const promoteMemberToOwnerRoute = adminProcedure
         });
       }
     });
+
+    return ZGenericSuccessResponse;
   });

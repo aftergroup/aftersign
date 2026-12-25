@@ -1,9 +1,11 @@
 import { deleteUser } from '@documenso/lib/server-only/user/delete-user';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
-import { ZDeleteUserRequestSchema, ZDeleteUserResponseSchema } from './delete-user.types';
+import { deleteUserMeta, ZDeleteUserRequestSchema, ZDeleteUserResponseSchema } from './delete-user.types';
 
 export const deleteUserRoute = adminProcedure
+  .meta(deleteUserMeta)
   .input(ZDeleteUserRequestSchema)
   .output(ZDeleteUserResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -16,4 +18,6 @@ export const deleteUserRoute = adminProcedure
     });
 
     await deleteUser({ id });
+
+    return ZGenericSuccessResponse;
   });

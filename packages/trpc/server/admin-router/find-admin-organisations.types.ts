@@ -3,6 +3,21 @@ import OrganisationSchema from '@documenso/prisma/generated/zod/modelSchema/Orga
 import SubscriptionSchema from '@documenso/prisma/generated/zod/modelSchema/SubscriptionSchema';
 import UserSchema from '@documenso/prisma/generated/zod/modelSchema/UserSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const findAdminOrganisationsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/organisation',
+    summary: 'Find organisations',
+    description: 'Search every organisation, or those of one owner or member. Needs a token with admin access.',
+    tags: ['Admin: Organisations'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZFindAdminOrganisationsRequestSchema = ZFindSearchParamsSchema.extend({
   ownerUserId: z.number().optional(),

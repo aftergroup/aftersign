@@ -1,16 +1,18 @@
 import { assertNotEmbedSession } from '@documenso/auth/server/lib/session/embed-session-restrictions';
-import { AppError, genericErrorCodeToTrpcErrorCodeMap } from '@documenso/lib/errors/app-error';
+import { AppError, AppErrorCode, genericErrorCodeToTrpcErrorCodeMap } from '@documenso/lib/errors/app-error';
 import { getApiTokenByToken } from '@documenso/lib/server-only/public-api/get-api-token-by-token';
 import { assertUserNotDisabled } from '@documenso/lib/server-only/user/assert-user-not-disabled';
 import type { TrpcApiLog } from '@documenso/lib/types/api-logs';
 import type { ApiRequestMetadata } from '@documenso/lib/universal/extract-request-metadata';
 import { alphaid } from '@documenso/lib/universal/id';
 import { isAdmin } from '@documenso/lib/utils/is-admin';
+import { Prisma } from '@prisma/client';
 import { initTRPC, TRPCError } from '@trpc/server';
 import type { AnyZodObject } from 'zod';
 
 import { dataTransformer } from '../utils/data-transformer';
 import { assertMutationAllowed } from './aftersign-stopped';
+import { assertTokenAccess, type TokenAccess } from './assert-token-access';
 import type { TrpcContext } from './context';
 
 // Can't import type from trpc-to-openapi because it breaks build, not sure why.
@@ -37,6 +39,10 @@ export type TrpcRouteMeta = {
    * `maybeAuthenticatedProcedure`) unless the route opts in here.
    */
   allowEmbedSession?: boolean;
+  /**
+   * Set on routes that manage more than documents. Without it, any API token of the team may call the route.
+   */
+  tokenAccess?: TokenAccess;
 } & Record<string, unknown>;
 
 const t = initTRPC
@@ -75,6 +81,84 @@ const t = initTRPC
     },
   });
 
+type AuthenticateApiTokenOptions = {
+  ctx: TrpcContext;
+  authorizationHeader: string;
+  baseLogAttributes: TrpcApiLog;
+};
+
+const authenticateApiToken = async ({ ctx, authorizationHeader, baseLogAttributes }: AuthenticateApiTokenOptions) => {
+  // Support for both "Authorization: Bearer api_xxx" and "Authorization: api_xxx"
+  const [token] = authorizationHeader.split('Bearer ').filter((s) => s.length > 0);
+
+  if (!token) {
+    throw new Error('Token was not provided for authenticated middleware');
+  }
+
+  const apiToken = await getApiTokenByToken({ token });
+
+  // Reject API requests from a disabled account. The token may still be
+  // present in the DB (e.g. before `disableUser` runs) so we enforce here.
+  assertUserNotDisabled(apiToken.user);
+
+  const trpcApiV2Logger = ctx.logger.child({
+    ...baseLogAttributes,
+    auth: 'api',
+    userId: apiToken.user.id,
+    apiTokenId: apiToken.id,
+  } satisfies TrpcApiLog);
+
+  trpcApiV2Logger.info({
+    position: 'trpcProcedure',
+  });
+
+  return {
+    apiToken,
+    tokenCtx: {
+      ...ctx,
+      logger: trpcApiV2Logger,
+      user: apiToken.user,
+      teamId: apiToken.teamId,
+      session: null,
+      apiToken: {
+        id: apiToken.id,
+        scope: apiToken.scope,
+        expires: apiToken.expires,
+      },
+      metadata: {
+        ...ctx.metadata,
+        auditUser: apiToken.team
+          ? {
+              id: null,
+              email: null,
+              name: apiToken.team.name,
+            }
+          : {
+              id: apiToken.user.id,
+              email: apiToken.user.email,
+              name: apiToken.user.name,
+            },
+        auth: 'api',
+      } satisfies ApiRequestMetadata,
+    },
+  };
+};
+
+/** Some routes let the database say that a record does not exist, which would reach API callers as a 500. */
+const throwWhenRecordIsMissing = <T extends { ok: true } | { ok: false; error: TRPCError }>(result: T) => {
+  if (
+    !result.ok &&
+    result.error.cause instanceof Prisma.PrismaClientKnownRequestError &&
+    result.error.cause.code === 'P2025'
+  ) {
+    throw new AppError(AppErrorCode.NOT_FOUND, {
+      message: 'Not found',
+    });
+  }
+
+  return result;
+};
+
 /**
  * Middlewares
  */
@@ -96,58 +180,29 @@ export const authenticatedMiddleware = t.middleware(async ({ ctx, next, path, me
 
   // Taken from `authenticatedMiddleware` in `@documenso/api/v1/middleware/authenticated.ts`.
   if (authorizationHeader && isApiV2) {
-    // Support for both "Authorization: Bearer api_xxx" and "Authorization: api_xxx"
-    const [token] = (authorizationHeader || '').split('Bearer ').filter((s) => s.length > 0);
-
-    if (!token) {
-      throw new Error('Token was not provided for authenticated middleware');
-    }
-
-    const apiToken = await getApiTokenByToken({ token });
-
-    // Reject API requests from a disabled account. The token may still be
-    // present in the DB (e.g. before `disableUser` runs) so we enforce here.
-    assertUserNotDisabled(apiToken.user);
-
-    const trpcApiV2Logger = ctx.logger.child({
-      ...baseLogAttributes,
-      auth: 'api',
-      userId: apiToken.user.id,
-      apiTokenId: apiToken.id,
-    } satisfies TrpcApiLog);
-
-    trpcApiV2Logger.info({
-      position: 'trpcProcedure',
+    const { apiToken, tokenCtx } = await authenticateApiToken({
+      ctx,
+      authorizationHeader,
+      baseLogAttributes,
     });
+
+    if (meta?.tokenAccess) {
+      await assertTokenAccess({
+        access: meta.tokenAccess,
+        apiToken,
+        getRawInput,
+      });
+    }
 
     if (type === 'mutation') {
       await assertMutationAllowed({ path, teamId: apiToken.teamId, getRawInput });
     }
 
-    return await next({
-      ctx: {
-        ...ctx,
-        logger: trpcApiV2Logger,
-        user: apiToken.user,
-        teamId: apiToken.teamId,
-        session: null,
-        metadata: {
-          ...ctx.metadata,
-          auditUser: apiToken.team
-            ? {
-                id: null,
-                email: null,
-                name: apiToken.team.name,
-              }
-            : {
-                id: apiToken.user.id,
-                email: apiToken.user.email,
-                name: apiToken.user.name,
-              },
-          auth: 'api',
-        } satisfies ApiRequestMetadata,
-      },
+    const result = await next({
+      ctx: tokenCtx,
     });
+
+    return throwWhenRecordIsMissing(result);
   }
 
   if (!ctx.session) {
@@ -192,6 +247,7 @@ export const authenticatedMiddleware = t.middleware(async ({ ctx, next, path, me
       logger: trpcSessionLogger,
       user: ctx.user,
       session: ctx.session,
+      apiToken: null,
       metadata: {
         ...ctx.metadata,
         auditUser: {
@@ -324,7 +380,54 @@ export const maybeAuthenticatedMiddleware = t.middleware(async ({ ctx, next, pat
   });
 });
 
-export const adminMiddleware = t.middleware(async ({ ctx, next, path }) => {
+export const adminMiddleware = t.middleware(async ({ ctx, next, path, meta, getRawInput }) => {
+  const authorizationHeader = ctx.req.headers.get('authorization');
+
+  if (authorizationHeader && meta?.openapi?.path && meta.tokenAccess) {
+    const { apiToken, tokenCtx } = await authenticateApiToken({
+      ctx,
+      authorizationHeader,
+      baseLogAttributes: {
+        path,
+        auth: null,
+        source: ctx.metadata.source,
+        trpcMiddleware: 'admin',
+        unverifiedTeamId: ctx.teamId,
+      },
+    });
+
+    await assertTokenAccess({
+      access: meta.tokenAccess,
+      apiToken,
+      getRawInput,
+    });
+
+    // The scope was checked when the token was made. Its user may have stopped being an admin since.
+    if (!isAdmin(apiToken.user)) {
+      throw new TRPCError({
+        code: 'UNAUTHORIZED',
+        message: 'Not authorized to perform this action.',
+      });
+    }
+
+    const result = await next({
+      ctx: {
+        ...tokenCtx,
+        metadata: {
+          ...tokenCtx.metadata,
+          // Admin actions are recorded under the person, never under the team the token sits in.
+          auditUser: {
+            id: apiToken.user.id,
+            name: apiToken.user.name,
+            email: apiToken.user.email,
+          },
+        } satisfies ApiRequestMetadata,
+      },
+    });
+
+    return throwWhenRecordIsMissing(result);
+  }
+
   if (!ctx.session || !ctx.user) {
     throw new TRPCError({
       code: 'UNAUTHORIZED',

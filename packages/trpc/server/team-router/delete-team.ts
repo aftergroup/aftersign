@@ -5,11 +5,12 @@ import { deleteTeam } from '@documenso/lib/server-only/team/delete-team';
 import { getTeamById } from '@documenso/lib/server-only/team/get-team';
 import { TeamMemberRole } from '@prisma/client';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
-import { ZDeleteTeamRequestSchema, ZDeleteTeamResponseSchema } from './delete-team.types';
+import { deleteTeamMeta, ZDeleteTeamRequestSchema, ZDeleteTeamResponseSchema } from './delete-team.types';
 
 export const deleteTeamRoute = authenticatedProcedure
-  // .meta(deleteTeamMeta)
+  .meta(deleteTeamMeta)
   .input(ZDeleteTeamRequestSchema)
   .output(ZDeleteTeamResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -65,4 +66,6 @@ export const deleteTeamRoute = authenticatedProcedure
       userId: user.id,
       teamId,
     });
+
+    return ZGenericSuccessResponse;
   });

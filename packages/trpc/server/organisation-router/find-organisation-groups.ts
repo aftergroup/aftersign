@@ -7,12 +7,13 @@ import { Prisma } from '@prisma/client';
 
 import { authenticatedProcedure } from '../trpc';
 import {
+  findOrganisationGroupsMeta,
   ZFindOrganisationGroupsRequestSchema,
   ZFindOrganisationGroupsResponseSchema,
 } from './find-organisation-groups.types';
 
 export const findOrganisationGroupsRoute = authenticatedProcedure
-  // .meta(findOrganisationGroupsMeta)
+  .meta(findOrganisationGroupsMeta)
   .input(ZFindOrganisationGroupsRequestSchema)
   .output(ZFindOrganisationGroupsResponseSchema)
   .query(async ({ input, ctx }) => {

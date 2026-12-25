@@ -9,9 +9,14 @@ import { prisma } from '@documenso/prisma';
 import { OrganisationType, Prisma } from '@prisma/client';
 
 import { authenticatedProcedure } from '../trpc';
-import { ZUpdateTeamSettingsRequestSchema, ZUpdateTeamSettingsResponseSchema } from './update-team-settings.types';
+import {
+  updateTeamSettingsMeta,
+  ZUpdateTeamSettingsRequestSchema,
+  ZUpdateTeamSettingsResponseSchema,
+} from './update-team-settings.types';
 
 export const updateTeamSettingsRoute = authenticatedProcedure
+  .meta(updateTeamSettingsMeta)
   .input(ZUpdateTeamSettingsRequestSchema)
   .output(ZUpdateTeamSettingsResponseSchema)
   .mutation(async ({ ctx, input }) => {

@@ -1,0 +1,150 @@
+/**
+ * The guides come from Documenso, the open-source project Aftersign is built on. They are turned into
+ * Aftersign guides while the site is built, like the translations in `apps/remix/.bin/aftersign-brand-catalogs.mjs`,
+ * so that updates from the project keep merging without conflicts.
+ */
+import { APP_URL, SOURCE_URL } from './site';
+
+/**
+ * Sections that speak for the Documenso company: its plans, licences, certificates, legal position and
+ * hosting. Under another name they would be untrue, so they are left out.
+ */
+const HIDDEN_PAGES = [
+  'index',
+  'policies',
+  'compliance',
+  'self-hosting',
+  'developers/contributing',
+  'developers/demo-environment',
+  'developers/local-development',
+  'users/getting-started/create-account',
+  'users/organisations/billing',
+];
+
+export const PAGE_FILES = ['**/*.mdx', ...HIDDEN_PAGES.flatMap((page) => [`!${page}.mdx`, `!${page}/**`])];
+export const META_FILES = ['**/meta.json', ...HIDDEN_PAGES.map((page) => `!${page}/**`)];
+
+/** The other pictures are screenshots with the Documenso name and logo in them. */
+const KEPT_IMAGES = ['/organisations/organisations-basic-diagram.webp'];
+
+/** Names in code that has to be written exactly like this to work. */
+const FIXED_NAMES =
+  /(import \{ Documenso \}|new Documenso\(|@documenso\/[\w-]+|x-documenso-[\w-]+|documenso-embed[\w-]*|github\.com\/documenso\/sdk-[\w-]+)/i;
+
+const REPLACEMENTS: [RegExp, string][] = [
+  [/https:\/\/openapi-v1\.documenso\.com\/?/g, `${APP_URL}/api/v1/openapi.json`],
+  [/https:\/\/openapi\.documenso\.com\/?/g, `${APP_URL}/api/v2/openapi.json`],
+  [/https:\/\/docs\.documenso\.com/g, ''],
+  [/https:\/\/github\.com\/documenso\/documenso/g, SOURCE_URL],
+  [/[\w.]+@documenso\.com/g, 'support@aftergroup.org'],
+  [/(?:(?:stg-)?app\.)?documenso\.com/g, 'sign.aftergroup.org'],
+  [/Documenso Cloud/g, 'Aftersign'],
+  [/\b(a) (?=Documenso)/gi, '$1n '],
+  [/DOCUMENSO/g, 'AFTERSIGN'],
+  [/Documenso/g, 'Aftersign'],
+  [/documenso/g, 'aftersign'],
+];
+
+export const brandText = (text: string) => {
+  return text
+    .split(FIXED_NAMES)
+    .map((part) => {
+      if (FIXED_NAMES.test(part)) {
+        return part;
+      }
+
+      return REPLACEMENTS.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), part);
+    })
+    .join('');
+};
+
+const isHiddenPage = (url: string) => {
+  return HIDDEN_PAGES.some((page) => url === `/docs/${page}` || url.startsWith(`/docs/${page}/`));
+};
+
+/** Links to pages that are left out, and the short links of the company. */
+const isDeadLink = (url: string) => isHiddenPage(url) || url.includes('documen.so');
+
+type Node = {
+  type: string;
+  name?: string | null;
+  url?: string;
+  children?: Node[];
+  attributes?: {
+    name?: string;
+    value?: unknown;
+  }[];
+};
+
+const getUrl = (node: Node) => {
+  const value = node.url ?? node.attributes?.find(({ name }) => name === 'href' || name === 'src')?.value;
+
+  return typeof value === 'string' ? value : '';
+};
+
+const isImage = (node: Node) => node.type === 'image' || node.name === 'img';
+
+/** A list entry or a card that is only there to point somewhere. */
+const isPointer = (node: Node): boolean => {
+  if (node.type === 'listItem' || node.type === 'paragraph' || node.name === 'li') {
+    const [first] = node.children ?? [];
+
+    return first !== undefined && isPointer(first);
+  }
+
+  return getUrl(node) !== '' && isDeadLink(getUrl(node));
+};
+
+const shouldRemove = (node: Node) => {
+  if (isImage(node)) {
+    return !KEPT_IMAGES.includes(getUrl(node));
+  }
+
+  if (node.type === 'listItem' || node.name === 'li') {
+    return isPointer(node);
+  }
+
+  return node.type.startsWith('mdxJsx') && isDeadLink(getUrl(node));
+};
+
+const TEXT_KEYS = ['value', 'raw', 'url', 'alt', 'title', 'cooked'];
+
+/** Replaces the name in every text of a node, also in the expressions of components. */
+const brandNode = (value: unknown) => {
+  if (Array.isArray(value)) {
+    value.forEach(brandNode);
+    return;
+  }
+
+  if (typeof value !== 'object' || value === null) {
+    return;
+  }
+
+  for (const [key, child] of Object.entries(value)) {
+    if (typeof child === 'string' && TEXT_KEYS.includes(key)) {
+      Object.assign(value, { [key]: brandText(child) });
+    } else if (key !== 'position') {
+      brandNode(child);
+    }
+  }
+};
+
+const changeChildren = (node: Node): Node => {
+  if (!node.children) {
+    return node;
+  }
+
+  const children = node.children
+    .filter((child) => !shouldRemove(child))
+    // Inside a sentence the words stay and only the link goes.
+    .flatMap((child) => (child.type === 'link' && isDeadLink(getUrl(child)) ? (child.children ?? []) : [child]))
+    .map(changeChildren);
+
+  return Object.assign(node, { children });
+};
+
+export const remarkBrand = () => (tree: Node) => {
+  changeChildren(tree);
+
+  tree.children?.filter(({ type }) => type !== 'mdxjsEsm').forEach(brandNode);
+};

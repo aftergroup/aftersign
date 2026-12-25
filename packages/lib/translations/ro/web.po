@@ -1418,6 +1418,11 @@ msgstr "Acceptați cererea de e-mail a echipei {teamName} din Aftersign"
 msgid "Acceptance and Consent"
 msgstr "Acceptare și consimțământ"
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
+msgid "Access"
+msgstr "Acces"
+
 #: apps/remix/app/components/dialogs/team-inherit-member-disable-dialog.tsx
 msgid "Access disabled"
 msgstr "Acces dezactivat"
@@ -5534,6 +5539,10 @@ msgstr "Documente"
 msgid "Documents and resources related to this envelope."
 msgstr "Documente și resurse legate de acest plic."
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Documents and templates"
+msgstr "Documente și șabloane"
+
 #: apps/remix/app/components/dialogs/envelopes-bulk-cancel-dialog.tsx
 msgid "Documents cancelled"
 msgstr "Documente anulate"
@@ -6736,6 +6745,14 @@ msgstr "Toată lumea a semnat"
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed! You will receive an email copy of the signed document."
 msgstr "Toată lumea a semnat! Veți primi prin e-mail o copie a documentului semnat."
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in the organisation"
+msgstr "Totul din organizație"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in this team"
+msgstr "Totul din această echipă"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Exceeded"
@@ -14523,6 +14540,10 @@ msgstr "Webhook-ul a fost creat."
 msgid "The webhook you are looking for may have been removed, renamed or may have never existed."
 msgstr "Este posibil ca webhook-ul căutat să fi fost eliminat, redenumit sau să nu fi existat niciodată."
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "The whole app, as an admin"
+msgstr "Întreaga aplicație, ca administrator"
+
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "Theme"
 msgstr "Temă"
@@ -17078,6 +17099,10 @@ msgstr "Doreați de fapt să editați acest document?"
 #: apps/remix/app/components/forms/admin-rule-form.tsx
 msgid "What this rule protects against"
 msgstr "De ce protejează această regulă"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "What this token can read and change. Pick the narrowest one that does the job."
+msgstr "Ce poate citi și modifica acest token. Alegeți accesul cel mai restrâns care este suficient."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"

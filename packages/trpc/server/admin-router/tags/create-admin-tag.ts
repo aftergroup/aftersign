@@ -2,9 +2,14 @@ import { generateDatabaseId } from '@documenso/lib/universal/id';
 import { prisma } from '@documenso/prisma';
 
 import { adminProcedure } from '../../trpc';
-import { ZCreateAdminTagRequestSchema, ZCreateAdminTagResponseSchema } from './create-admin-tag.types';
+import {
+  createAdminTagMeta,
+  ZCreateAdminTagRequestSchema,
+  ZCreateAdminTagResponseSchema,
+} from './create-admin-tag.types';
 
 export const createAdminTagRoute = adminProcedure
+  .meta(createAdminTagMeta)
   .input(ZCreateAdminTagRequestSchema)
   .output(ZCreateAdminTagResponseSchema)
   .mutation(async ({ input, ctx }) => {

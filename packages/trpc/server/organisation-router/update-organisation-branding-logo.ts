@@ -6,13 +6,16 @@ import { getOrganisationClaim } from '@documenso/lib/server-only/organisation/ge
 import { buildOrganisationWhereQuery } from '@documenso/lib/utils/organisations';
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
 import {
+  updateOrganisationBrandingLogoMeta,
   ZUpdateOrganisationBrandingLogoRequestSchema,
   ZUpdateOrganisationBrandingLogoResponseSchema,
 } from './update-organisation-branding-logo.types';
 
 export const updateOrganisationBrandingLogoRoute = authenticatedProcedure
+  .meta(updateOrganisationBrandingLogoMeta)
   .input(ZUpdateOrganisationBrandingLogoRequestSchema)
   .output(ZUpdateOrganisationBrandingLogoResponseSchema)
   .mutation(async ({ ctx, input }) => {
@@ -66,4 +69,6 @@ export const updateOrganisationBrandingLogoRoute = authenticatedProcedure
         },
       },
     });
+
+    return ZGenericSuccessResponse;
   });

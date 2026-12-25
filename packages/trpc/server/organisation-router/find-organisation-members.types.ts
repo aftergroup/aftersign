@@ -3,16 +3,21 @@ import OrganisationMemberRoleSchema from '@documenso/prisma/generated/zod/inputT
 import OrganisationGroupSchema from '@documenso/prisma/generated/zod/modelSchema/OrganisationGroupSchema';
 import { OrganisationMemberSchema } from '@documenso/prisma/generated/zod/modelSchema/OrganisationMemberSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
 
-// export const getOrganisationMembersMeta: TrpcOpenApiMeta = {
-//   openapi: {
-//     method: 'GET',
-//     path: '/organisation/{teamId}/members',
-//     summary: 'Find organisation members',
-//     description: 'Find all members of a organisation',
-//     tags: ['Organisation'],
-//   },
-// };
+export const findOrganisationMembersMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/organisation/{organisationId}/member',
+    summary: 'Find organisation members',
+    description: 'Search the people in the organisation. Needs a token with organisation access.',
+    tags: ['Organisation Member'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
 
 export const ZFindOrganisationMembersRequestSchema = ZFindSearchParamsSchema.extend({
   organisationId: z.string(),

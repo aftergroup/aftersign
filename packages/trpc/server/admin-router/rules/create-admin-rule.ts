@@ -3,9 +3,14 @@ import { validateAdminRuleDefinition, validateAdminRuleExemptions } from '@docum
 import { prisma } from '@documenso/prisma';
 
 import { adminProcedure } from '../../trpc';
-import { ZCreateAdminRuleRequestSchema, ZCreateAdminRuleResponseSchema } from './create-admin-rule.types';
+import {
+  createAdminRuleMeta,
+  ZCreateAdminRuleRequestSchema,
+  ZCreateAdminRuleResponseSchema,
+} from './create-admin-rule.types';
 
 export const createAdminRuleRoute = adminProcedure
+  .meta(createAdminRuleMeta)
   .input(ZCreateAdminRuleRequestSchema)
   .output(ZCreateAdminRuleResponseSchema)
   .mutation(async ({ input, ctx }) => {

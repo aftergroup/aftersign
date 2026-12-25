@@ -23,6 +23,10 @@ export const ZSetProfileImageMutationSchema = z.object({
 
 export type TSetProfileImageMutationSchema = z.infer<typeof ZSetProfileImageMutationSchema>;
 
+export const ZSetProfileImageResponseSchema = z.object({
+  avatarImageId: z.string().nullable(),
+});
+
 export const ZSubmitSupportTicketMutationSchema = z.object({
   organisationId: z.string(),
   teamId: z.string().min(1).nullish(),

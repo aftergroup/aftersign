@@ -279,7 +279,7 @@ test.describe('Team Analytics API - Adversarial: Tampering', () => {
     expectNoMarkers(body, markers);
   });
 
-  test('should reject API tokens, even one scoped to the target team', async ({ request }) => {
+  test('should reject API tokens without wider access, even one scoped to the target team', async ({ request }) => {
     const { owner, targetTeam, markers } = await seedScenario();
 
     const { token } = await createApiToken({
@@ -293,7 +293,7 @@ test.describe('Team Analytics API - Adversarial: Tampering', () => {
       for (const authorization of [`Bearer ${token}`, token]) {
         const res = await trpcQuery(request, procedure, { teamId: targetTeam.id }, { Authorization: authorization });
 
-        expectDenied(res, markers);
+        expectAccessTooNarrow(res, markers);
       }
     }
   });
@@ -426,7 +426,9 @@ test.describe('Organisation Analytics API - Adversarial: Tampering', () => {
     expectNoMarkers(body, markers);
   });
 
-  test('should reject API tokens, even one belonging to an organisation admin', async ({ request }) => {
+  test('should reject API tokens without wider access, even one belonging to an organisation admin', async ({
+    request,
+  }) => {
     const { owner, organisation, targetTeam, markers } = await seedScenario();
 
     const { token } = await createApiToken({
@@ -445,7 +447,7 @@ test.describe('Organisation Analytics API - Adversarial: Tampering', () => {
           { Authorization: authorization },
         );
 
-        expectDenied(res, markers);
+        expectAccessTooNarrow(res, markers);
       }
     }
   });
@@ -535,6 +537,15 @@ const expectDenied = (res: TrpcResult, markers: string[]) => {
   expect(res.response.status()).toBe(401);
   expect(res.json?.result).toBeUndefined();
   expect(res.json?.error?.json.data.code).toBe('UNAUTHORIZED');
+
+  expectNoMarkers(res.body, markers);
+};
+
+/** The API key is good, but its access level does not include statistics. */
+const expectAccessTooNarrow = (res: TrpcResult, markers: string[]) => {
+  expect(res.response.status()).toBe(403);
+  expect(res.json?.result).toBeUndefined();
+  expect(res.json?.error?.json.data.code).toBe('FORBIDDEN');
 
   expectNoMarkers(res.body, markers);
 };

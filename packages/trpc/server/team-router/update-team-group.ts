@@ -1,15 +1,21 @@
 import { TEAM_MEMBER_ROLE_PERMISSIONS_MAP } from '@documenso/lib/constants/teams';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
+import { assertNotStopped } from '@documenso/lib/server-only/aftersign/customer-access';
 import { getMemberRoles } from '@documenso/lib/server-only/team/get-member-roles';
 import { buildTeamWhereQuery, isTeamRoleWithinUserHierarchy } from '@documenso/lib/utils/teams';
 import { prisma } from '@documenso/prisma';
 import { OrganisationGroupType } from '@documenso/prisma/generated/types';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
-import { ZUpdateTeamGroupRequestSchema, ZUpdateTeamGroupResponseSchema } from './update-team-group.types';
+import {
+  updateTeamGroupMeta,
+  ZUpdateTeamGroupRequestSchema,
+  ZUpdateTeamGroupResponseSchema,
+} from './update-team-group.types';
 
 export const updateTeamGroupRoute = authenticatedProcedure
-  // .meta(updateTeamGroupMeta)
+  .meta(updateTeamGroupMeta)
   .input(ZUpdateTeamGroupRequestSchema)
   .output(ZUpdateTeamGroupResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -44,6 +50,8 @@ export const updateTeamGroupRoute = authenticatedProcedure
         message: 'Team group not found',
       });
     }
+
+    await assertNotStopped({ teamIds: [teamGroup.teamId] });
 
     if (
       teamGroup.organisationGroup.type === OrganisationGroupType.INTERNAL_ORGANISATION ||
@@ -82,4 +90,6 @@ export const updateTeamGroupRoute = authenticatedProcedure
         teamRole: data.teamRole,
       },
     });
+
+    return ZGenericSuccessResponse;
   });

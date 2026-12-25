@@ -1418,6 +1418,11 @@ msgstr "Αποδεχτείτε το αίτημα email της ομάδας {team
 msgid "Acceptance and Consent"
 msgstr "Αποδοχή και συγκατάθεση"
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+#: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
+msgid "Access"
+msgstr "Πρόσβαση"
+
 #: apps/remix/app/components/dialogs/team-inherit-member-disable-dialog.tsx
 msgid "Access disabled"
 msgstr "Η πρόσβαση απενεργοποιήθηκε"
@@ -5534,6 +5539,10 @@ msgstr "Έγγραφα"
 msgid "Documents and resources related to this envelope."
 msgstr "Έγγραφα και πόροι που σχετίζονται με αυτόν τον φάκελο υπογραφής."
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Documents and templates"
+msgstr "Έγγραφα και πρότυπα"
+
 #: apps/remix/app/components/dialogs/envelopes-bulk-cancel-dialog.tsx
 msgid "Documents cancelled"
 msgstr "Τα έγγραφα ακυρώθηκαν"
@@ -6736,6 +6745,14 @@ msgstr "Όλοι έχουν υπογράψει"
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Everyone has signed! You will receive an email copy of the signed document."
 msgstr "Όλοι έχουν υπογράψει! Θα λάβετε αντίγραφο του υπογεγραμμένου εγγράφου με email."
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in the organisation"
+msgstr "Όλα στον οργανισμό"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "Everything in this team"
+msgstr "Όλα σε αυτήν την ομάδα"
 
 #: apps/remix/app/components/general/organisation-usage-panel.tsx
 msgid "Exceeded"
@@ -14523,6 +14540,10 @@ msgstr "Το webhook δημιουργήθηκε με επιτυχία."
 msgid "The webhook you are looking for may have been removed, renamed or may have never existed."
 msgstr "Το webhook που αναζητάτε μπορεί να έχει αφαιρεθεί, να έχει μετονομαστεί ή να μην υπήρξε ποτέ."
 
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "The whole app, as an admin"
+msgstr "Ολόκληρη η εφαρμογή, ως διαχειριστής"
+
 #: apps/remix/app/components/general/app-command-menu.tsx
 msgid "Theme"
 msgstr "Θέμα"
@@ -17078,6 +17099,10 @@ msgstr "Μήπως θέλατε να επεξεργαστείτε αυτό το 
 #: apps/remix/app/components/forms/admin-rule-form.tsx
 msgid "What this rule protects against"
 msgstr "Από τι προστατεύει αυτός ο κανόνας"
+
+#: apps/remix/app/components/dialogs/token-create-dialog.tsx
+msgid "What this token can read and change. Pick the narrowest one that does the job."
+msgstr "Τι μπορεί να διαβάζει και να αλλάζει αυτό το token. Επιλέξτε την πιο περιορισμένη πρόσβαση που αρκεί για τη δουλειά."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"

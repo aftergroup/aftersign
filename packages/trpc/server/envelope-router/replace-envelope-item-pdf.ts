@@ -7,6 +7,7 @@ import { prisma } from '@documenso/prisma';
 
 import { authenticatedProcedure } from '../trpc';
 import {
+  replaceEnvelopeItemPdfMeta,
   ZReplaceEnvelopeItemPdfRequestSchema,
   ZReplaceEnvelopeItemPdfResponseSchema,
 } from './replace-envelope-item-pdf.types';
@@ -18,6 +19,7 @@ import {
  * the PDF to be replaced & doesn't return deleted fields, etc.
  */
 export const replaceEnvelopeItemPdfRoute = authenticatedProcedure
+  .meta(replaceEnvelopeItemPdfMeta)
   .input(ZReplaceEnvelopeItemPdfRequestSchema)
   .output(ZReplaceEnvelopeItemPdfResponseSchema)
   .mutation(async ({ input, ctx }) => {

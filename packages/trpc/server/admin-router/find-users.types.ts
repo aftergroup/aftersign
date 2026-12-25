@@ -2,6 +2,21 @@ import { ZFindResultResponse, ZFindSearchParamsSchema } from '@documenso/lib/typ
 import UserSchema from '@documenso/prisma/generated/zod/modelSchema/UserSchema';
 import { Role } from '@prisma/client';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const findUsersMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/user',
+    summary: 'Find users',
+    description: 'Needs a token with admin access.',
+    tags: ['Admin: Users'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZFindUsersRequestSchema = ZFindSearchParamsSchema.extend({
   role: z.literal(Role.ADMIN).optional(),

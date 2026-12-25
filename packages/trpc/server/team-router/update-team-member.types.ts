@@ -1,15 +1,21 @@
 import { TeamMemberRole } from '@prisma/client';
 import { z } from 'zod';
+import { ZSuccessResponseSchema } from '../schema';
+import type { TrpcRouteMeta } from '../trpc';
 
-// export const updateTeamMemberMeta: TrpcOpenApiMeta = {
-//   openapi: {
-//     method: 'POST',
-//     path: '/team/member/update',
-//     summary: 'Update team member',
-//     description: 'Update team member',
-//     tags: ['Team'],
-//   },
-// };
+export const updateTeamMemberMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/team/member/update',
+    summary: 'Update team member',
+    description: 'Change the role of a team member. Needs a token with team access.',
+    tags: ['Team Member'],
+  },
+  tokenAccess: {
+    scope: 'TEAM',
+    target: 'input',
+  },
+};
 
 export const ZUpdateTeamMemberRequestSchema = z.object({
   teamId: z.number(),
@@ -19,4 +25,4 @@ export const ZUpdateTeamMemberRequestSchema = z.object({
   }),
 });
 
-export const ZUpdateTeamMemberResponseSchema = z.void();
+export const ZUpdateTeamMemberResponseSchema = ZSuccessResponseSchema;

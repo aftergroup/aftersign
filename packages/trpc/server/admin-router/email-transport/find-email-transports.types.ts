@@ -2,6 +2,21 @@ import { ZEmailTransportPublicConfigSchema } from '@documenso/lib/server-only/em
 import { ZFindResultResponse, ZFindSearchParamsSchema } from '@documenso/lib/types/search-params';
 import EmailTransportSchema from '@documenso/prisma/generated/zod/modelSchema/EmailTransportSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../../trpc';
+
+export const findEmailTransportsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/email-transport',
+    summary: 'Find email transports',
+    description: 'The mail servers emails can go through, without their secrets. Needs a token with admin access.',
+    tags: ['Admin: Email'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZFindEmailTransportsRequestSchema = ZFindSearchParamsSchema;
 

@@ -2,6 +2,21 @@ import { ZFindResultResponse, ZFindSearchParamsSchema } from '@documenso/lib/typ
 import { OrganisationMemberRole, TeamMemberRole } from '@documenso/prisma/generated/types';
 import OrganisationMemberSchema from '@documenso/prisma/generated/zod/modelSchema/OrganisationMemberSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const findTeamMembersMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/team/{teamId}/member',
+    summary: 'Find team members',
+    description: 'Search the people in the team. Needs a token with team access.',
+    tags: ['Team Member'],
+  },
+  tokenAccess: {
+    scope: 'TEAM',
+    target: 'input',
+  },
+};
 
 export const ZFindTeamMembersRequestSchema = ZFindSearchParamsSchema.extend({
   teamId: z.number(),

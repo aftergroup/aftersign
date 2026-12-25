@@ -4,6 +4,7 @@ import { deleteTeamEmailVerification } from '@documenso/lib/server-only/team/del
 import { resendTeamEmailVerification } from '@documenso/lib/server-only/team/resend-team-email-verification';
 import { updateTeamEmail } from '@documenso/lib/server-only/team/update-team-email';
 import { prisma } from '@documenso/prisma';
+import { ZGenericSuccessResponse, ZSuccessResponseSchema } from '../schema';
 import { authenticatedProcedure, router } from '../trpc';
 import { completeTeamEmailVerificationRoute } from './complete-team-email-verification';
 import { createTeamRoute } from './create-team';
@@ -87,36 +88,87 @@ export const teamRouter = router({
 
       return teamEmail || null;
     }),
-    update: authenticatedProcedure.input(ZUpdateTeamEmailMutationSchema).mutation(async ({ input, ctx }) => {
-      ctx.logger.info({
-        input: {
-          teamId: input.teamId,
+    update: authenticatedProcedure
+      .meta({
+        openapi: {
+          method: 'POST',
+          path: '/team/email/update',
+          summary: 'Update team email',
+          description: 'Change the name shown next to the team email. Needs a token with team access.',
+          tags: ['Team Email'],
         },
-      });
+        tokenAccess: {
+          scope: 'TEAM',
+          target: 'input',
+        },
+      })
+      .input(ZUpdateTeamEmailMutationSchema)
+      .output(ZSuccessResponseSchema)
+      .mutation(async ({ input, ctx }) => {
+        ctx.logger.info({
+          input: {
+            teamId: input.teamId,
+          },
+        });
 
-      await updateTeamEmail({
-        userId: ctx.user.id,
-        ...input,
-      });
-    }),
-    delete: authenticatedProcedure.input(ZDeleteTeamEmailMutationSchema).mutation(async ({ input, ctx }) => {
-      const { teamId } = input;
+        await updateTeamEmail({
+          userId: ctx.user.id,
+          ...input,
+        });
 
-      ctx.logger.info({
-        input: {
+        return ZGenericSuccessResponse;
+      }),
+    delete: authenticatedProcedure
+      .meta({
+        openapi: {
+          method: 'POST',
+          path: '/team/email/delete',
+          summary: 'Delete team email',
+          description: 'Remove the verified email of the team. Needs a token with team access.',
+          tags: ['Team Email'],
+        },
+        tokenAccess: {
+          scope: 'TEAM',
+          target: 'input',
+        },
+      })
+      .input(ZDeleteTeamEmailMutationSchema)
+      .output(ZSuccessResponseSchema)
+      .mutation(async ({ input, ctx }) => {
+        const { teamId } = input;
+
+        ctx.logger.info({
+          input: {
+            teamId,
+          },
+        });
+
+        await deleteTeamEmail({
+          userId: ctx.user.id,
+          userEmail: ctx.user.email,
           teamId,
-        },
-      });
+        });
 
-      await deleteTeamEmail({
-        userId: ctx.user.id,
-        userEmail: ctx.user.email,
-        teamId,
-      });
-    }),
+        return ZGenericSuccessResponse;
+      }),
     verification: {
       send: authenticatedProcedure
+        .meta({
+          openapi: {
+            method: 'POST',
+            path: '/team/email/verification/create',
+            summary: 'Set team email',
+            description:
+              'Send a confirmation link to the address. It becomes the team email once someone opens the link. Needs a token with team access.',
+            tags: ['Team Email'],
+          },
+          tokenAccess: {
+            scope: 'TEAM',
+            target: 'input',
+          },
+        })
         .input(ZCreateTeamEmailVerificationMutationSchema)
+        .output(ZSuccessResponseSchema)
         .mutation(async ({ input, ctx }) => {
           const { teamId, email, name } = input;
 
@@ -134,10 +186,26 @@ export const teamRouter = router({
               name,
             },
           });
+
+          return ZGenericSuccessResponse;
         }),
       complete: completeTeamEmailVerificationRoute,
       resend: authenticatedProcedure
+        .meta({
+          openapi: {
+            method: 'POST',
+            path: '/team/email/verification/resend',
+            summary: 'Resend team email confirmation',
+            description: 'Send the confirmation link again. Needs a token with team access.',
+            tags: ['Team Email'],
+          },
+          tokenAccess: {
+            scope: 'TEAM',
+            target: 'input',
+          },
+        })
         .input(ZResendTeamEmailVerificationMutationSchema)
+        .output(ZSuccessResponseSchema)
         .mutation(async ({ input, ctx }) => {
           const { teamId } = input;
 
@@ -151,9 +219,25 @@ export const teamRouter = router({
             userId: ctx.user.id,
             teamId,
           });
+
+          return ZGenericSuccessResponse;
         }),
       delete: authenticatedProcedure
+        .meta({
+          openapi: {
+            method: 'POST',
+            path: '/team/email/verification/delete',
+            summary: 'Cancel team email confirmation',
+            description: 'Withdraw a confirmation that is still open. Needs a token with team access.',
+            tags: ['Team Email'],
+          },
+          tokenAccess: {
+            scope: 'TEAM',
+            target: 'input',
+          },
+        })
         .input(ZDeleteTeamEmailVerificationMutationSchema)
+        .output(ZSuccessResponseSchema)
         .mutation(async ({ input, ctx }) => {
           const { teamId } = input;
 
@@ -167,6 +251,8 @@ export const teamRouter = router({
             userId: ctx.user.id,
             teamId,
           });
+
+          return ZGenericSuccessResponse;
         }),
     },
   },

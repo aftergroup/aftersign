@@ -116,6 +116,13 @@ Documenso is an open-source document signing platform built as a **monorepo** us
 - `GET/POST /api/v2/template/*` - Template operations
 - `GET/POST /api/v2/envelope/*` - Envelope operations (multi-document)
 - `GET/POST /api/v2/folder/*` - Folder management
+- `GET/POST /api/v2/{team,organisation,webhook,token}/*` - Team and organisation management
+- `GET/POST /api/v2/admin/*` - Instance administration
+
+**Token access**: an API token has a scope (`DOCUMENTS` < `TEAM` < `ORGANISATION` < `ADMIN`). A route that manages more
+than documents sets `tokenAccess` in its meta, with the scope it needs and where the request names its target.
+`packages/trpc/server/assert-token-access.ts` keeps the token inside its own team or organisation. A route with an
+`openapi` path and no `tokenAccess` is open to every token of the team.
 
 **Route Organization**:
 

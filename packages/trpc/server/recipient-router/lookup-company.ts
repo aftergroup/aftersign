@@ -2,7 +2,7 @@ import { lookupCompanyByEik } from '@documenso/lib/server-only/aftersign/company
 import { companyLookupRateLimit } from '@documenso/lib/server-only/rate-limit/rate-limits';
 
 import { authenticatedProcedure } from '../trpc';
-import { ZLookupCompanyRequestSchema, ZLookupCompanyResponseSchema } from './lookup-company.types';
+import { lookupCompanyMeta, ZLookupCompanyRequestSchema, ZLookupCompanyResponseSchema } from './lookup-company.types';
 
 /**
  * Aftersign: company and legal representatives for a Bulgarian ЕИК, for filling in a signer.
@@ -10,6 +10,7 @@ import { ZLookupCompanyRequestSchema, ZLookupCompanyResponseSchema } from './loo
  * @private
  */
 export const lookupCompanyRoute = authenticatedProcedure
+  .meta(lookupCompanyMeta)
   .input(ZLookupCompanyRequestSchema)
   .output(ZLookupCompanyResponseSchema)
   .query(async ({ input, ctx }) => {

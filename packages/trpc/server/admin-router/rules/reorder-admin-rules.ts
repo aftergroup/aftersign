@@ -1,10 +1,16 @@
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../../schema';
 import { adminProcedure } from '../../trpc';
-import { ZReorderAdminRulesRequestSchema, ZReorderAdminRulesResponseSchema } from './reorder-admin-rules.types';
+import {
+  reorderAdminRulesMeta,
+  ZReorderAdminRulesRequestSchema,
+  ZReorderAdminRulesResponseSchema,
+} from './reorder-admin-rules.types';
 
 export const reorderAdminRulesRoute = adminProcedure
+  .meta(reorderAdminRulesMeta)
   .input(ZReorderAdminRulesRequestSchema)
   .output(ZReorderAdminRulesResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -45,4 +51,6 @@ export const reorderAdminRulesRoute = adminProcedure
         }),
       ),
     );
+
+    return ZGenericSuccessResponse;
   });

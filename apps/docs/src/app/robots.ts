@@ -1,12 +1,14 @@
 import type { MetadataRoute } from 'next';
 
+import { DOCS_URL } from '@/lib/site';
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
     },
-    host: 'https://docs.documenso.com',
-    sitemap: 'https://docs.documenso.com/sitemap.xml',
+    host: DOCS_URL,
+    sitemap: `${DOCS_URL}/sitemap.xml`,
   };
 }

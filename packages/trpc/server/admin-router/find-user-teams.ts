@@ -4,9 +4,10 @@ import { prisma } from '@documenso/prisma';
 import { Prisma } from '@prisma/client';
 
 import { adminProcedure } from '../trpc';
-import { ZFindUserTeamsRequestSchema, ZFindUserTeamsResponseSchema } from './find-user-teams.types';
+import { findUserTeamsMeta, ZFindUserTeamsRequestSchema, ZFindUserTeamsResponseSchema } from './find-user-teams.types';
 
 export const findUserTeamsRoute = adminProcedure
+  .meta(findUserTeamsMeta)
   .input(ZFindUserTeamsRequestSchema)
   .output(ZFindUserTeamsResponseSchema)
   .query(async ({ input }) => {

@@ -1,9 +1,15 @@
 import { updateRecipient } from '@documenso/lib/server-only/admin/update-recipient';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
-import { ZUpdateRecipientRequestSchema, ZUpdateRecipientResponseSchema } from './update-recipient.types';
+import {
+  updateRecipientMeta,
+  ZUpdateRecipientRequestSchema,
+  ZUpdateRecipientResponseSchema,
+} from './update-recipient.types';
 
 export const updateRecipientRoute = adminProcedure
+  .meta(updateRecipientMeta)
   .input(ZUpdateRecipientRequestSchema)
   .output(ZUpdateRecipientResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -16,4 +22,6 @@ export const updateRecipientRoute = adminProcedure
     });
 
     await updateRecipient({ id, name, email, role });
+
+    return ZGenericSuccessResponse;
   });

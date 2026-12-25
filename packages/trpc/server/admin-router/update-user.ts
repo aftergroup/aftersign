@@ -1,9 +1,11 @@
 import { updateUser } from '@documenso/lib/server-only/admin/update-user';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
-import { ZUpdateUserRequestSchema, ZUpdateUserResponseSchema } from './update-user.types';
+import { updateUserMeta, ZUpdateUserRequestSchema, ZUpdateUserResponseSchema } from './update-user.types';
 
 export const updateUserRoute = adminProcedure
+  .meta(updateUserMeta)
   .input(ZUpdateUserRequestSchema)
   .output(ZUpdateUserResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -17,4 +19,6 @@ export const updateUserRoute = adminProcedure
     });
 
     await updateUser({ id, name, email, roles });
+
+    return ZGenericSuccessResponse;
   });

@@ -10,6 +10,22 @@ import { DocumentVisibility } from '@documenso/lib/types/document-visibility';
 import { ZSanitizeBrandingCssWarningSchema } from '@documenso/lib/utils/sanitize-branding-css';
 import { zEmail } from '@documenso/lib/utils/zod';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const updateTeamSettingsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/team/settings/update',
+    summary: 'Update team settings',
+    description:
+      'Change the document, branding, email and reminder settings of a team. `null` goes back to the organisation setting. Leave out what should stay as it is. Needs a token with team access.',
+    tags: ['Team'],
+  },
+  tokenAccess: {
+    scope: 'TEAM',
+    target: 'input',
+  },
+};
 
 /**
  * Null = Inherit from organisation.

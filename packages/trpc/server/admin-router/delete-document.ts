@@ -1,10 +1,16 @@
 import { adminSuperDeleteDocument } from '@documenso/lib/server-only/admin/admin-super-delete-document';
 import { sendDeleteEmail } from '@documenso/lib/server-only/document/send-delete-email';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
-import { ZDeleteDocumentRequestSchema, ZDeleteDocumentResponseSchema } from './delete-document.types';
+import {
+  deleteDocumentMeta,
+  ZDeleteDocumentRequestSchema,
+  ZDeleteDocumentResponseSchema,
+} from './delete-document.types';
 
 export const deleteDocumentRoute = adminProcedure
+  .meta(deleteDocumentMeta)
   .input(ZDeleteDocumentRequestSchema)
   .output(ZDeleteDocumentResponseSchema)
   .mutation(async ({ ctx, input }) => {
@@ -22,4 +28,6 @@ export const deleteDocumentRoute = adminProcedure
       envelopeId: id,
       requestMetadata: ctx.metadata.requestMetadata,
     });
+
+    return ZGenericSuccessResponse;
   });

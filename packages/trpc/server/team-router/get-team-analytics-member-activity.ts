@@ -2,11 +2,13 @@ import { getTeamAnalyticsMemberActivity } from '@documenso/lib/server-only/team/
 
 import { authenticatedProcedure } from '../trpc';
 import {
+  getTeamAnalyticsMemberActivityMeta,
   ZGetTeamAnalyticsMemberActivityRequestSchema,
   ZGetTeamAnalyticsMemberActivityResponseSchema,
 } from './get-team-analytics.types';
 
 export const getTeamAnalyticsMemberActivityRoute = authenticatedProcedure
+  .meta(getTeamAnalyticsMemberActivityMeta)
   .input(ZGetTeamAnalyticsMemberActivityRequestSchema)
   .output(ZGetTeamAnalyticsMemberActivityResponseSchema)
   .query(async ({ input, ctx }) => {

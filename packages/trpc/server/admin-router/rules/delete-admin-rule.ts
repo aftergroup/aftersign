@@ -2,10 +2,16 @@ import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { prisma } from '@documenso/prisma';
 import { Prisma } from '@prisma/client';
 
+import { ZGenericSuccessResponse } from '../../schema';
 import { adminProcedure } from '../../trpc';
-import { ZDeleteAdminRuleRequestSchema, ZDeleteAdminRuleResponseSchema } from './delete-admin-rule.types';
+import {
+  deleteAdminRuleMeta,
+  ZDeleteAdminRuleRequestSchema,
+  ZDeleteAdminRuleResponseSchema,
+} from './delete-admin-rule.types';
 
 export const deleteAdminRuleRoute = adminProcedure
+  .meta(deleteAdminRuleMeta)
   .input(ZDeleteAdminRuleRequestSchema)
   .output(ZDeleteAdminRuleResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -31,4 +37,6 @@ export const deleteAdminRuleRoute = adminProcedure
 
       throw err;
     }
+
+    return ZGenericSuccessResponse;
   });

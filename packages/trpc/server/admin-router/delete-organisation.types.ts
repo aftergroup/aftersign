@@ -1,4 +1,21 @@
 import { z } from 'zod';
+import { ZSuccessResponseSchema } from '../schema';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const deleteOrganisationMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/admin/organisation/delete',
+    summary: 'Delete organisation',
+    description:
+      'Permanently delete any organisation. `organisationName` has to match its name. Needs a token with admin access.',
+    tags: ['Admin: Organisations'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZDeleteOrganisationRequestSchema = z.object({
   organisationId: z.string().min(1),
@@ -14,7 +31,7 @@ export const ZDeleteOrganisationRequestSchema = z.object({
   sendEmailToOwner: z.boolean(),
 });
 
-export const ZDeleteOrganisationResponseSchema = z.void();
+export const ZDeleteOrganisationResponseSchema = ZSuccessResponseSchema;
 
 export type TDeleteOrganisationRequest = z.infer<typeof ZDeleteOrganisationRequestSchema>;
 export type TDeleteOrganisationResponse = z.infer<typeof ZDeleteOrganisationResponseSchema>;

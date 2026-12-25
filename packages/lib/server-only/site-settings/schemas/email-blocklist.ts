@@ -10,7 +10,7 @@ export const SITE_SETTINGS_EMAIL_BLOCKLIST_ID = 'email.blocklist-domains';
  */
 const normaliseDomain = (value: string): string => value.trim().toLowerCase().replace(/^@/, '');
 
-const ZBlocklistDomainsSchema = z
+export const ZBlocklistDomainsSchema = z
   .array(z.string())
   .transform((values) => Array.from(new Set(values.map(normaliseDomain).filter((value) => value.length > 0))));
 

@@ -2,6 +2,21 @@ import { ADMIN_TAG_DESCRIPTION_MAX_LENGTH } from '@documenso/lib/constants/admin
 import { ZAdminTagTypeSchema } from '@documenso/lib/types/admin-tags';
 import AdminTagSchema from '@documenso/prisma/generated/zod/modelSchema/AdminTagSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../../trpc';
+
+export const createAdminTagMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/admin/tag/create',
+    summary: 'Create tag',
+    description: 'Tag one user or one organisation. Needs a token with admin access.',
+    tags: ['Admin: Tags'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZAdminTagDataSchema = z.object({
   type: ZAdminTagTypeSchema,

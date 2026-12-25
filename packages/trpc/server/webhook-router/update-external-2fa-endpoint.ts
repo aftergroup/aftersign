@@ -3,13 +3,16 @@ import { External2FA } from '@documenso/lib/server-only/external-2fa/external-2f
 import { assertTeamManager } from '@documenso/lib/server-only/team/assert-team-manager';
 import { Webhook } from '@documenso/lib/server-only/webhooks/v2/webhook';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
 import {
+  updateExternal2FAEndpointMeta,
   ZUpdateExternal2FAEndpointRequestSchema,
   ZUpdateExternal2FAEndpointResponseSchema,
 } from './update-external-2fa-endpoint.types';
 
 export const updateExternal2FAEndpointRoute = authenticatedProcedure
+  .meta(updateExternal2FAEndpointMeta)
   .input(ZUpdateExternal2FAEndpointRequestSchema)
   .output(ZUpdateExternal2FAEndpointResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -41,4 +44,6 @@ export const updateExternal2FAEndpointRoute = authenticatedProcedure
       id: webhook.id,
       webhookUrl: data.webhookUrl,
     });
+
+    return ZGenericSuccessResponse;
   });

@@ -4,11 +4,17 @@ import { assertRateLimit } from '@documenso/lib/server-only/rate-limit/rate-limi
 import { testExternal2FAEndpointRateLimit } from '@documenso/lib/server-only/rate-limit/rate-limits';
 import { assertTeamManager } from '@documenso/lib/server-only/team/assert-team-manager';
 import { Webhook } from '@documenso/lib/server-only/webhooks/v2/webhook';
+import { z } from 'zod';
 
 import { authenticatedProcedure } from '../trpc';
-import { ZTestExternal2FAEndpointResponseSchema } from './test-external-2fa-endpoint.types';
+import {
+  testExternal2FAEndpointMeta,
+  ZTestExternal2FAEndpointResponseSchema,
+} from './test-external-2fa-endpoint.types';
 
 export const testExternal2FAEndpointRoute = authenticatedProcedure
+  .meta(testExternal2FAEndpointMeta)
+  .input(z.void())
   .output(ZTestExternal2FAEndpointResponseSchema)
   .mutation(async ({ ctx }) => {
     ctx.logger.info({
