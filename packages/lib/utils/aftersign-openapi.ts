@@ -19,3 +19,28 @@ export const brandOpenApiDocument = <T extends object>(document: T): T => {
       .replace(/Documenso/g, 'Aftersign');
   });
 };
+
+type OpenApiDocumentParts = {
+  paths?: Record<string, unknown>;
+  components?: { schemas?: Record<string, unknown> };
+};
+
+/**
+ * The reference anyone can read, also on apidocs.aftergroup.org, is for customers. Managing the whole instance
+ * needs a token only our own admins can make, so those endpoints are in a reference of their own.
+ */
+export const withoutAdminEndpoints = <T extends OpenApiDocumentParts>(document: T): T => {
+  const paths = Object.fromEntries(
+    Object.entries(document.paths ?? {}).filter(([path]) => !path.startsWith('/admin/')),
+  );
+
+  const usedSchemas = JSON.stringify(paths);
+
+  const schemas = Object.fromEntries(
+    Object.entries(document.components?.schemas ?? {}).filter(([name]) =>
+      usedSchemas.includes(`"#/components/schemas/${name}"`),
+    ),
+  );
+
+  return { ...document, paths, components: { ...document.components, schemas } };
+};

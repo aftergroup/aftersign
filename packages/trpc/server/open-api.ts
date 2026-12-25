@@ -1,6 +1,6 @@
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import { ZAdminRuleConditionGroupSchema } from '@documenso/lib/types/admin-rules';
-import { brandOpenApiDocument } from '@documenso/lib/utils/aftersign-openapi';
+import { brandOpenApiDocument, withoutAdminEndpoints } from '@documenso/lib/utils/aftersign-openapi';
 import { generateOpenApiDocument } from 'trpc-to-openapi';
 
 import { appRouter } from './router';
@@ -17,7 +17,8 @@ Object.assign(ZAdminRuleConditionGroupSchema._def, {
   },
 });
 
-export const openApiDocument = brandOpenApiDocument({
+/** Every endpoint, those of instance admins included. */
+export const openApiAdminDocument = brandOpenApiDocument({
   ...generateOpenApiDocument(appRouter, {
     title: 'Aftersign API',
     description:
@@ -41,4 +42,15 @@ export const openApiDocument = brandOpenApiDocument({
       apiKey: [],
     },
   ],
+});
+
+export const openApiDocument = withoutAdminEndpoints({
+  ...openApiAdminDocument,
+  info: {
+    ...openApiAdminDocument.info,
+    description: openApiAdminDocument.info.description?.replace(
+      'teams, organisations and the Aftersign instance itself',
+      'teams and organisations',
+    ),
+  },
 });
