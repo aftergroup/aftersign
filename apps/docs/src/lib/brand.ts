@@ -1,13 +1,14 @@
 /**
- * The guides come from Documenso, the open-source project Aftersign is built on. They are turned into
+ * The guides come from the open-source project Aftersign is built on. They are turned into
  * Aftersign guides while the site is built, like the translations in `apps/remix/.bin/aftersign-brand-catalogs.mjs`,
  * so that updates from the project keep merging without conflicts.
  */
 import { APP_URL, SOURCE_URL } from './site';
 
 /**
- * Sections that speak for the Documenso company: its plans, licences, certificates, legal position and
- * hosting. Under another name they would be untrue, so they are left out.
+ * Sections that speak for the upstream company: its plans, licences, certificates, legal position and
+ * hosting. Under another name they would be untrue, so they are left out. So are its embed packages and the
+ * embedded editor, which needs its enterprise licence.
  */
 const HIDDEN_PAGES = [
   'index',
@@ -17,6 +18,8 @@ const HIDDEN_PAGES = [
   'developers/contributing',
   'developers/demo-environment',
   'developers/local-development',
+  'developers/embedding/sdks',
+  'developers/embedding/editor',
   'users/getting-started/create-account',
   'users/organisations/billing',
 ];
@@ -24,12 +27,11 @@ const HIDDEN_PAGES = [
 export const PAGE_FILES = ['**/*.mdx', ...HIDDEN_PAGES.flatMap((page) => [`!${page}.mdx`, `!${page}/**`])];
 export const META_FILES = ['**/meta.json', ...HIDDEN_PAGES.map((page) => `!${page}/**`)];
 
-/** The other pictures are screenshots with the Documenso name and logo in them. */
+/** The other pictures are screenshots with the upstream name and logo in them. */
 const KEPT_IMAGES = ['/organisations/organisations-basic-diagram.webp'];
 
-/** Names in code that has to be written exactly like this to work. */
-const FIXED_NAMES =
-  /(import \{ Documenso \}|new Documenso\(|@documenso\/[\w-]+|x-documenso-[\w-]+|documenso-embed[\w-]*|github\.com\/documenso\/sdk-[\w-]+)/i;
+/** Packages and repositories of the upstream project. Renamed they would not exist, so a guide can't use them. */
+const UPSTREAM_CODE = /@documenso\/|github\.com\/documenso\/(?!documenso\b)|import \{ Documenso \}|new Documenso\(/;
 
 const REPLACEMENTS: [RegExp, string][] = [
   [/https:\/\/openapi-v1\.documenso\.com\/?/g, `${APP_URL}/api/v1/openapi.json`],
@@ -46,16 +48,13 @@ const REPLACEMENTS: [RegExp, string][] = [
 ];
 
 export const brandText = (text: string) => {
-  return text
-    .split(FIXED_NAMES)
-    .map((part) => {
-      if (FIXED_NAMES.test(part)) {
-        return part;
-      }
+  const upstreamCode = text.match(UPSTREAM_CODE);
 
-      return REPLACEMENTS.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), part);
-    })
-    .join('');
+  if (upstreamCode) {
+    throw new Error(`A guide uses upstream code that has no Aftersign version: "${upstreamCode[0]}"`);
+  }
+
+  return REPLACEMENTS.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), text);
 };
 
 const isHiddenPage = (url: string) => {
@@ -147,4 +146,9 @@ export const remarkBrand = () => (tree: Node) => {
   changeChildren(tree);
 
   tree.children?.filter(({ type }) => type !== 'mdxjsEsm').forEach(brandNode);
+  const leftover = JSON.stringify(tree).match(/.{0,40}documen(?:so|\.so).{0,40}/i);
+
+  if (leftover) {
+    throw new Error(`A guide still shows the upstream name: "${leftover[0]}"`);
+  }
 };

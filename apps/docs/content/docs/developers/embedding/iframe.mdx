@@ -7,10 +7,6 @@ import { Callout } from 'fumadocs-ui/components/callout';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 
-<Callout type="warn" title="iframes are not recommended">
-  Embedding via iframe is not recommended. We strongly recommend using the [official SDKs](/docs/developers/embedding/sdks) instead.
-</Callout>
-
 ### Basic iframe Embedding
 
 ```html
@@ -73,8 +69,6 @@ const buildEmbedSrc = (host: string, token: string) => {
   return `${new URL(`/embed/sign/${token}`, host).toString()}#${encodedOptions}`;
 };
 ```
-
-A complete example can be found in the [Embeds repository](https://github.com/documenso/embeds/blob/main/packages/mitosis/src/sign-document.lite.tsx).
 
 #### Query parameters
 

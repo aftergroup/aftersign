@@ -42,8 +42,7 @@ import {
 
 const c = initContract();
 
-const deprecatedDescription =
-  'This endpoint is deprecated, but will continue to be supported. For more details, see https://docs.documenso.com/developers/public-api.';
+const deprecatedDescription = 'This endpoint is deprecated, but will continue to be supported. Use API V2 instead.';
 
 export const ApiContractV1 = c.router(
   {

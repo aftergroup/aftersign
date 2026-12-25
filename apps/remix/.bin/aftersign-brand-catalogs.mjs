@@ -1,13 +1,14 @@
 // Rewrites upstream brand names in translated strings (msgstr only) so source msgids stay identical
 // to upstream and merges never conflict on them. Runs in the build after `lingui extract`.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = join(import.meta.dirname, '../../../packages/lib/translations');
 const replacements = [
   [/Documenso, Inc\./g, 'Aftergroup'],
-  [/https?:\/\/(app\.)?documenso\.com/g, 'https://sign.aftergroup.org'],
-  [/(app\.)?documenso\.com/g, 'sign.aftergroup.org'],
+  [/[\w.-]+@documenso\.com/g, 'support@aftergroup.org'],
+  [/https?:\/\/(app\.|stg-app\.)?documenso\.com/g, 'https://sign.aftergroup.org'],
+  [/(stg-app\.|app\.)?documenso\.com/g, 'sign.aftergroup.org'],
   [/Documenso/g, 'Aftersign'],
   [/Документсо|Документо/g, 'Aftersign'],
 ];

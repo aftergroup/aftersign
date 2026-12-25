@@ -555,7 +555,7 @@ export const AfterMobileNav = ({ unreadCount = 0, onSearch }: AfterMobileNavProp
               <br />
               {/* AGPL-3.0 §13: network users must be offered the source; kept here, out of the page footer. */}
               <a href="https://github.com/aftergroup/aftersign" target="_blank" rel="noopener">
-                <Trans>Built on Documenso (AGPL-3.0)</Trans>
+                <Trans>Source code and licence (AGPL-3.0)</Trans>
               </a>
             </p>
           </div>

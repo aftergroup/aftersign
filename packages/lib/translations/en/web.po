@@ -2972,8 +2972,8 @@ msgid "Browser"
 msgstr "Browser"
 
 #: apps/remix/app/components/general/app-nav-mobile.tsx
-msgid "Built on Documenso (AGPL-3.0)"
-msgstr "Built on Documenso (AGPL-3.0)"
+msgid "Source code and licence (AGPL-3.0)"
+msgstr "Source code and licence (AGPL-3.0)"
 
 #: packages/lib/constants/i18n.ts
 msgid "Bulgarian"

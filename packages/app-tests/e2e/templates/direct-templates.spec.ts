@@ -21,6 +21,7 @@ import { customAlphabet } from 'nanoid';
 import type { z } from 'zod';
 
 import { apiSignin, WEBAPP_ORIGIN_HEADERS } from '../fixtures/authentication';
+import { waitForHydration } from '../fixtures/hydration';
 import { signSignaturePad } from '../fixtures/signature';
 
 // Duped from `packages/lib/utils/teams.ts` due to errors when importing that file.
@@ -474,8 +475,8 @@ test('[DIRECT_TEMPLATES]: use direct template link with 1 recipient', async ({ p
   await page.goto(formatDirectTemplatePath(template.directLink?.token || ''));
   await expect(page.getByRole('heading', { name: 'General' })).toBeVisible();
 
-  await page.waitForTimeout(100);
-  await page.getByPlaceholder('recipient@documenso.com').fill(seedTestEmail());
+  await waitForHydration(page, 'input[placeholder="recipient@example.com"]');
+  await page.getByPlaceholder('recipient@example.com').fill(seedTestEmail());
 
   await page.getByRole('button', { name: 'Continue' }).click();
 
@@ -556,8 +557,8 @@ test('[DIRECT_TEMPLATES]: V1 use direct template link with 2 recipients with nex
   await page.goto(formatDirectTemplatePath(template.directLink?.token || ''));
   await expect(page.getByRole('heading', { name: 'General' })).toBeVisible();
 
-  await page.waitForTimeout(100);
-  await page.getByPlaceholder('recipient@documenso.com').fill(seedTestEmail());
+  await waitForHydration(page, 'input[placeholder="recipient@example.com"]');
+  await page.getByPlaceholder('recipient@example.com').fill(seedTestEmail());
 
   await page.getByRole('button', { name: 'Continue' }).click();
 
@@ -879,8 +880,8 @@ test('[DIRECT_TEMPLATES]: V1 advanced field values sent by the signing page are 
   await page.goto(formatDirectTemplatePath(template.directLink?.token || ''));
   await expect(page.getByRole('heading', { name: 'General' })).toBeVisible();
 
-  await page.waitForTimeout(100);
-  await page.getByPlaceholder('recipient@documenso.com').fill(directRecipientEmail);
+  await waitForHydration(page, 'input[placeholder="recipient@example.com"]');
+  await page.getByPlaceholder('recipient@example.com').fill(directRecipientEmail);
 
   await page.getByRole('button', { name: 'Continue' }).click();
 

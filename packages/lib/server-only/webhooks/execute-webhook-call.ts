@@ -30,6 +30,8 @@ export const executeWebhookCall = async (options: {
       timeoutMs: WEBHOOK_TIMEOUT_MS,
       headers: {
         'Content-Type': 'application/json',
+        'X-Aftersign-Secret': secret ?? '',
+        // The former name of the header, for receivers that still check it.
         'X-Documenso-Secret': secret ?? '',
       },
     });
