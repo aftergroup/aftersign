@@ -1,5 +1,6 @@
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import { ZAdminRuleConditionGroupSchema } from '@documenso/lib/types/admin-rules';
+import { brandOpenApiDocument } from '@documenso/lib/utils/aftersign-openapi';
 import { generateOpenApiDocument } from 'trpc-to-openapi';
 
 import { appRouter } from './router';
@@ -16,7 +17,7 @@ Object.assign(ZAdminRuleConditionGroupSchema._def, {
   },
 });
 
-export const openApiDocument = {
+export const openApiDocument = brandOpenApiDocument({
   ...generateOpenApiDocument(appRouter, {
     title: 'Aftersign API',
     description:
@@ -40,4 +41,4 @@ export const openApiDocument = {
       apiKey: [],
     },
   ],
-};
+});

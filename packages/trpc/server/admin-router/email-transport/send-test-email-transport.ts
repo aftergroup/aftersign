@@ -2,13 +2,16 @@ import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { resolveEmailTransport } from '@documenso/lib/server-only/email/resolve-email-transport';
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../../schema';
 import { adminProcedure } from '../../trpc';
 import {
+  sendTestEmailTransportMeta,
   ZSendTestEmailTransportRequestSchema,
   ZSendTestEmailTransportResponseSchema,
 } from './send-test-email-transport.types';
 
 export const sendTestEmailTransportRoute = adminProcedure
+  .meta(sendTestEmailTransportMeta)
   .input(ZSendTestEmailTransportRequestSchema)
   .output(ZSendTestEmailTransportResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -40,10 +43,12 @@ export const sendTestEmailTransportRoute = adminProcedure
       await resolved.transporter.sendMail({
         to: input.to,
         from: { name: transport.fromName, address: transport.fromAddress },
-        subject: 'Documenso email transport test',
+        subject: 'Aftersign email transport test',
         text: `This is a test email sent through the "${transport.name}" email transport.`,
       });
     } catch (err) {
       throw AppError.parseError(err);
     }
+
+    return ZGenericSuccessResponse;
   });
