@@ -1,4 +1,20 @@
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const getOrganisationQuotaFlagsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/organisation/{organisationId}/quota',
+    summary: 'Get organisation quotas',
+    description:
+      'Whether the monthly document, email and API quotas are used up or close to it. Needs a token with organisation access.',
+    tags: ['Organisation'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
 
 export const ZGetOrganisationQuotaFlagsRequestSchema = z.object({
   organisationId: z.string().describe('The ID of the organisation.'),

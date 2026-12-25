@@ -4,8 +4,10 @@ import { getHighestOrganisationRoleInGroup } from '@documenso/lib/utils/organisa
 import { prisma } from '@documenso/prisma';
 import { OrganisationGroupType, OrganisationMemberRole } from '@prisma/client';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
 import {
+  updateOrganisationMemberRoleMeta,
   ZUpdateOrganisationMemberRoleRequestSchema,
   ZUpdateOrganisationMemberRoleResponseSchema,
 } from './update-organisation-member-role.types';
@@ -20,6 +22,7 @@ import {
  * Admin privileges bypass normal hierarchy restrictions.
  */
 export const updateOrganisationMemberRoleRoute = adminProcedure
+  .meta(updateOrganisationMemberRoleMeta)
   .input(ZUpdateOrganisationMemberRoleRequestSchema)
   .output(ZUpdateOrganisationMemberRoleResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -145,7 +148,7 @@ export const updateOrganisationMemberRoleRoute = adminProcedure
         }
       });
 
-      return;
+      return ZGenericSuccessResponse;
     }
 
     const targetRole = role;
@@ -210,4 +213,6 @@ export const updateOrganisationMemberRoleRoute = adminProcedure
         },
       });
     });
+
+    return ZGenericSuccessResponse;
   });

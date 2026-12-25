@@ -11,7 +11,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { TeamMemberRole } from '@prisma/client';
 import { useMemo } from 'react';
 
-import { TokenCreateDialog } from '~/components/dialogs/token-create-dialog';
+import { TOKEN_SCOPES, TokenCreateDialog } from '~/components/dialogs/token-create-dialog';
 import TokenDeleteDialog from '~/components/dialogs/token-delete-dialog';
 import { SettingsHeader } from '~/components/general/settings-header';
 import { useOptionalCurrentTeam } from '~/providers/team';
@@ -41,6 +41,10 @@ export default function ApiTokensPage() {
       {
         header: t`Name`,
         cell: ({ row }) => <span className="font-medium text-foreground">{row.original.name}</span>,
+      },
+      {
+        header: t`Access`,
+        cell: ({ row }) => i18n._(TOKEN_SCOPES[row.original.scope]),
       },
       {
         header: t`Created`,
@@ -146,6 +150,9 @@ export default function ApiTokensPage() {
             rows: 3,
             component: (
               <>
+                <TableCell>
+                  <Skeleton className="h-4 w-24 rounded-full" />
+                </TableCell>
                 <TableCell>
                   <Skeleton className="h-4 w-24 rounded-full" />
                 </TableCell>

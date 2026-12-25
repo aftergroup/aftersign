@@ -5,16 +5,22 @@ import OrganisationMemberSchema from '@documenso/prisma/generated/zod/modelSchem
 import SubscriptionSchema from '@documenso/prisma/generated/zod/modelSchema/SubscriptionSchema';
 import TeamSchema from '@documenso/prisma/generated/zod/modelSchema/TeamSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
 
-// export const getOrganisationMeta: TrpcOpenApiMeta = {
-//   openapi: {
-//     method: 'GET',
-//     path: '/organisation/{teamReference}',
-//     summary: 'Get organisation',
-//     description: 'Get an organisation by ID or URL',
-//     tags: ['Organisation'],
-//   },
-// };
+export const getOrganisationMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/organisation/{organisationReference}',
+    summary: 'Get organisation',
+    description:
+      'The organisation with its settings, plan limits and teams, by ID or URL. Needs a token with organisation access.',
+    tags: ['Organisation'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
 
 export const ZGetOrganisationRequestSchema = z.object({
   organisationReference: z.string().describe('The ID or URL of the organisation.'),

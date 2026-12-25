@@ -6,10 +6,14 @@ import { Prisma } from '@prisma/client';
 import { unique } from 'remeda';
 
 import { authenticatedProcedure } from '../trpc';
-import { ZFindTeamGroupsRequestSchema, ZFindTeamGroupsResponseSchema } from './find-team-groups.types';
+import {
+  findTeamGroupsMeta,
+  ZFindTeamGroupsRequestSchema,
+  ZFindTeamGroupsResponseSchema,
+} from './find-team-groups.types';
 
 export const findTeamGroupsRoute = authenticatedProcedure
-  // .meta(getTeamGroupsMeta)
+  .meta(findTeamGroupsMeta)
   .input(ZFindTeamGroupsRequestSchema)
   .output(ZFindTeamGroupsResponseSchema)
   .query(async ({ input, ctx }) => {

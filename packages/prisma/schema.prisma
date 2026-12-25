@@ -233,9 +233,22 @@ enum ApiTokenAlgorithm {
   SHA512
 }
 
+/// How far an API token reaches. Each level includes the ones before it.
+enum ApiTokenScope {
+  /// The documents, templates and folders of the token's team.
+  DOCUMENTS
+  /// The settings, members, webhooks and tokens of the token's team.
+  TEAM
+  /// The whole organisation the token's team belongs to.
+  ORGANISATION
+  /// The whole instance. Only works while the token's user is an instance admin.
+  ADMIN
+}
+
 model ApiToken {
   id         Int               @id @default(autoincrement())
   name       String
+  scope      ApiTokenScope     @default(DOCUMENTS)
   token      String            @unique
   algorithm  ApiTokenAlgorithm @default(SHA512)
   expires    DateTime?

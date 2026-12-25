@@ -4,11 +4,13 @@ import { Webhook } from '@documenso/lib/server-only/webhooks/v2/webhook';
 
 import { authenticatedProcedure } from '../trpc';
 import {
+  createExternal2FAEndpointMeta,
   ZCreateExternal2FAEndpointRequestSchema,
   ZCreateExternal2FAEndpointResponseSchema,
 } from './create-external-2fa-endpoint.types';
 
 export const createExternal2FAEndpointRoute = authenticatedProcedure
+  .meta(createExternal2FAEndpointMeta)
   .input(ZCreateExternal2FAEndpointRequestSchema)
   .output(ZCreateExternal2FAEndpointResponseSchema)
   .mutation(async ({ input, ctx }) => {

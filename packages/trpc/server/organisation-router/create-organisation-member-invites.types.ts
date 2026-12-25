@@ -1,16 +1,23 @@
 import { zEmail } from '@documenso/lib/utils/zod';
 import { OrganisationMemberRole } from '@prisma/client';
 import { z } from 'zod';
+import { ZSuccessResponseSchema } from '../schema';
+import type { TrpcRouteMeta } from '../trpc';
 
-// export const createOrganisationMemberInvitesMeta: TrpcOpenApiMeta = {
-//   openapi: {
-//     method: 'POST',
-//     path: '/organisation/member/create',
-//     summary: 'Invite organisation members',
-//     description: 'Invite a users to be part of your organisation',
-//     tags: ['Organisation'],
-//   },
-// };
+export const createOrganisationMemberInvitesMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/organisation/member/invite/create-many',
+    summary: 'Invite members',
+    description:
+      'Invite people by email. Each of them gets an email with a link. Needs a token with organisation access.',
+    tags: ['Organisation Member'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
 
 export const ZCreateOrganisationMemberInvitesRequestSchema = z.object({
   organisationId: z.string().describe('The organisation to invite the user to'),
@@ -36,7 +43,7 @@ export const ZCreateOrganisationMemberInvitesRequestSchema = z.object({
     ),
 });
 
-export const ZCreateOrganisationMemberInvitesResponseSchema = z.void();
+export const ZCreateOrganisationMemberInvitesResponseSchema = ZSuccessResponseSchema;
 
 export type TCreateOrganisationMemberInvitesRequestSchema = z.infer<
   typeof ZCreateOrganisationMemberInvitesRequestSchema

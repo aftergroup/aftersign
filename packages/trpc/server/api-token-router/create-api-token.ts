@@ -4,13 +4,18 @@ import { fireAndForget } from '@documenso/lib/universal/fire-and-forget';
 import { prisma } from '@documenso/prisma';
 
 import { authenticatedProcedure } from '../trpc';
-import { ZCreateApiTokenRequestSchema, ZCreateApiTokenResponseSchema } from './create-api-token.types';
+import {
+  createApiTokenMeta,
+  ZCreateApiTokenRequestSchema,
+  ZCreateApiTokenResponseSchema,
+} from './create-api-token.types';
 
 export const createApiTokenRoute = authenticatedProcedure
+  .meta(createApiTokenMeta)
   .input(ZCreateApiTokenRequestSchema)
   .output(ZCreateApiTokenResponseSchema)
   .mutation(async ({ input, ctx }) => {
-    const { tokenName, teamId, expirationDate } = input;
+    const { tokenName, teamId, expirationDate, scope } = input;
 
     ctx.logger.info({
       input: {
@@ -23,6 +28,8 @@ export const createApiTokenRoute = authenticatedProcedure
       teamId,
       tokenName,
       expiresIn: expirationDate,
+      scope,
+      createdBy: ctx.apiToken ?? undefined,
     });
 
     fireAndForget(async () => {

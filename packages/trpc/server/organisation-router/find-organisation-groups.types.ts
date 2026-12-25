@@ -2,22 +2,29 @@ import { ZFindResultResponse, ZFindSearchParamsSchema } from '@documenso/lib/typ
 import { OrganisationGroupSchema } from '@documenso/prisma/generated/zod/modelSchema/OrganisationGroupSchema';
 import { OrganisationGroupType, OrganisationMemberRole, TeamMemberRole } from '@prisma/client';
 import { z } from 'zod';
+import { zQueryArray } from '../../utils/zod-query';
+import type { TrpcRouteMeta } from '../trpc';
 
-// export const getOrganisationGroupsMeta: TrpcOpenApiMeta = {
-//   openapi: {
-//     method: 'GET',
-//     path: '/organisation/{teamId}/groups',
-//     summary: 'Get organisation groups',
-//     description: 'Get all groups for a organisation',
-//     tags: ['Organisation'],
-//   },
-// };
+export const findOrganisationGroupsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/organisation/{organisationId}/group',
+    summary: 'Find organisation groups',
+    description:
+      'Search the groups of the organisation, with their members and teams. Needs a token with organisation access.',
+    tags: ['Organisation Group'],
+  },
+  tokenAccess: {
+    scope: 'ORGANISATION',
+    target: 'input',
+  },
+};
 
 export const ZFindOrganisationGroupsRequestSchema = ZFindSearchParamsSchema.extend({
   organisationId: z.string(),
   organisationGroupId: z.string().optional(),
-  organisationRoles: z.nativeEnum(OrganisationMemberRole).array().optional(),
-  types: z.nativeEnum(OrganisationGroupType).array().optional(),
+  organisationRoles: zQueryArray(z.nativeEnum(OrganisationMemberRole)),
+  types: zQueryArray(z.nativeEnum(OrganisationGroupType)),
   /**
    * Exclude organisation groups that are already attached to the given team.
    * Useful for "add groups to team" pickers so that groups already on the

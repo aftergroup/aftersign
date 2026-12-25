@@ -6,6 +6,23 @@ import { zfd } from 'zod-form-data';
 
 import { zfdFile, zodFormData } from '../../utils/zod-form-data';
 import { ZDocumentTitleSchema } from '../document-router/schema';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const replaceEnvelopeItemPdfMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/envelope/item/replace-pdf',
+    contentTypes: ['multipart/form-data'],
+    summary: 'Replace envelope item PDF',
+    description:
+      'Replace the PDF of an envelope item before the envelope is sent. Fields on pages the new PDF does not have are removed.',
+    tags: ['Envelope Item'],
+  },
+  tokenAccess: {
+    scope: 'DOCUMENTS',
+    target: 'token',
+  },
+};
 
 export const ZReplaceEnvelopeItemPdfPayloadSchema = z.object({
   envelopeId: z.string(),

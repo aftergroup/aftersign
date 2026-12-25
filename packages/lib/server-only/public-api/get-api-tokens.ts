@@ -20,6 +20,7 @@ export const getApiTokens = async ({ userId, teamId }: GetApiTokensOptions) => {
     select: {
       id: true,
       name: true,
+      scope: true,
       createdAt: true,
       expires: true,
       lastUsedAt: true,

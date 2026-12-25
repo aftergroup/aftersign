@@ -6,9 +6,14 @@ import { prisma } from '@documenso/prisma';
 import { Prisma } from '@prisma/client';
 
 import { adminProcedure } from '../../trpc';
-import { ZFindEmailTransportsRequestSchema, ZFindEmailTransportsResponseSchema } from './find-email-transports.types';
+import {
+  findEmailTransportsMeta,
+  ZFindEmailTransportsRequestSchema,
+  ZFindEmailTransportsResponseSchema,
+} from './find-email-transports.types';
 
 export const findEmailTransportsRoute = adminProcedure
+  .meta(findEmailTransportsMeta)
   .input(ZFindEmailTransportsRequestSchema)
   .output(ZFindEmailTransportsResponseSchema)
   .query(async ({ input }) => {

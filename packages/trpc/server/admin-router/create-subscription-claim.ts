@@ -2,11 +2,13 @@ import { prisma } from '@documenso/prisma';
 
 import { adminProcedure } from '../trpc';
 import {
+  createSubscriptionClaimMeta,
   ZCreateSubscriptionClaimRequestSchema,
   ZCreateSubscriptionClaimResponseSchema,
 } from './create-subscription-claim.types';
 
 export const createSubscriptionClaimRoute = adminProcedure
+  .meta(createSubscriptionClaimMeta)
   .input(ZCreateSubscriptionClaimRequestSchema)
   .output(ZCreateSubscriptionClaimResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -32,7 +34,7 @@ export const createSubscriptionClaimRoute = adminProcedure
       input,
     });
 
-    await prisma.subscriptionClaim.create({
+    const claim = await prisma.subscriptionClaim.create({
       data: {
         name,
         teamCount,
@@ -51,4 +53,8 @@ export const createSubscriptionClaimRoute = adminProcedure
         emailTransportId,
       },
     });
+
+    return {
+      id: claim.id,
+    };
   });

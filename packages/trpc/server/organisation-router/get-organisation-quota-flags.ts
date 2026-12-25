@@ -5,11 +5,13 @@ import { buildOrganisationWhereQuery } from '@documenso/lib/utils/organisations'
 import { prisma } from '@documenso/prisma';
 import { authenticatedProcedure } from '../trpc';
 import {
+  getOrganisationQuotaFlagsMeta,
   ZGetOrganisationQuotaFlagsRequestSchema,
   ZGetOrganisationQuotaFlagsResponseSchema,
 } from './get-organisation-quota-flags.types';
 
 export const getOrganisationQuotaFlagsRoute = authenticatedProcedure
+  .meta(getOrganisationQuotaFlagsMeta)
   .input(ZGetOrganisationQuotaFlagsRequestSchema)
   .output(ZGetOrganisationQuotaFlagsResponseSchema)
   .query(async ({ input, ctx }) => {

@@ -1,0 +1,167 @@
+---
+title: Management API
+description: Manage teams, organisations, webhooks, tokens and the whole instance with API V2.
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+API V2 covers everything a person can manage in Aftersign, not only documents. What a token may do depends on its access level.
+
+The full list of endpoints, with every field, is in the OpenAPI document of your instance at `/api/v2/openapi.json`.
+
+## Access Levels
+
+You choose the level when you create a token under **Team settings > API Tokens**. Each level includes the ones before it.
+
+| Level          | Value          | What it opens                                                            | Who can create it                  |
+| -------------- | -------------- | ------------------------------------------------------------------------ | ---------------------------------- |
+| Documents      | `DOCUMENTS`    | Documents, templates and folders of the team                             | Team admins and managers           |
+| Team           | `TEAM`         | The team itself: members, groups, settings, webhooks, tokens, statistics | Team admins and managers           |
+| Organisation   | `ORGANISATION` | The organisation and all of its teams                                    | Organisation admins and managers   |
+| Admin          | `ADMIN`        | The whole instance: users, organisations, plans, rules, mail servers     | Instance admins                    |
+
+Tokens created before access levels existed have `DOCUMENTS` access, which is what they could already do.
+
+A token also stays where it was created. A team token cannot reach another team, and an organisation token cannot reach another organisation, even if its user belongs to both. A token never does more than its user may do, so removing the person's role takes the access away.
+
+To see what a token can reach, call `GET /token/current`:
+
+```bash
+curl https://sign.example.com/api/v2/token/current \
+  -H "Authorization: api_xxxxxxxxxxxxxxxx"
+```
+
+```json
+{
+  "id": 12,
+  "name": "CRM",
+  "scope": "ORGANISATION",
+  "createdAt": "2026-12-25T08:00:00.000Z",
+  "expires": null,
+  "team": { "id": 3, "name": "Sales", "url": "sales" },
+  "organisation": { "id": "org_abc", "name": "Example", "url": "example" },
+  "user": { "id": 4, "name": "Jane", "email": "jane@example.com" }
+}
+```
+
+<Callout type="info">
+  The Zapier connection of API V1 (`/api/v1/zapier/subscribe`) still lets a token with Documents access
+  add and remove webhooks of its team, as before.
+</Callout>
+
+## Conventions
+
+- Reading is `GET` on the thing: `/team/{teamId}/member`.
+- Changing is `POST` with the action last: `/team/member/update`.
+- Lists take `query`, `page` and `perPage`, and answer with `data`, `count`, `currentPage`, `perPage` and `totalPages`.
+- A list in a query is repeated: `?events=DOCUMENT_SENT&events=DOCUMENT_COMPLETED`.
+
+<Callout type="warn">
+  Send every required true or false field. One that is left out counts as `false`. For example, a webhook
+  created without `enabled` is switched off.
+</Callout>
+
+## Endpoints
+
+### Team Access
+
+| Area         | Paths                                                                                     |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| Team         | `/team/{teamReference}`, `/team/update`, `/team/settings/*`                               |
+| Members      | `/team/{teamId}/member`, `/team/member/*`                                                 |
+| Groups       | `/team/{teamId}/group`, `/team/group/*`                                                   |
+| Team email   | `/team/email/*`                                                                           |
+| Statistics   | `/team/{teamId}/analytics/*`                                                              |
+| Webhooks     | `/webhook`, `/webhook/*`, `/webhook/{webhookId}/call`                                     |
+| API tokens   | `/token`, `/token/create`, `/token/delete`                                                |
+| External 2FA | `/external-2fa-endpoint`, `/external-2fa-endpoint/*`                                      |
+| Picture      | `/avatar/update`                                                                          |
+
+### Organisation Access
+
+| Area         | Paths                                                                                     |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| Organisation | `/organisation/{organisationReference}`, `/organisation/update`, `/organisation/delete`   |
+| Settings     | `/organisation/settings/*`                                                                |
+| Teams        | `/organisation/{organisationId}/team`, `/team/create`, `/team/delete`                     |
+| Members      | `/organisation/{organisationId}/member`, `/organisation/member/*`                         |
+| Invitations  | `/organisation/{organisationId}/member/invite`, `/organisation/member/invite/*`           |
+| Groups       | `/organisation/{organisationId}/group`, `/organisation/group/*`                           |
+| Statistics   | `/organisation/{organisationId}/analytics/*`, `/organisation/{organisationId}/quota`      |
+
+### Admin Access
+
+| Area          | Paths                                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| Users         | `/admin/user`, `/admin/user/*`                                                           |
+| Organisations | `/admin/organisation`, `/admin/organisation/*`, `/admin/organisation-stats`              |
+| Plans         | `/admin/plan`, `/admin/plan/*`                                                           |
+| Documents     | `/admin/document`, `/admin/document/*`, `/admin/recipient/*`                             |
+| Rules         | `/admin/rule`, `/admin/rule/*`, `/admin/rule-match`                                      |
+| Tags          | `/admin/tag`, `/admin/tag/*`                                                             |
+| Mail servers  | `/admin/email-transport`, `/admin/email-transport/*`                                     |
+| Site          | `/admin/site-setting`, `/admin/site-setting/*`                                           |
+
+## Examples
+
+### Set Up a Customer
+
+This needs a token with admin access.
+
+```bash
+# 1. Create the user. The answer has their userId.
+curl -X POST https://sign.example.com/api/v2/admin/user/create \
+  -H "Authorization: api_xxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{ "email": "jane@example.com", "name": "Jane" }'
+
+# 2. Create their organisation.
+curl -X POST https://sign.example.com/api/v2/admin/organisation/create \
+  -H "Authorization: api_xxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{ "ownerUserId": 42, "data": { "name": "Example Ltd" } }'
+```
+
+### Create a Team
+
+This needs a token with organisation access.
+
+```bash
+curl -X POST https://sign.example.com/api/v2/team/create \
+  -H "Authorization: api_xxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{ "organisationId": "org_abc", "teamName": "Sales", "teamUrl": "sales", "inheritMembers": true }'
+```
+
+### Replace a Token
+
+A token with team access can create its own successor, but never one with wider access or a later expiry date. The new token is shown once.
+
+```bash
+curl -X POST https://sign.example.com/api/v2/token/create \
+  -H "Authorization: api_xxxxxxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{ "teamId": 3, "tokenName": "CRM 2027", "expirationDate": "ONE_YEAR", "scope": "TEAM" }'
+```
+
+`expirationDate` is `ONE_WEEK`, `ONE_MONTH`, `THREE_MONTHS`, `SIX_MONTHS`, `ONE_YEAR`, or `null` for never.
+
+## Errors
+
+| Status | Meaning                                                                          |
+| ------ | -------------------------------------------------------------------------------- |
+| `400`  | A field is missing or wrong                                                      |
+| `401`  | The token is wrong or expired, or its user may not do this                       |
+| `403`  | The endpoint needs a wider access level. The message names it                    |
+| `404`  | It does not exist, or it is outside what the token can reach                     |
+| `429`  | Too many requests. See [Rate Limits](/docs/developers/api/rate-limits)           |
+
+## What Is Not Covered
+
+These stay in the app:
+
+- Payments, invoices and the licence key
+- Sending domains, organisation sender addresses and the single sign-on portal, which need an enterprise licence
+- Signing in, passwords, passkeys and two-factor settings of a person
+- A person's own profile and inbox
+- Creating an organisation with an organisation token. Use `/admin/organisation/create`

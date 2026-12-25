@@ -2,10 +2,16 @@ import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { prisma } from '@documenso/prisma';
 import { OrganisationGroupType } from '@prisma/client';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
-import { ZDeleteAdminTeamMemberRequestSchema, ZDeleteAdminTeamMemberResponseSchema } from './delete-team-member.types';
+import {
+  deleteAdminTeamMemberMeta,
+  ZDeleteAdminTeamMemberRequestSchema,
+  ZDeleteAdminTeamMemberResponseSchema,
+} from './delete-team-member.types';
 
 export const deleteAdminTeamMemberRoute = adminProcedure
+  .meta(deleteAdminTeamMemberMeta)
   .input(ZDeleteAdminTeamMemberRequestSchema)
   .output(ZDeleteAdminTeamMemberResponseSchema)
   .mutation(async ({ ctx, input }) => {
@@ -98,4 +104,6 @@ export const deleteAdminTeamMemberRoute = adminProcedure
         },
       });
     });
+
+    return ZGenericSuccessResponse;
   });

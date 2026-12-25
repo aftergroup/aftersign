@@ -6,12 +6,14 @@ import { match } from 'ts-pattern';
 
 import { adminProcedure } from '../../trpc';
 import {
+  findAdminRuleMatchesMeta,
   type TAdminRuleMatchPeriod,
   ZFindAdminRuleMatchesRequestSchema,
   ZFindAdminRuleMatchesResponseSchema,
 } from './find-admin-rule-matches.types';
 
 export const findAdminRuleMatchesRoute = adminProcedure
+  .meta(findAdminRuleMatchesMeta)
   .input(ZFindAdminRuleMatchesRequestSchema)
   .output(ZFindAdminRuleMatchesResponseSchema)
   .query(async ({ input }) => {

@@ -9,14 +9,16 @@ import {
 import { prisma } from '@documenso/prisma';
 import { OrganisationGroupType } from '@prisma/client';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
 import {
+  updateOrganisationMemberMeta,
   ZUpdateOrganisationMemberRequestSchema,
   ZUpdateOrganisationMemberResponseSchema,
 } from './update-organisation-members.types';
 
 export const updateOrganisationMemberRoute = authenticatedProcedure
-  //   .meta(updateOrganisationMemberMeta)
+  .meta(updateOrganisationMemberMeta)
   .input(ZUpdateOrganisationMemberRequestSchema)
   .output(ZUpdateOrganisationMemberResponseSchema)
   .mutation(async ({ ctx, input }) => {
@@ -155,4 +157,6 @@ export const updateOrganisationMemberRoute = authenticatedProcedure
         },
       });
     });
+
+    return ZGenericSuccessResponse;
   });

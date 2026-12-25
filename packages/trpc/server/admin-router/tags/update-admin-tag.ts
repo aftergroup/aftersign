@@ -3,9 +3,14 @@ import { prisma } from '@documenso/prisma';
 import { Prisma } from '@prisma/client';
 
 import { adminProcedure } from '../../trpc';
-import { ZUpdateAdminTagRequestSchema, ZUpdateAdminTagResponseSchema } from './update-admin-tag.types';
+import {
+  updateAdminTagMeta,
+  ZUpdateAdminTagRequestSchema,
+  ZUpdateAdminTagResponseSchema,
+} from './update-admin-tag.types';
 
 export const updateAdminTagRoute = adminProcedure
+  .meta(updateAdminTagMeta)
   .input(ZUpdateAdminTagRequestSchema)
   .output(ZUpdateAdminTagResponseSchema)
   .mutation(async ({ input, ctx }) => {

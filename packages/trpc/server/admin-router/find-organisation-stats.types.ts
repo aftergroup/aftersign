@@ -1,5 +1,20 @@
 import { ZFindResultResponse, ZFindSearchParamsSchema } from '@documenso/lib/types/search-params';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const findOrganisationStatsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/organisation-stats',
+    summary: 'Find organisation usage',
+    description: 'Documents, emails and API calls per organisation and month. Needs a token with admin access.',
+    tags: ['Admin: Organisations'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZFindOrganisationStatsRequestSchema = ZFindSearchParamsSchema.extend({
   period: z

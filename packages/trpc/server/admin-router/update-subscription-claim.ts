@@ -3,13 +3,16 @@ import { jobsClient } from '@documenso/lib/jobs/client';
 import type { TClaimFlags } from '@documenso/lib/types/subscription';
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
 import {
+  updateSubscriptionClaimMeta,
   ZUpdateSubscriptionClaimRequestSchema,
   ZUpdateSubscriptionClaimResponseSchema,
 } from './update-subscription-claim.types';
 
 export const updateSubscriptionClaimRoute = adminProcedure
+  .meta(updateSubscriptionClaimMeta)
   .input(ZUpdateSubscriptionClaimRequestSchema)
   .output(ZUpdateSubscriptionClaimResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -52,6 +55,8 @@ export const updateSubscriptionClaimRoute = adminProcedure
         },
       });
     }
+
+    return ZGenericSuccessResponse;
   });
 
 function getNewTruthyFlags(a: Partial<TClaimFlags>, b: Partial<TClaimFlags>) {

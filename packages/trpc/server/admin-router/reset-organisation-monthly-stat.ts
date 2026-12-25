@@ -3,13 +3,16 @@ import { prisma } from '@documenso/prisma';
 import type { Prisma } from '@prisma/client';
 import { match } from 'ts-pattern';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
 import {
+  resetOrganisationMonthlyStatMeta,
   ZResetOrganisationMonthlyStatRequestSchema,
   ZResetOrganisationMonthlyStatResponseSchema,
 } from './reset-organisation-monthly-stat.types';
 
 export const resetOrganisationMonthlyStatRoute = adminProcedure
+  .meta(resetOrganisationMonthlyStatMeta)
   .input(ZResetOrganisationMonthlyStatRequestSchema)
   .output(ZResetOrganisationMonthlyStatResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -29,4 +32,6 @@ export const resetOrganisationMonthlyStatRoute = adminProcedure
       where: { organisationId_period: { organisationId, period } },
       data,
     });
+
+    return ZGenericSuccessResponse;
   });

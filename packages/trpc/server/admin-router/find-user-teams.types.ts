@@ -3,6 +3,21 @@ import { TeamMemberRoleSchema } from '@documenso/prisma/generated/zod/inputTypeS
 import OrganisationSchema from '@documenso/prisma/generated/zod/modelSchema/OrganisationSchema';
 import TeamSchema from '@documenso/prisma/generated/zod/modelSchema/TeamSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const findUserTeamsMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/user/{userId}/team',
+    summary: 'Find teams of a user',
+    description: 'Needs a token with admin access.',
+    tags: ['Admin: Users'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZFindUserTeamsRequestSchema = ZFindSearchParamsSchema.extend({
   userId: z.number(),

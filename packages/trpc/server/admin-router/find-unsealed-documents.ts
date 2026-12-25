@@ -2,11 +2,13 @@ import { adminFindUnsealedDocuments } from '@documenso/lib/server-only/admin/adm
 
 import { adminProcedure } from '../trpc';
 import {
+  findUnsealedDocumentsMeta,
   ZFindUnsealedDocumentsRequestSchema,
   ZFindUnsealedDocumentsResponseSchema,
 } from './find-unsealed-documents.types';
 
 export const findUnsealedDocumentsRoute = adminProcedure
+  .meta(findUnsealedDocumentsMeta)
   .input(ZFindUnsealedDocumentsRequestSchema)
   .output(ZFindUnsealedDocumentsResponseSchema)
   .query(async ({ input }) => {

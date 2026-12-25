@@ -4,14 +4,16 @@ import { getMemberOrganisationRole } from '@documenso/lib/server-only/team/get-m
 import { buildOrganisationWhereQuery, isOrganisationRoleWithinUserHierarchy } from '@documenso/lib/utils/organisations';
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { authenticatedProcedure } from '../trpc';
 import {
+  deleteOrganisationMemberInvitesMeta,
   ZDeleteOrganisationMemberInvitesRequestSchema,
   ZDeleteOrganisationMemberInvitesResponseSchema,
 } from './delete-organisation-member-invites.types';
 
 export const deleteOrganisationMemberInvitesRoute = authenticatedProcedure
-  //   .meta(deleteOrganisationMemberInvitesMeta)
+  .meta(deleteOrganisationMemberInvitesMeta)
   .input(ZDeleteOrganisationMemberInvitesRequestSchema)
   .output(ZDeleteOrganisationMemberInvitesResponseSchema)
   .mutation(async ({ ctx, input }) => {
@@ -76,4 +78,6 @@ export const deleteOrganisationMemberInvitesRoute = authenticatedProcedure
         organisationId,
       },
     });
+
+    return ZGenericSuccessResponse;
   });

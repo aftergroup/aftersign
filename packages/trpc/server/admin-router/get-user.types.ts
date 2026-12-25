@@ -1,5 +1,20 @@
 import UserSchema from '@documenso/prisma/generated/zod/modelSchema/UserSchema';
 import { z } from 'zod';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const getUserMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'GET',
+    path: '/admin/user/{id}',
+    summary: 'Get user',
+    description: 'Needs a token with admin access.',
+    tags: ['Admin: Users'],
+  },
+  tokenAccess: {
+    scope: 'ADMIN',
+    target: 'input',
+  },
+};
 
 export const ZGetUserRequestSchema = z.object({
   id: z.number().min(1),

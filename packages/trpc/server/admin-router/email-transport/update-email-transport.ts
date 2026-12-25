@@ -7,13 +7,16 @@ import {
 } from '@documenso/lib/server-only/email/email-transport-config';
 import { prisma } from '@documenso/prisma';
 
+import { ZGenericSuccessResponse } from '../../schema';
 import { adminProcedure } from '../../trpc';
 import {
+  updateEmailTransportMeta,
   ZUpdateEmailTransportRequestSchema,
   ZUpdateEmailTransportResponseSchema,
 } from './update-email-transport.types';
 
 export const updateEmailTransportRoute = adminProcedure
+  .meta(updateEmailTransportMeta)
   .input(ZUpdateEmailTransportRequestSchema)
   .output(ZUpdateEmailTransportResponseSchema)
   .mutation(async ({ input }) => {
@@ -54,4 +57,6 @@ export const updateEmailTransportRoute = adminProcedure
         config: encryptEmailTransportConfig(config),
       },
     });
+
+    return ZGenericSuccessResponse;
   });

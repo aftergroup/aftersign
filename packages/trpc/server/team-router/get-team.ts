@@ -1,10 +1,11 @@
 import { getTeam } from '@documenso/lib/server-only/team/get-team';
 
+import { parseTeamReference } from '../../utils/parse-team-reference';
 import { authenticatedProcedure } from '../trpc';
-import { ZGetTeamRequestSchema, ZGetTeamResponseSchema } from './get-team.types';
+import { getTeamMeta, ZGetTeamRequestSchema, ZGetTeamResponseSchema } from './get-team.types';
 
 export const getTeamRoute = authenticatedProcedure
-  //   .meta(getTeamMeta)
+  .meta(getTeamMeta)
   .input(ZGetTeamRequestSchema)
   .output(ZGetTeamResponseSchema)
   .query(async ({ input, ctx }) => {
@@ -17,7 +18,7 @@ export const getTeamRoute = authenticatedProcedure
     });
 
     return await getTeam({
-      teamReference,
+      teamReference: ctx.apiToken ? parseTeamReference(teamReference) : teamReference,
       userId: ctx.user.id,
     });
   });

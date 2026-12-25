@@ -1,9 +1,14 @@
 import { duplicateEnvelope } from '@documenso/lib/server-only/envelope/duplicate-envelope';
 
 import { authenticatedProcedure } from '../trpc';
-import { ZSaveAsTemplateRequestSchema, ZSaveAsTemplateResponseSchema } from './save-as-template.types';
+import {
+  saveAsTemplateMeta,
+  ZSaveAsTemplateRequestSchema,
+  ZSaveAsTemplateResponseSchema,
+} from './save-as-template.types';
 
 export const saveAsTemplateRoute = authenticatedProcedure
+  .meta(saveAsTemplateMeta)
   .input(ZSaveAsTemplateRequestSchema)
   .output(ZSaveAsTemplateResponseSchema)
   .mutation(async ({ input, ctx }) => {

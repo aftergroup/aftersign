@@ -6,11 +6,13 @@ import type { z } from 'zod';
 
 import { adminProcedure } from '../trpc';
 import {
+  findSubscriptionClaimsMeta,
   ZFindSubscriptionClaimsRequestSchema,
   ZFindSubscriptionClaimsResponseSchema,
 } from './find-subscription-claims.types';
 
 export const findSubscriptionClaimsRoute = adminProcedure
+  .meta(findSubscriptionClaimsMeta)
   .input(ZFindSubscriptionClaimsRequestSchema)
   .output(ZFindSubscriptionClaimsResponseSchema)
   .query(async ({ input }) => {

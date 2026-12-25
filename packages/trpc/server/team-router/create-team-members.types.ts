@@ -1,5 +1,21 @@
 import { TeamMemberRole } from '@documenso/prisma/generated/types';
 import { z } from 'zod';
+import { ZSuccessResponseSchema } from '../schema';
+import type { TrpcRouteMeta } from '../trpc';
+
+export const createTeamMembersMeta: TrpcRouteMeta = {
+  openapi: {
+    method: 'POST',
+    path: '/team/member/create-many',
+    summary: 'Add team members',
+    description: 'Add organisation members to the team. Needs a token with team access.',
+    tags: ['Team Member'],
+  },
+  tokenAccess: {
+    scope: 'TEAM',
+    target: 'input',
+  },
+};
 
 export const ZCreateTeamMembersRequestSchema = z.object({
   teamId: z.number(),
@@ -29,6 +45,6 @@ export const ZCreateTeamMembersRequestSchema = z.object({
     }),
 });
 
-export const ZCreateTeamMembersResponseSchema = z.void();
+export const ZCreateTeamMembersResponseSchema = ZSuccessResponseSchema;
 
 export type TCreateTeamMembersRequestSchema = z.infer<typeof ZCreateTeamMembersRequestSchema>;

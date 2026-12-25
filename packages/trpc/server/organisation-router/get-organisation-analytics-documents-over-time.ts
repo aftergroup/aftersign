@@ -2,11 +2,13 @@ import { getOrganisationAnalyticsDocumentsOverTime } from '@documenso/lib/server
 
 import { authenticatedProcedure } from '../trpc';
 import {
+  getOrganisationAnalyticsDocumentsOverTimeMeta,
   ZGetOrganisationAnalyticsDocumentsOverTimeRequestSchema,
   ZGetOrganisationAnalyticsDocumentsOverTimeResponseSchema,
 } from './get-organisation-analytics.types';
 
 export const getOrganisationAnalyticsDocumentsOverTimeRoute = authenticatedProcedure
+  .meta(getOrganisationAnalyticsDocumentsOverTimeMeta)
   .input(ZGetOrganisationAnalyticsDocumentsOverTimeRequestSchema)
   .output(ZGetOrganisationAnalyticsDocumentsOverTimeResponseSchema)
   .query(async ({ input, ctx }) => {

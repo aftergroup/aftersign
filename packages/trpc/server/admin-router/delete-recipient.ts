@@ -1,9 +1,15 @@
 import { adminDeleteRecipient } from '@documenso/lib/server-only/admin/admin-delete-recipient';
 
+import { ZGenericSuccessResponse } from '../schema';
 import { adminProcedure } from '../trpc';
-import { ZDeleteRecipientRequestSchema, ZDeleteRecipientResponseSchema } from './delete-recipient.types';
+import {
+  deleteRecipientMeta,
+  ZDeleteRecipientRequestSchema,
+  ZDeleteRecipientResponseSchema,
+} from './delete-recipient.types';
 
 export const deleteRecipientRoute = adminProcedure
+  .meta(deleteRecipientMeta)
   .input(ZDeleteRecipientRequestSchema)
   .output(ZDeleteRecipientResponseSchema)
   .mutation(async ({ input, ctx }) => {
@@ -16,4 +22,6 @@ export const deleteRecipientRoute = adminProcedure
       reason,
       requestMetadata: ctx.metadata,
     });
+
+    return ZGenericSuccessResponse;
   });

@@ -10,6 +10,7 @@ import { authenticatedProcedure, router } from '../trpc';
 import {
   ZFindUserSecurityAuditLogsSchema,
   ZSetProfileImageMutationSchema,
+  ZSetProfileImageResponseSchema,
   ZSubmitSupportTicketMutationSchema,
   ZUpdateProfileMutationSchema,
 } from './schema';
@@ -47,41 +48,62 @@ export const profileRouter = router({
     });
   }),
 
-  setProfileImage: authenticatedProcedure.input(ZSetProfileImageMutationSchema).mutation(async ({ input, ctx }) => {
-    const { bytes, teamId, organisationId } = input;
-
-    ctx.logger.info({
-      input: {
-        teamId,
-        organisationId,
+  setProfileImage: authenticatedProcedure
+    .meta({
+      openapi: {
+        method: 'POST',
+        path: '/avatar/update',
+        summary: 'Update avatar',
+        description:
+          'Set the picture of a team or an organisation. `bytes` is a base64 image, and `null` removes the picture. Send `null` for the one of `teamId` and `organisationId` that you do not mean. The picture of an organisation needs a token with organisation access. Needs a token with team access.',
+        tags: ['Team'],
       },
-    });
+      tokenAccess: {
+        scope: 'TEAM',
+        target: 'input',
+      },
+    })
+    .input(ZSetProfileImageMutationSchema)
+    .output(ZSetProfileImageResponseSchema)
+    .mutation(async ({ input, ctx }) => {
+      const { bytes, teamId, organisationId } = input;
 
-    let target: SetAvatarImageOptions['target'] = {
-      type: 'user',
-    };
+      ctx.logger.info({
+        input: {
+          teamId,
+          organisationId,
+        },
+      });
 
-    if (teamId) {
-      target = {
-        type: 'team',
-        teamId,
+      let target: SetAvatarImageOptions['target'] = {
+        type: 'user',
       };
-    }
 
-    if (organisationId) {
-      target = {
-        type: 'organisation',
-        organisationId,
+      if (teamId) {
+        target = {
+          type: 'team',
+          teamId,
+        };
+      }
+
+      if (organisationId) {
+        target = {
+          type: 'organisation',
+          organisationId,
+        };
+      }
+
+      const avatarImageId = await setAvatarImage({
+        userId: ctx.user.id,
+        target,
+        bytes,
+        requestMetadata: ctx.metadata,
+      });
+
+      return {
+        avatarImageId,
       };
-    }
-
-    return await setAvatarImage({
-      userId: ctx.user.id,
-      target,
-      bytes,
-      requestMetadata: ctx.metadata,
-    });
-  }),
+    }),
 
   submitSupportTicket: authenticatedProcedure
     .input(ZSubmitSupportTicketMutationSchema)
