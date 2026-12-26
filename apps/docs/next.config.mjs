@@ -262,32 +262,32 @@ const config = {
       },
       {
         source: '/developers/embedding/react',
-        destination: '/docs/developers/embedding/sdks/react',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
       {
         source: '/developers/embedding/vue',
-        destination: '/docs/developers/embedding/sdks/vue',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
       {
         source: '/developers/embedding/svelte',
-        destination: '/docs/developers/embedding/sdks/svelte',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
       {
         source: '/developers/embedding/solid',
-        destination: '/docs/developers/embedding/sdks/solid',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
       {
         source: '/developers/embedding/preact',
-        destination: '/docs/developers/embedding/sdks/preact',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
       {
         source: '/developers/embedding/angular',
-        destination: '/docs/developers/embedding/sdks/angular',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
       {
@@ -297,27 +297,27 @@ const config = {
       },
       {
         source: '/developers/embedding/authoring',
-        destination: '/docs/developers/embedding/editor',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
       {
         source: '/developers/embedding/authoring/:path*',
-        destination: '/docs/developers/embedding/editor/:path*',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
       {
         source: '/developers/embedded-authoring',
-        destination: '/docs/developers/embedding/editor',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
       {
         source: '/docs/developers/embedding/authoring',
-        destination: '/docs/developers/embedding/editor',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
       {
         source: '/docs/developers/embedding/authoring/:path*',
-        destination: '/docs/developers/embedding/editor/:path*',
+        destination: '/docs/developers/embedding',
         permanent: true,
       },
 

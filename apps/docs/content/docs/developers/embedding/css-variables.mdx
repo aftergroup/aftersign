@@ -13,19 +13,20 @@ import { Callout } from 'fumadocs-ui/components/callout';
 
 ## CSS Variables
 
-Use the `cssVars` prop on any embed component to override default colors, spacing, and more.
+Pass `cssVars` in the options of the [iframe](/docs/developers/embedding/iframe) to override default colors, spacing, and more.
 
-```jsx
-<EmbedDirectTemplate
-  token="your-token"
-  cssVars={{
+```ts
+const options = {
+  cssVars: {
     background: '#ffffff',
     foreground: '#000000',
     primary: '#0000ff',
     primaryForeground: '#ffffff',
     radius: '0.5rem',
-  }}
-/>
+  },
+};
+
+const src = `https://app.documenso.com/embed/direct/${token}#${btoa(encodeURIComponent(JSON.stringify(options)))}`;
 ```
 
 ### Colors
@@ -67,24 +68,6 @@ Use the `cssVars` prop on any embed component to override default colors, spacin
 | -------- | ---------------------------------- |
 | `radius` | Border radius size (e.g. `0.5rem`) |
 
-### Framework Usage
-
-Pass `cssVars` to any embed component. The syntax varies by framework:
-
-```jsx
-// React / Preact
-<EmbedDirectTemplate token={token} cssVars={cssVars} />
-
-// Vue
-<EmbedDirectTemplate :token="token" :cssVars="cssVars" />
-
-// Svelte
-<EmbedDirectTemplate {token} cssVars={cssVars} />
-
-// Solid
-<EmbedDirectTemplate token={token} cssVars={cssVars} />
-```
-
 ### Color Formats
 
 Colors can be specified in any valid CSS format:
@@ -98,18 +81,17 @@ Colors can be specified in any valid CSS format:
 
 ## Custom CSS
 
-Use the `css` prop to inject a CSS string for more targeted control:
+Use the `css` option to inject a CSS string for more targeted control:
 
-```jsx
-<EmbedDirectTemplate
-  token="your-token"
-  css={`
-    .documenso-embed {
+```ts
+const options = {
+  css: `
+    .embed--DocumentWidget {
       border-radius: 8px;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
-  `}
-/>
+  `,
+};
 ```
 
 ---
@@ -217,6 +199,5 @@ Fields expose data attributes for state-based styling:
 
 ## See Also
 
-- [Embedding Overview](/docs/developers/embedding) - Props reference and concepts
-- [React](/docs/developers/embedding/sdks/react) - React SDK usage
-- [Vue](/docs/developers/embedding/sdks/vue) - Vue SDK usage
+- [Embedding](/docs/developers/embedding) - Addresses, tokens and events
+- [iframe](/docs/developers/embedding/iframe) - All options

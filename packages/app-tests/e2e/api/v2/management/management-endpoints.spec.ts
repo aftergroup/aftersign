@@ -524,7 +524,7 @@ test.describe('admin endpoints', () => {
     // Paths that need something this test does not make, each covered elsewhere or reached by another service.
     const skipped = ['/admin/rule/{ruleId}', '/company/{eik}', '/organisation-template/{envelopeId}'];
 
-    const { paths } = await (await request.get(`${API_URL}/openapi.json`)).json();
+    const { paths } = await (await request.get(`${API_URL}/admin/openapi.json`)).json();
     const managementPaths = Object.keys(paths).filter(
       (path) =>
         paths[path].get &&

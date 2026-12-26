@@ -22,7 +22,7 @@ type Operation = {
 };
 
 const getOperations = async (request: APIRequestContext): Promise<Operation[]> => {
-  const response = await request.get(`${API_URL}/openapi.json`);
+  const response = await request.get(`${API_URL}/admin/openapi.json`);
   const { paths } = await response.json();
 
   return Object.entries<Record<string, unknown>>(paths).flatMap(([path, methods]) =>

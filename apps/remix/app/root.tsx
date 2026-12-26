@@ -29,8 +29,8 @@ import stylesheet from './app.css?url';
 import { GenericErrorLayout } from './components/general/generic-error-layout';
 import { UserPreferencesProvider } from './providers/user-preferences';
 import { langCookie } from './storage/lang-cookie.server';
-import { getSigningPageLanguage } from './utils/aftersign-signing-language.server';
 import { userPreferencesCookie } from './storage/user-preferences-cookie.server';
+import { getSigningPageLanguage } from './utils/aftersign-signing-language.server';
 import { appMetaTags } from './utils/meta';
 import { nonce, nonceContext } from './utils/nonce';
 import { parseUserPreferences } from './utils/user-preferences';
@@ -52,7 +52,6 @@ export const shouldRevalidate = () => false;
 
 export async function loader({ context, request }: Route.LoaderArgs) {
   const session = await getOptionalSession(request);
-
 
   const cookieHeader = request.headers.get('cookie') ?? '';
 
@@ -129,7 +128,7 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
 
   const basePath = data.basePath ?? '';
 
-  // Recipient routes (signing pages) put `documenso-branded` on <body> so the
+  // Recipient routes (signing pages) put `aftersign-branded` on <body> so the
   // <style> block from `RecipientBranding` applies to BOTH the main tree and
   // any portaled content (Radix dialogs/popovers/dropdowns mount outside the
   // route tree, attached directly to document.body).
@@ -167,7 +166,7 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
         {/* Fix: https://stackoverflow.com/questions/21147149/flash-of-unstyled-content-fouc-in-firefox-only-is-ff-slow-renderer */}
         <script nonce={nonce(cspNonce)}>0</script>
       </head>
-      <body className={isRecipientRoute ? 'documenso-branded' : undefined}>
+      <body className={isRecipientRoute ? 'aftersign-branded' : undefined}>
         {/* Global license banner currently disabled. Need to wait until after a few releases. */}
         {/* {licenseStatus === '?' && (
           <div className="bg-destructive text-destructive-foreground">

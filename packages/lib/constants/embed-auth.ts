@@ -83,17 +83,17 @@ export const getEmbedPopupAuthProviders = () => {
   };
 };
 
-export const EMBED_AUTH_POPUP_WINDOW_NAME = 'documenso-embed-auth';
+export const EMBED_AUTH_POPUP_WINDOW_NAME = 'aftersign-embed-auth';
 
 export const EMBED_AUTH_POPUP_WINDOW_FEATURES = 'popup,width=500,height=680';
 
-export const EMBED_AUTH_MESSAGE_READY = 'documenso-embed-auth:ready';
-export const EMBED_AUTH_MESSAGE_NONCE = 'documenso-embed-auth:nonce';
+export const EMBED_AUTH_MESSAGE_READY = 'aftersign-embed-auth:ready';
+export const EMBED_AUTH_MESSAGE_NONCE = 'aftersign-embed-auth:nonce';
 
 // `complete` and `failed` are accelerators only; the iframe learns the outcome
 // via redeem polling if the opener link was severed.
-export const EMBED_AUTH_MESSAGE_COMPLETE = 'documenso-embed-auth:complete';
-export const EMBED_AUTH_MESSAGE_FAILED = 'documenso-embed-auth:failed';
+export const EMBED_AUTH_MESSAGE_COMPLETE = 'aftersign-embed-auth:complete';
+export const EMBED_AUTH_MESSAGE_FAILED = 'aftersign-embed-auth:failed';
 
 export const ZEmbedAuthReadyMessageSchema = z.object({
   type: z.literal(EMBED_AUTH_MESSAGE_READY),

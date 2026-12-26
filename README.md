@@ -7,11 +7,11 @@ documents for electronic signature, with a full audit log attached to every sign
 Aftersign offers simple electronic signatures under Regulation (EU) No 910/2014 (eIDAS). All data is
 hosted in the EU.
 
-## Based on Documenso
+## Open source
 
-Aftersign is a fork of [Documenso](https://github.com/documenso/documenso) Community Edition, the open
-source document signing platform built by Documenso, Inc. and its contributors. We are grateful for their
-work. Aftersign is not affiliated with or endorsed by Documenso, Inc., and "Documenso" is their trademark.
+Aftersign is a modified version of an open source document signing platform and is licensed under the
+[AGPL-3.0](LICENSE). The copyright of the original authors is in the licence and in the history of this repository.
+They are not affiliated with Aftersign and do not endorse it. We are grateful for their work.
 
 Our changes are kept in a thin layer so upstream releases merge cleanly:
 
@@ -54,11 +54,10 @@ NEXT_PRIVATE_SIGNIN_ACCESS_URL="http://localhost:4599/access"
 
 ## Development
 
-For development setup, see the upstream
-[Documenso documentation](https://docs.documenso.com/developers/local-development).
+`npm install`, copy `.env.example` to `.env`, then `npm run prisma:migrate-deploy`, `npm run prisma:seed` and
+`npm run dev`. The app opens on `http://localhost:3000`. See [ARCHITECTURE.md](ARCHITECTURE.md) for the layout.
 
 ## License
 
-Aftersign, like Documenso Community Edition, is licensed under the
-[GNU Affero General Public License v3.0](LICENSE). The complete source code of the running service is
-available in this repository, and the app footer links here.
+Aftersign is licensed under the [GNU Affero General Public License v3.0](LICENSE). The complete source code of the
+running service is available in this repository, and the app's side menu links here.
