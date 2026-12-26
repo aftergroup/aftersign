@@ -174,7 +174,7 @@ export const EmailDomainsUpsell = () => {
                       transition={{ duration: 0.28, ease: EASE }}
                       className="truncate"
                     >
-                      {isBranded ? brandedSender.email : 'noreply@aftergroup.org'}
+                      {isBranded ? brandedSender.email : 'sign@aftergroup.org'}
                     </motion.p>
                   </AnimatePresence>
                 </div>

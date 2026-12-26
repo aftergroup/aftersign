@@ -67,7 +67,7 @@ export const createEmailDomain = async ({ domain, organisationId }: CreateEmailD
     throw new Error('Missing DOCUMENSO_ENCRYPTION_KEY');
   }
 
-  const selector = `documenso-${organisationId}`.replace(/[_.]/g, '-');
+  const selector = `aftersign-${organisationId}`.replace(/[_.]/g, '-');
   const recordName = `${selector}._domainkey.${domain}`;
 
   // Check if domain already exists

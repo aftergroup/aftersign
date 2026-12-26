@@ -13,7 +13,7 @@ import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 The following items have been deprecated and will be removed on the <strong>1st of March 2027</strong>:
 
 - <strong>API V1</strong>
-- <strong>A subset of SDK/API V2 endpoints</strong>
+- <strong>A subset of API V2 endpoints</strong>
 - <strong>Legacy documents and templates</strong>
 - <strong>EmbedCreateDocumentV1</strong>
 - <strong>EmbedCreateTemplateV1</strong>
@@ -224,10 +224,6 @@ See the [embedding guide](/docs/developers/embedding) for the envelope component
   <Accordion title="What is the difference between a document and a template now?">
     Both are envelopes, distinguished by a `type` field of `DOCUMENT` or `TEMPLATE`. They share the same
     endpoints, recipients, fields, and attachments.
-  </Accordion>
-  <Accordion title="I use an official SDK, what should I do?">
-    The function calls to the legacy endpoints will break on the 1st of March 2027. Update to the latest SDK version and switch to its envelope methods.
-    The deprecated document and template methods map to the envelope endpoints in the tables above.
   </Accordion>
   <Accordion title="I need more time or help migrating">
     Reach out to [support@documenso.com](mailto:support@documenso.com) with your use case and we will

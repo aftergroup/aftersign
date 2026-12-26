@@ -3041,10 +3041,6 @@ msgstr "URL de la marca"
 msgid "Browser"
 msgstr "Navegador"
 
-#: apps/remix/app/components/aftersign/mobile-nav.tsx
-msgid "Built on Documenso (AGPL-3.0)"
-msgstr "Basado en Aftersign (AGPL-3.0)"
-
 #: packages/lib/constants/i18n.ts
 msgid "Bulgarian"
 msgstr "Búlgaro"
@@ -13220,6 +13216,10 @@ msgstr "Ordenar por <0>Más antiguos primero</0>"
 #: apps/remix/app/components/tables/team-members-table.tsx
 msgid "Source"
 msgstr "Fuente"
+
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Source code and licence (AGPL-3.0)"
+msgstr "Código fuente y licencia (AGPL-3.0)"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Space-separated list of domains. Leave empty to allow all domains."

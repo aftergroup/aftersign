@@ -3041,10 +3041,6 @@ msgstr "品牌 URL"
 msgid "Browser"
 msgstr "浏览器"
 
-#: apps/remix/app/components/aftersign/mobile-nav.tsx
-msgid "Built on Documenso (AGPL-3.0)"
-msgstr "基于 Aftersign 构建 (AGPL-3.0)"
-
 #: packages/lib/constants/i18n.ts
 msgid "Bulgarian"
 msgstr "保加利亚语"
@@ -13220,6 +13216,10 @@ msgstr "排序方式：<0>最早优先</0>"
 #: apps/remix/app/components/tables/team-members-table.tsx
 msgid "Source"
 msgstr "来源"
+
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Source code and licence (AGPL-3.0)"
+msgstr "源代码和许可证 (AGPL-3.0)"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Space-separated list of domains. Leave empty to allow all domains."

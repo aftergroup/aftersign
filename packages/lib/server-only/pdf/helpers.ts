@@ -138,7 +138,7 @@ const extractRecipientPlaceholder = (placeholder: string): RecipientPlaceholderI
   const recipientIndex = Number(indexMatch[1]);
 
   return {
-    email: `recipient.${recipientIndex}@documenso.com`,
+    email: `recipient.${recipientIndex}@sign.aftergroup.org`,
     name: `Recipient ${recipientIndex}`,
     recipientIndex,
   };

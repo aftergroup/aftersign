@@ -3036,10 +3036,6 @@ msgstr "URL brenda"
 msgid "Browser"
 msgstr "Pregledač"
 
-#: apps/remix/app/components/aftersign/mobile-nav.tsx
-msgid "Built on Documenso (AGPL-3.0)"
-msgstr "Zasnovano na Aftersign-u (AGPL-3.0)"
-
 #: packages/lib/constants/i18n.ts
 msgid "Bulgarian"
 msgstr "Bugarski"
@@ -13215,6 +13211,10 @@ msgstr "Sortiraj: <0>Prvo najstarije</0>"
 #: apps/remix/app/components/tables/team-members-table.tsx
 msgid "Source"
 msgstr "Izvor"
+
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Source code and licence (AGPL-3.0)"
+msgstr "Izvorni kod i licenca (AGPL-3.0)"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Space-separated list of domains. Leave empty to allow all domains."

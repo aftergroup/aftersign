@@ -3036,10 +3036,6 @@ msgstr "URL επωνυμίας"
 msgid "Browser"
 msgstr "Πρόγραμμα περιήγησης"
 
-#: apps/remix/app/components/aftersign/mobile-nav.tsx
-msgid "Built on Documenso (AGPL-3.0)"
-msgstr "Βασίζεται στο Aftersign (AGPL-3.0)"
-
 #: packages/lib/constants/i18n.ts
 msgid "Bulgarian"
 msgstr "Βουλγαρικά"
@@ -13215,6 +13211,10 @@ msgstr "Ταξινόμηση: <0>Πρώτα τα παλαιότερα</0>"
 #: apps/remix/app/components/tables/team-members-table.tsx
 msgid "Source"
 msgstr "Πηγή"
+
+#: apps/remix/app/components/aftersign/mobile-nav.tsx
+msgid "Source code and licence (AGPL-3.0)"
+msgstr "Πηγαίος κώδικας και άδεια χρήσης (AGPL-3.0)"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.sso.tsx
 msgid "Space-separated list of domains. Leave empty to allow all domains."

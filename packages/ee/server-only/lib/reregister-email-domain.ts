@@ -63,7 +63,7 @@ export const reregisterEmailDomain = async ({ emailDomainId }: ReregisterEmailDo
 
   const decryptedPrivateKey = new TextDecoder().decode(decryptedPrivateKeyBytes);
 
-  // The selector field in the DB is the full record name (e.g. "documenso-orgid._domainkey.example.com").
+  // The selector field in the DB is the full record name (e.g. "aftersign-orgid._domainkey.example.com").
   // We need to extract just the selector part (before "._domainkey.").
   const selectorParts = emailDomain.selector.split('._domainkey.');
   const selector = selectorParts[0];
