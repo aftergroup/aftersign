@@ -21,6 +21,13 @@ describe('formatPdfDateTime', () => {
     expect(formatPdfDateTimeShort(date, 'bg')).toBe('10.12.2026 21:39');
   });
 
+  it('uses the local date order with Latin digits for the other fully translated languages', () => {
+    expect(formatPdfDateTime(date, 'sr-Latn')).toBe('10.12.2026 21:39:51 (UTC+02:00)');
+    expect(formatPdfDateTimeShort(date, 'el')).toBe('10/12/2026 21:39');
+    expect(formatPdfDateTimeShort(date, 'ar')).toBe('10/12/2026 21:39');
+    expect(formatPdfDateTimeShort(date, 'zh')).toBe('2026-12-10 21:39');
+  });
+
   it('keeps the upstream format for other languages', () => {
     expect(formatPdfDateTime(date, 'en')).toBe('2026-12-10 09:39:51 PM (GMT+2)');
   });

@@ -1,3 +1,5 @@
+import { msg } from '@lingui/core/macro';
+import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 import { FieldType } from '@prisma/client';
 import { CalendarDays, CheckSquare, ChevronDown, Contact, Disc, Hash, Mail, Type, User } from 'lucide-react';
@@ -18,55 +20,57 @@ export const FieldSelector = ({
   onSelectedFieldChange,
   disabled = false,
 }: FieldSelectorProps) => {
+  const { _ } = useLingui();
+
   const fieldTypes = [
     {
       type: FieldType.SIGNATURE,
-      label: 'Signature',
+      label: msg`Signature`,
       icon: null,
     },
     {
       type: FieldType.INITIALS,
-      label: 'Initials',
+      label: msg`Initials`,
       icon: Contact,
     },
     {
       type: FieldType.EMAIL,
-      label: 'Email',
+      label: msg`Email`,
       icon: Mail,
     },
     {
       type: FieldType.NAME,
-      label: 'Name',
+      label: msg`Name`,
       icon: User,
     },
     {
       type: FieldType.DATE,
-      label: 'Date',
+      label: msg`Date`,
       icon: CalendarDays,
     },
     {
       type: FieldType.TEXT,
-      label: 'Text',
+      label: msg`Text`,
       icon: Type,
     },
     {
       type: FieldType.NUMBER,
-      label: 'Number',
+      label: msg`Number`,
       icon: Hash,
     },
     {
       type: FieldType.RADIO,
-      label: 'Radio',
+      label: msg`Radio`,
       icon: Disc,
     },
     {
       type: FieldType.CHECKBOX,
-      label: 'Checkbox',
+      label: msg`Checkbox`,
       icon: CheckSquare,
     },
     {
       type: FieldType.DROPDOWN,
-      label: 'Dropdown',
+      label: msg`Dropdown`,
       icon: ChevronDown,
     },
   ];
@@ -98,7 +102,7 @@ export const FieldSelector = ({
                     field.type === FieldType.SIGNATURE && 'invisible',
                   )}
                 >
-                  {field.label}
+                  {_(field.label)}
                 </span>
 
                 {field.type === FieldType.SIGNATURE && (

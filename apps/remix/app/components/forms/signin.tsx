@@ -18,7 +18,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
-import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
 import { Trans } from '@lingui/react/macro';
 import type { TurnstileInstance } from '@marsidev/react-turnstile';
 import { Turnstile } from '@marsidev/react-turnstile';
@@ -30,6 +29,7 @@ import { FcGoogle } from 'react-icons/fc';
 import { Link, useNavigate } from 'react-router';
 import { match } from 'ts-pattern';
 import { z } from 'zod';
+import { BrandingLogoIcon } from '~/components/general/branding-logo-icon';
 
 const CommonErrorMessages: Record<string, MessageDescriptor> = {
   [AuthenticationErrorCode.AccountDisabled]: msg`This account has been disabled. Please contact support.`,
@@ -397,11 +397,7 @@ export const SignInForm = ({
                 />
               )}
 
-              <Button
-                type="submit"
-                size="lg"
-                loading={isSubmitting}
-              >
+              <Button type="submit" size="lg" loading={isSubmitting}>
                 {isSubmitting ? <Trans>Signing in...</Trans> : <Trans>Sign In</Trans>}
               </Button>
             </>
@@ -490,7 +486,9 @@ export const SignInForm = ({
                   name="totpCode"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Token</FormLabel>
+                      <FormLabel>
+                        <Trans>Token</Trans>
+                      </FormLabel>
                       <FormControl>
                         <PinInput {...field} value={field.value ?? ''} maxLength={6}>
                           {Array(6)

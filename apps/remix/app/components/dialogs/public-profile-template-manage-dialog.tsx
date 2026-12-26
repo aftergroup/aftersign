@@ -317,7 +317,9 @@ export const ManagePublicTemplateDialog = ({
                       name="publicTitle"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel required>Title</FormLabel>
+                          <FormLabel required>
+                            <Trans>Title</Trans>
+                          </FormLabel>
                           <FormControl>
                             <Input placeholder={_(msg`The public name for your template`)} {...field} />
                           </FormControl>
@@ -334,7 +336,9 @@ export const ManagePublicTemplateDialog = ({
 
                         return (
                           <FormItem>
-                            <FormLabel required>Description</FormLabel>
+                            <FormLabel required>
+                              <Trans>Description</Trans>
+                            </FormLabel>
                             <FormControl>
                               <Textarea
                                 placeholder={_(msg`The public description that will be displayed with this template`)}
