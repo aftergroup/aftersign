@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 import { createApiToken } from '@documenso/lib/server-only/public-api/create-api-token';
+import { API_REQUESTS_PER_MINUTE } from '@documenso/lib/server-only/rate-limit/rate-limits';
 import { prisma } from '@documenso/prisma';
 import { EnvelopeType, RecipientRole } from '@documenso/prisma/client';
 import { seedUser } from '@documenso/prisma/seed/users';
@@ -37,7 +38,7 @@ import type { Organisation, Team, User } from '@prisma/client';
  *
  * --- GLOBAL LIMIT AWARENESS ---
  * apps/remix/server/router.ts applies a GLOBAL per-IP limiter to /api/v2/*:
- *   apiV2RateLimit = 1000 requests / 1 minute (see rate-limits.ts).
+ *   apiV2RateLimit = 180 per token and 1000 per IP / 1 minute (see rate-limits.ts).
  * Every per-org limit/quota configured here is kept FAR below that ceiling (single
  * digits) and the suite runs serially so the shared-IP global bucket is never the
  * thing that trips. A global-limit 429 is shaped `{ error }` whereas an org-limit
@@ -114,7 +115,7 @@ const setClaimLimits = async (team: Team, limits: ClaimLimits) => {
  * GLOBAL /api/v2 IP bucket so a fresh scenario starts from zero.
  *
  * - The org windowed limiter keys its rows `ip:org:<id>`.
- * - The GLOBAL limiter (apps/remix/server/router.ts -> apiV2RateLimit, 100/min
+ * - The GLOBAL limiter (apps/remix/server/router.ts -> apiV2RateLimit, 1000/min
  *   per IP, action `api.v2`) is shared by EVERY v2 request from this test client.
  *   Across the suite (and especially across repeated local runs within the same
  *   minute) that shared bucket would otherwise fill up and trip BEFORE the org
@@ -293,9 +294,9 @@ const expectOrgLimited = async (res: APIResponse): Promise<ApiErrorBody> => {
 /**
  * Assert the org windowed-limit value is present in `X-RateLimit-Limit`.
  *
- * Two limiters set this header: the GLOBAL /api/v2 middleware (max 100) sets it
+ * Two limiters set this header: the GLOBAL /api/v2 middleware (max 180) sets it
  * first, then the org limiter's AppError sets it to the org `max`. Playwright
- * surfaces duplicate headers joined by ", " (e.g. "100, 4"), so we assert the
+ * surfaces duplicate headers joined by ", " (e.g. "180, 4"), so we assert the
  * org value is one of the comma-separated entries rather than an exact match.
  */
 const expectRateLimitHeaderToInclude = (res: APIResponse, expectedMax: number) => {
@@ -310,8 +311,8 @@ const expectRateLimitHeaderToInclude = (res: APIResponse, expectedMax: number) =
 /**
  * Assert NO org rate-limit header was added — used for quota rejections, which
  * intentionally omit rate-limit headers (a quota isn't a window). The GLOBAL
- * middleware still stamps a single `X-RateLimit-Limit: 100`, so "no org header"
- * means the value is either absent or exactly the lone global `100` (i.e. it does
+ * middleware still stamps a single `X-RateLimit-Limit: 180`, so "no org header"
+ * means the value is either absent or exactly the lone global `180` (i.e. it does
  * not contain a second, org-specific entry).
  */
 const expectNoOrgRateLimitHeader = (res: APIResponse) => {
@@ -323,7 +324,9 @@ const expectNoOrgRateLimitHeader = (res: APIResponse) => {
 
   const values = header.split(',').map((v) => v.trim());
 
-  expect(values, `Quota rejection should not add an org X-RateLimit-Limit, got "${header}"`).toEqual(['100']);
+  expect(values, `Quota rejection should not add an org X-RateLimit-Limit, got "${header}"`).toEqual([
+    String(API_REQUESTS_PER_MINUTE),
+  ]);
 };
 
 /** Guard against the global limiter silently masking an org assertion. */

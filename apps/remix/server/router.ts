@@ -4,6 +4,7 @@ import { rejectEmbedSessionMiddleware } from '@documenso/auth/server/lib/session
 import { csc } from '@documenso/ee/server-only/signing/csc/hono';
 import { jobsClient } from '@documenso/lib/jobs/client';
 import { LicenseClient } from '@documenso/lib/server-only/license/license-client';
+import { getApiTokenHash } from '@documenso/lib/server-only/rate-limit/get-api-token-hash';
 import { createRateLimitMiddleware } from '@documenso/lib/server-only/rate-limit/rate-limit-middleware';
 import {
   aiRateLimit,
@@ -56,8 +57,8 @@ const app = new Hono<HonoEnv>().basePath(basePath || '/');
 /**
  * Database-backed rate limiting for API routes.
  */
-const apiV1RateLimitMiddleware = createRateLimitMiddleware(apiV1RateLimit);
-const apiV2RateLimitMiddleware = createRateLimitMiddleware(apiV2RateLimit);
+const apiV1RateLimitMiddleware = createRateLimitMiddleware(apiV1RateLimit, { identifierFn: getApiTokenHash });
+const apiV2RateLimitMiddleware = createRateLimitMiddleware(apiV2RateLimit, { identifierFn: getApiTokenHash });
 const aiRateLimitMiddleware = createRateLimitMiddleware(aiRateLimit);
 const trpcRateLimitMiddleware = createRateLimitMiddleware(apiTrpcRateLimit);
 const fileRateLimitMiddleware = createRateLimitMiddleware(fileUploadRateLimit);

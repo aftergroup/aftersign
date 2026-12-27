@@ -22,7 +22,7 @@ export const openApiAdminDocument = brandOpenApiDocument({
   ...generateOpenApiDocument(appRouter, {
     title: 'Aftersign API',
     description:
-      'Manage documents, templates, teams, organisations and the Aftersign instance itself.\n\nCreate a token under Team settings, API Tokens, and send it in the `Authorization` header. A token starts with access to the documents of its team. Endpoints that manage more say which access they need, and answer 403 to a token without it.',
+      'Manage documents, templates, teams, organisations and the Aftersign instance itself.\n\nCreate a token under Team settings, API Tokens, and send it in the `Authorization` header. A token starts with access to the documents of its team. Endpoints that manage more say which access they need, and answer 403 to a token without it.\n\nEach token can send 180 requests a minute; above that the answer is 429, and `Retry-After` says how many seconds to wait.',
     version: '1.0.0',
     baseUrl: `${NEXT_PUBLIC_WEBAPP_URL()}/api/v2`,
     securitySchemes: {
