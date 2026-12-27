@@ -143,15 +143,21 @@ export const syncSubscriptionRateLimit = createRateLimit({
 
 // ---- API (Tier 4 - Standard) ----
 
+// Aftersign: `max` is for each API token, `globalMax` for one IP address with all its tokens.
+// The API reference states `max`.
+export const API_REQUESTS_PER_MINUTE = 600;
+
 export const apiV1RateLimit = createRateLimit({
   action: 'api.v1',
-  max: 1000,
+  max: API_REQUESTS_PER_MINUTE,
+  globalMax: 1000,
   window: '1m',
 });
 
 export const apiV2RateLimit = createRateLimit({
   action: 'api.v2',
-  max: 1000,
+  max: API_REQUESTS_PER_MINUTE,
+  globalMax: 1000,
   window: '1m',
 });
 
