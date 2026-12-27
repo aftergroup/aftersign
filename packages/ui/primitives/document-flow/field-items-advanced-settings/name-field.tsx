@@ -59,9 +59,15 @@ export const NameFieldAdvancedSettings = ({
           </SelectTrigger>
 
           <SelectContent>
-            <SelectItem value="left">Left</SelectItem>
-            <SelectItem value="center">Center</SelectItem>
-            <SelectItem value="right">Right</SelectItem>
+            <SelectItem value="left">
+              <Trans>Left</Trans>
+            </SelectItem>
+            <SelectItem value="center">
+              <Trans>Center</Trans>
+            </SelectItem>
+            <SelectItem value="right">
+              <Trans>Right</Trans>
+            </SelectItem>
           </SelectContent>
         </Select>
       </div>

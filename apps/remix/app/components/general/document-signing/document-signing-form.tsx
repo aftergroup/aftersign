@@ -17,7 +17,7 @@ import { SignaturePadDialog } from '@documenso/ui/primitives/signature-pad/signa
 import { useToast } from '@documenso/ui/primitives/use-toast';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
-import { Trans } from '@lingui/react/macro';
+import { Plural, Trans } from '@lingui/react/macro';
 import { type Field, type Recipient, RecipientRole } from '@prisma/client';
 import { useId, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -210,7 +210,7 @@ export const DocumentSigningForm = ({
                                 </div>
                               </div>
                               <div className="text-muted-foreground text-xs leading-[inherit]">
-                                {r.fields.length} {r.fields.length === 1 ? 'field' : 'fields'}
+                                <Plural value={r.fields.length} one="# field" other="# fields" />
                               </div>
                             </div>
                           </div>

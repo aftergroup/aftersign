@@ -89,7 +89,7 @@ export const AdminDocumentRecipientItemTable = ({ envelopeId, isDocumentComplete
       {
         header: _(msg`Inserted`),
         accessorKey: 'inserted',
-        cell: ({ row }) => <div>{row.original.inserted ? 'True' : 'False'}</div>,
+        cell: ({ row }) => <div>{row.original.inserted ? _(msg`Yes`) : _(msg`No`)}</div>,
       },
       {
         header: _(msg`Value`),
@@ -106,7 +106,7 @@ export const AdminDocumentRecipientItemTable = ({ envelopeId, isDocumentComplete
             {row.original.signature?.signatureImageAsBase64 && (
               <img
                 src={row.original.signature.signatureImageAsBase64}
-                alt="Signature"
+                alt={_(msg`Signature`)}
                 className="h-12 w-full dark:invert"
               />
             )}

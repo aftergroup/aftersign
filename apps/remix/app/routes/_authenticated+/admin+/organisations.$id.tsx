@@ -344,7 +344,9 @@ export default function OrganisationGroupSettingsPage({ params, loaderData }: Ro
                 {organisation.subscription.status === SubscriptionStatus.ACTIVE && (
                   <span className="h-2 w-2 shrink-0 rounded-full bg-green-600 dark:bg-green-400" aria-hidden="true" />
                 )}
-                <span>{i18n._(SUBSCRIPTION_STATUS_MAP[organisation.subscription.status])} subscription found</span>
+                <span>
+                  <Trans>Subscription found: {i18n._(SUBSCRIPTION_STATUS_MAP[organisation.subscription.status])}</Trans>
+                </span>
               </span>
             ) : (
               <span>

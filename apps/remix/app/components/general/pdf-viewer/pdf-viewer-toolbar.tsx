@@ -116,12 +116,14 @@ export const EnvelopePdfViewerToolbar = ({
   return (
     <div
       className={cn(
-        'fixed z-40 flex w-fit -translate-x-1/2 items-center gap-x-0.5 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-lg ring-1 ring-black/10 dark:ring-white/10',
+        'fixed z-40 flex w-fit items-center gap-x-0.5 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-lg ring-1 ring-black/10 dark:ring-white/10',
         className,
       )}
       style={{
         left: position.left,
         bottom: position.bottom,
+        // Inline like `left`, so neither is mirrored for right-to-left languages.
+        transform: 'translateX(-50%)',
       }}
     >
       {showZoom && (

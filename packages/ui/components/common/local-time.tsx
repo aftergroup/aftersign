@@ -1,3 +1,4 @@
+import { useLingui } from '@lingui/react/macro';
 import { CheckIcon, CopyIcon } from 'lucide-react';
 import { DateTime } from 'luxon';
 import { useCallback, useMemo, useRef, useState } from 'react';
@@ -13,6 +14,8 @@ export type LocalTimeProps = {
 };
 
 export const LocalTime = ({ date, className }: LocalTimeProps) => {
+  const { t, i18n } = useLingui();
+
   const [open, setOpen] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
@@ -21,7 +24,7 @@ export const LocalTime = ({ date, className }: LocalTimeProps) => {
 
   const dt = useMemo(() => DateTime.fromJSDate(new Date(date)), [date]);
 
-  const relative = dt.toRelative() ?? '';
+  const relative = dt.setLocale(i18n.locale).toRelative() ?? '';
   const local = dt.toFormat('yyyy-MM-dd HH:mm:ss ZZZZ');
   const utc = dt.toUTC().toFormat('yyyy-MM-dd HH:mm:ss') + ' UTC';
   const unix = Math.floor(dt.toSeconds()).toString();
@@ -80,7 +83,7 @@ export const LocalTime = ({ date, className }: LocalTimeProps) => {
       >
         <div className="space-y-1.5 text-xs">
           <TimeRow
-            label="Local"
+            label={t`Local`}
             value={local}
             isCopied={copiedField === 'Local'}
             onCopy={() => void onCopy('Local', local)}

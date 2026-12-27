@@ -6,7 +6,7 @@ import type { FieldToRender, RenderFieldElementOptions } from './field-renderer'
 import { calculateFieldPosition } from './field-renderer';
 
 export const konvaTextFontFamily =
-  '"Noto Sans", "Noto Sans Japanese", "Noto Sans Chinese", "Noto Sans Korean", sans-serif';
+  '"Noto Sans", "Noto Sans Japanese", "Noto Sans Chinese", "Noto Sans Korean", "Noto Sans Arabic", sans-serif';
 export const konvaTextFill = 'black';
 
 export const FIELD_SPINNER_NAME = 'loading-spinner-group';

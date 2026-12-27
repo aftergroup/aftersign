@@ -18,8 +18,9 @@ import { RECIPIENT_ROLES_DESCRIPTION } from '../../constants/recipient-roles';
 import type { TDocumentAuditLog } from '../../types/document-audit-logs';
 import { DOCUMENT_AUDIT_LOG_TYPE } from '../../types/document-audit-logs';
 import { formatDocumentAuditLogAction } from '../../utils/document-audit-logs';
-import { ensureFontLibrary } from './helpers';
 import { formatPdfDateTime, formatPdfDateTimeShort } from './aftersign-pdf-date';
+import { mirrorPageForRtl, PDF_FONT_FAMILY } from './aftersign-pdf-text';
+import { ensureFontLibrary } from './helpers';
 
 export type AuditLogRecipient = {
   id: number;
@@ -82,7 +83,7 @@ const renderOverviewCardLabels = (options: RenderOverviewCardLabelAndTextOptions
     y: 0,
     text: options.label,
     fontStyle: fontMedium,
-    fontFamily: 'Inter',
+    fontFamily: PDF_FONT_FAMILY,
     fill: textForeground,
     fontSize: textSm,
   });
@@ -94,7 +95,7 @@ const renderOverviewCardLabels = (options: RenderOverviewCardLabelAndTextOptions
       x: 0,
       y: label.height() + labelYSpacing,
       width: width - label.width(),
-      fontFamily: 'Inter',
+      fontFamily: PDF_FONT_FAMILY,
       text,
       fill: textForeground,
       wrap: 'char',
@@ -108,7 +109,7 @@ const renderOverviewCardLabels = (options: RenderOverviewCardLabelAndTextOptions
         x: 0,
         y: group.getClientRect().height + 4,
         width: width - label.width(),
-        fontFamily: 'Inter',
+        fontFamily: PDF_FONT_FAMILY,
         text: '• ' + textValue,
         fill: textForeground,
         wrap: 'char',
@@ -142,7 +143,7 @@ const renderVerticalLabelAndText = (options: RenderVerticalLabelAndTextOptions) 
 
   const konvaLabel = new Konva.Text({
     align: align ?? 'left',
-    fontFamily: 'Inter',
+    fontFamily: PDF_FONT_FAMILY,
     width,
     text: label,
     fontSize: textXs,
@@ -154,7 +155,7 @@ const renderVerticalLabelAndText = (options: RenderVerticalLabelAndTextOptions) 
   const konvaText = new Konva.Text({
     y: group.getClientRect().height + 6,
     align: align ?? 'left',
-    fontFamily: textFontFamily ?? 'Inter',
+    fontFamily: textFontFamily ?? PDF_FONT_FAMILY,
     width,
     text: text,
     fontSize: textXs,
@@ -218,12 +219,14 @@ const renderOverviewCard = (options: RenderOverviewCardOptions) => {
 
   const statusLabel = renderOverviewCardLabels({
     label: i18n._(msg`Status`),
-    text: i18n._(envelope.deletedAt ? msg`Deleted` : DOCUMENT_STATUS[envelope.status].description).toUpperCase(),
+    text: i18n
+      ._(envelope.deletedAt ? msg`Deleted` : DOCUMENT_STATUS[envelope.status].description)
+      .toLocaleUpperCase(i18n.locale),
     width: columnWidth,
   });
   const timeZoneLabel = renderOverviewCardLabels({
     label: i18n._(msg`Time Zone`),
-    text: envelope.documentMeta?.timezone || 'N/A',
+    text: envelope.documentMeta?.timezone || i18n._(msg`N/A`),
     width: columnWidth,
     groupX: columnWidth + columnSpacing,
   });
@@ -326,7 +329,7 @@ const renderRow = (options: RenderRowOptions) => {
     y: 0,
     width: columnWidth - indicatorWidth - indicatorPaddingRight,
     text: auditLog.type.replace(/_/g, ' '),
-    fontFamily: 'Inter',
+    fontFamily: PDF_FONT_FAMILY,
     fontSize: textSm,
     fontStyle: fontMedium,
     fill: textMutedForeground,
@@ -337,7 +340,7 @@ const renderRow = (options: RenderRowOptions) => {
     y: auditLogTypeText.height() + 4,
     width: columnWidth - indicatorWidth - indicatorPaddingRight,
     text: formatDocumentAuditLogAction(i18n, auditLog).description,
-    fontFamily: 'Inter',
+    fontFamily: PDF_FONT_FAMILY,
     fontSize: textSm,
     fill: textForeground,
   });
@@ -346,7 +349,7 @@ const renderRow = (options: RenderRowOptions) => {
     x: columnWidth + columnSpacing,
     width: columnWidth,
     text: formatPdfDateTimeShort(auditLog.createdAt, i18n.locale),
-    fontFamily: 'Inter',
+    fontFamily: PDF_FONT_FAMILY,
     align: 'right',
     fontSize: textSm,
     fill: textMutedForeground,
@@ -382,8 +385,8 @@ const renderRow = (options: RenderRowOptions) => {
 
   // Row 1 Column 1
   const userLabel = renderVerticalLabelAndText({
-    label: i18n._(msg`User`).toUpperCase(),
-    text: auditLog.email || 'N/A',
+    label: i18n._(msg`User`).toLocaleUpperCase(i18n.locale),
+    text: auditLog.email || i18n._(msg`N/A`),
     align: 'left',
     width: columnWidth,
     textFontFamily: 'ui-monospace',
@@ -391,8 +394,8 @@ const renderRow = (options: RenderRowOptions) => {
 
   // Row 1 Column 2
   const ipAddressLabel = renderVerticalLabelAndText({
-    label: i18n._(msg`IP Address`).toUpperCase(),
-    text: auditLog.ipAddress || 'N/A',
+    label: i18n._(msg`IP Address`).toLocaleUpperCase(i18n.locale),
+    text: auditLog.ipAddress || i18n._(msg`N/A`),
     align: 'right',
     x: columnWidth + columnSpacing,
     width: columnWidth,
@@ -407,7 +410,7 @@ const renderRow = (options: RenderRowOptions) => {
 
   // Row 2 Column 1
   const userAgentLabel = renderVerticalLabelAndText({
-    label: i18n._(msg`User Agent`).toUpperCase(),
+    label: i18n._(msg`User Agent`).toLocaleUpperCase(i18n.locale),
     text: i18n._(formatUserAgent(auditLog.userAgent, userAgentInfo)),
     align: 'left',
     width,
@@ -522,7 +525,7 @@ const renderPages = (options: RenderPagesOptions) => {
       verticalAlign: 'middle',
       text: i18n._(msg`Audit Log`),
       fill: textForeground,
-      fontFamily: 'Inter',
+      fontFamily: PDF_FONT_FAMILY,
       fontSize: titleFontSize,
       fontStyle: '700',
     });
@@ -617,7 +620,7 @@ export async function renderAuditLogs({
       x: margin,
       y: pageHeight - textXs - 10,
       text: `${i18n._(msg`Envelope ID`)}: ${envelope.id}`,
-      fontFamily: 'Inter',
+      fontFamily: PDF_FONT_FAMILY,
       fontSize: textXs,
       fill: textMutedForegroundLight,
     });
@@ -640,6 +643,7 @@ export async function renderAuditLogs({
       }
     }
 
+    mirrorPageForRtl(page, pageWidth, i18n.locale);
     stage.add(page);
 
     // Export the page and save it.
@@ -662,13 +666,14 @@ export async function renderAuditLogs({
       x: margin,
       y: pageHeight - textXs - 10,
       text: `${i18n._(msg`Envelope ID`)}: ${envelope.id}`,
-      fontFamily: 'Inter',
+      fontFamily: PDF_FONT_FAMILY,
       fontSize: textXs,
       fill: textMutedForegroundLight,
     });
     page.add(overflowFooterText);
 
     page.add(brandingGroup);
+    mirrorPageForRtl(page, pageWidth, i18n.locale);
     stage.add(page);
 
     // eslint-disable-next-line @typescript-eslint/consistent-type-assertions

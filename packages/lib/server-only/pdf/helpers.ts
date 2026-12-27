@@ -35,6 +35,7 @@ export const ensureFontLibrary = () => {
       ['Noto Sans Japanese']: [path.join(fontPath, 'noto-sans-japanese.ttf')],
       ['Noto Sans Chinese']: [path.join(fontPath, 'noto-sans-chinese.ttf')],
       ['Noto Sans Korean']: [path.join(fontPath, 'noto-sans-korean.ttf')],
+      ['Noto Sans Arabic']: [path.join(fontPath, 'noto-sans-arabic.ttf')],
     });
   }
 };
