@@ -38,7 +38,7 @@ import type { Organisation, Team, User } from '@prisma/client';
  *
  * --- GLOBAL LIMIT AWARENESS ---
  * apps/remix/server/router.ts applies a GLOBAL per-IP limiter to /api/v2/*:
- *   apiV2RateLimit = 600 per token and 1000 per IP / 1 minute (see rate-limits.ts).
+ *   apiV2RateLimit = 180 per token and 1000 per IP / 1 minute (see rate-limits.ts).
  * Every per-org limit/quota configured here is kept FAR below that ceiling (single
  * digits) and the suite runs serially so the shared-IP global bucket is never the
  * thing that trips. A global-limit 429 is shaped `{ error }` whereas an org-limit
@@ -294,9 +294,9 @@ const expectOrgLimited = async (res: APIResponse): Promise<ApiErrorBody> => {
 /**
  * Assert the org windowed-limit value is present in `X-RateLimit-Limit`.
  *
- * Two limiters set this header: the GLOBAL /api/v2 middleware (max 600) sets it
+ * Two limiters set this header: the GLOBAL /api/v2 middleware (max 180) sets it
  * first, then the org limiter's AppError sets it to the org `max`. Playwright
- * surfaces duplicate headers joined by ", " (e.g. "600, 4"), so we assert the
+ * surfaces duplicate headers joined by ", " (e.g. "180, 4"), so we assert the
  * org value is one of the comma-separated entries rather than an exact match.
  */
 const expectRateLimitHeaderToInclude = (res: APIResponse, expectedMax: number) => {
@@ -311,8 +311,8 @@ const expectRateLimitHeaderToInclude = (res: APIResponse, expectedMax: number) =
 /**
  * Assert NO org rate-limit header was added — used for quota rejections, which
  * intentionally omit rate-limit headers (a quota isn't a window). The GLOBAL
- * middleware still stamps a single `X-RateLimit-Limit: 600`, so "no org header"
- * means the value is either absent or exactly the lone global `600` (i.e. it does
+ * middleware still stamps a single `X-RateLimit-Limit: 180`, so "no org header"
+ * means the value is either absent or exactly the lone global `180` (i.e. it does
  * not contain a second, org-specific entry).
  */
 const expectNoOrgRateLimitHeader = (res: APIResponse) => {

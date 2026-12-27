@@ -45,7 +45,7 @@ for (const version of ['v1', 'v2'] as const) {
     expect(first.headers()['x-ratelimit-limit']).toBe(String(API_REQUESTS_PER_MINUTE));
     expect(first.headers()['x-ratelimit-remaining']).toBe(String(API_REQUESTS_PER_MINUTE - 1));
 
-    // Stored hashed, and the rest of the minute is used up here instead of with 600 requests.
+    // Stored hashed, and the rest of the minute is used up here instead of with 180 requests.
     const { count } = await prisma.rateLimit.updateMany({
       where: { key: `id:${hashString(token)}`, action: `api.${version}` },
       data: { count: API_REQUESTS_PER_MINUTE },
