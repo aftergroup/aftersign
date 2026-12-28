@@ -99,9 +99,8 @@ const envelopes = await response.json();
 | Self-hosted | `https://your-domain.com/api/v2`       |
 
 <Callout type="info">
-  API V1 is deprecated. Use V2 for all new integrations. V1 only works with legacy documents created
-  before the envelope system. If you need V1 documentation for migration purposes, see the [V1
-  OpenAPI reference](https://app.documenso.com/api/v1/openapi).
+  The older endpoints under `/api/v1/documents` and `/api/v1/templates` are deprecated. They only work with
+  documents created before the envelope system. Use `/api/v1/envelope` for new integrations.
 </Callout>
 
 <Callout type="info">

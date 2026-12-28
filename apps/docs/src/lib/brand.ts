@@ -20,6 +20,7 @@ const HIDDEN_PAGES = [
   'developers/local-development',
   'developers/embedding/sdks',
   'developers/embedding/editor',
+  'developers/api/migrate-to-envelopes',
   'users/getting-started/create-account',
   'users/organisations/billing',
 ];
@@ -34,8 +35,18 @@ const KEPT_IMAGES = ['/organisations/organisations-basic-diagram.webp'];
 const UPSTREAM_CODE = /@documenso\/|github\.com\/documenso\/(?!documenso\b)|import \{ Documenso \}|new Documenso\(/;
 
 const REPLACEMENTS: [RegExp, string][] = [
-  [/https:\/\/openapi-v1\.documenso\.com\/?/g, `${APP_URL}/api/v1/openapi.json`],
-  [/https:\/\/openapi\.documenso\.com\/?/g, `${APP_URL}/api/v2/openapi.json`],
+  // Upstream calls it V2, for us it is the only version there is.
+  [/https:\/\/openapi\.documenso\.com\/?/g, `${APP_URL}/api/v1/openapi.json`],
+  // `/api/v2` alone is how our own page about versions names the old address.
+  [/\/api\/v2\b(?!-)(?<!(?:^|`)\/api\/v2(?=$|`))/g, '/api/v1'],
+  [/\bThe V2 API\b/g, 'The API'],
+  [/\bthrough API v2\b/g, 'through the API'],
+  [
+    / Accepted by the v2 create schema but rejected by the v1 API and unsupported/g,
+    ' Accepted by the API but unsupported',
+  ],
+  [/\bnumeric v1 /g, 'numeric '],
+  [/\b(canonical) v2 identifier/gi, '$1 identifier'],
   [/https:\/\/docs\.documenso\.com/g, ''],
   [/https:\/\/github\.com\/documenso\/documenso/g, SOURCE_URL],
   [/[\w.]+@documenso\.com/g, 'support@aftergroup.org'],

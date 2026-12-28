@@ -107,7 +107,7 @@ export default function ApiTokensPage() {
         subtitle={
           <Trans>
             Create and manage API tokens. The{' '}
-            <a className="text-primary underline" href="/api/v2/openapi.json" target="_blank" rel="noopener">
+            <a className="text-primary underline" href="/api/v1/openapi.json" target="_blank" rel="noopener">
               API reference
             </a>{' '}
             lists every endpoint.

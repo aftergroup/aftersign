@@ -1,13 +1,13 @@
 ---
 title: Management API
-description: Manage teams, organisations, webhooks, tokens and the whole instance with API V2.
+description: Manage teams, organisations, webhooks, tokens and the whole instance with the API.
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-API V2 covers everything a person can manage in Aftersign, not only documents. What a token may do depends on its access level.
+The API covers everything a person can manage in Aftersign, not only documents. What a token may do depends on its access level.
 
-The full list of endpoints, with every field, is in the OpenAPI document of your instance at `/api/v2/openapi.json`. The endpoints that need admin access are left out there. `/api/v2/admin/openapi.json` has them too.
+The full list of endpoints, with every field, is in the OpenAPI document of your instance at `/api/v1/openapi.json`. The endpoints that need admin access are left out there. `/api/v1/admin/openapi.json` has them too.
 
 ## Access Levels
 
@@ -27,7 +27,7 @@ A token also stays where it was created. A team token cannot reach another team,
 To see what a token can reach, call `GET /token/current`:
 
 ```bash
-curl https://sign.example.com/api/v2/token/current \
+curl https://sign.example.com/api/v1/token/current \
   -H "Authorization: api_xxxxxxxxxxxxxxxx"
 ```
 
@@ -45,7 +45,7 @@ curl https://sign.example.com/api/v2/token/current \
 ```
 
 <Callout type="info">
-  The Zapier connection of API V1 (`/api/v1/zapier/subscribe`) still lets a token with Documents access
+  The Zapier connection (`/api/v1/zapier/subscribe`) still lets a token with Documents access
   add and remove webhooks of its team, as before.
 </Callout>
 
@@ -110,13 +110,13 @@ This needs a token with admin access.
 
 ```bash
 # 1. Create the user. The answer has their userId.
-curl -X POST https://sign.example.com/api/v2/admin/user/create \
+curl -X POST https://sign.example.com/api/v1/admin/user/create \
   -H "Authorization: api_xxxxxxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
   -d '{ "email": "jane@example.com", "name": "Jane" }'
 
 # 2. Create their organisation.
-curl -X POST https://sign.example.com/api/v2/admin/organisation/create \
+curl -X POST https://sign.example.com/api/v1/admin/organisation/create \
   -H "Authorization: api_xxxxxxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
   -d '{ "ownerUserId": 42, "data": { "name": "Example Ltd" } }'
@@ -127,7 +127,7 @@ curl -X POST https://sign.example.com/api/v2/admin/organisation/create \
 This needs a token with organisation access.
 
 ```bash
-curl -X POST https://sign.example.com/api/v2/team/create \
+curl -X POST https://sign.example.com/api/v1/team/create \
   -H "Authorization: api_xxxxxxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
   -d '{ "organisationId": "org_abc", "teamName": "Sales", "teamUrl": "sales", "inheritMembers": true }'
@@ -138,7 +138,7 @@ curl -X POST https://sign.example.com/api/v2/team/create \
 A token with team access can create its own successor, but never one with wider access or a later expiry date. The new token is shown once.
 
 ```bash
-curl -X POST https://sign.example.com/api/v2/token/create \
+curl -X POST https://sign.example.com/api/v1/token/create \
   -H "Authorization: api_xxxxxxxxxxxxxxxx" \
   -H "Content-Type: application/json" \
   -d '{ "teamId": 3, "tokenName": "CRM 2027", "expirationDate": "ONE_YEAR", "scope": "TEAM" }'

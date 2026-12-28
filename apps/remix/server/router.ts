@@ -2,6 +2,7 @@ import { tsRestHonoApp } from '@documenso/api/hono';
 import { auth } from '@documenso/auth/server';
 import { rejectEmbedSessionMiddleware } from '@documenso/auth/server/lib/session/embed-session-restrictions';
 import { csc } from '@documenso/ee/server-only/signing/csc/hono';
+import { API_V1_URL, API_V2_BETA_URL, API_V2_URL } from '@documenso/lib/constants/app';
 import { jobsClient } from '@documenso/lib/jobs/client';
 import { LicenseClient } from '@documenso/lib/server-only/license/license-client';
 import { getApiTokenHash } from '@documenso/lib/server-only/rate-limit/get-api-token-hash';
@@ -18,7 +19,7 @@ import { migrateDeletedAccountServiceAccount } from '@documenso/lib/server-only/
 import { migrateLegacyServiceAccount } from '@documenso/lib/server-only/user/service-accounts/legacy-service-account';
 import { env } from '@documenso/lib/utils/env';
 import { logger } from '@documenso/lib/utils/logger';
-import { openApiAdminDocument, openApiDocument } from '@documenso/trpc/server/open-api';
+import { openApiAdminDocument, openApiDocument, withApiUrl } from '@documenso/trpc/server/open-api';
 import { Hono } from 'hono';
 import { contextStorage } from 'hono/context-storage';
 import { cors } from 'hono/cors';
@@ -99,8 +100,8 @@ app.use(async (c, next) => {
 });
 
 // CSRF: mount on every route that accepts a session cookie. Must run after the logger.
-// Not mounted on `/api/v1` (Authorization header only, see `authenticatedMiddleware`),
-// `/api/jobs` (signature auth) or `/api/csc` (GET only).
+// `/api/v1` gets it further down, after the old routes that only take an Authorization header.
+// Not mounted on `/api/jobs` (signature auth) or `/api/csc` (GET only).
 app.use('/api/auth/*', csrfMiddleware);
 app.use('/api/trpc/*', csrfMiddleware);
 app.use('/api/v2/*', csrfMiddleware);
@@ -139,30 +140,43 @@ app.route('/api/aftersign/setups', setupsRoute);
 app.route('/api/csc', csc);
 
 // API servers.
+// Our API is V1, upstream calls it V2. The V1 of upstream had `/documents` and `/templates`, ours has `/document`
+// and `/template`, so both fit under one address. The old routes stay for programs that already use them.
+app.get(`/api/v1/openapi.json`, (c) => c.json(openApiDocument));
+app.get(`/api/v1/admin/openapi.json`, (c) => c.json(openApiAdminDocument));
 app.route('/api/v1', tsRestHonoApp);
+// Takes session cookies, unlike the old routes above. Those must stay before it: it refuses tokens that have
+// neither `Bearer` nor `api_` in front, and they accept them.
+app.use('/api/v1/*', csrfMiddleware);
+app.route(`/api/v1`, downloadRoute);
+app.use(`/api/v1/*`, async (c) =>
+  openApiTrpcServerHandler(c, {
+    url: API_V1_URL,
+  }),
+);
 app.use('/api/jobs/*', jobsClient.getApiHandler());
 
 app.use('/api/trpc/*', trpcRateLimitMiddleware);
 app.use('/api/trpc/*', reactRouterTrpcServer);
 
 // Unstable API server routes. Order matters for these two.
-app.get(`/api/v2/openapi.json`, (c) => c.json(openApiDocument));
-app.get(`/api/v2/admin/openapi.json`, (c) => c.json(openApiAdminDocument));
+app.get(`/api/v2/openapi.json`, (c) => c.json(withApiUrl(openApiDocument, API_V2_URL)));
+app.get(`/api/v2/admin/openapi.json`, (c) => c.json(withApiUrl(openApiAdminDocument, API_V2_URL)));
 // Shadows the download routes that tRPC defines since tRPC-to-openapi doesn't support their return types.
 app.route(`/api/v2`, downloadRoute);
 app.use(`/api/v2/*`, async (c) =>
   openApiTrpcServerHandler(c, {
-    isBeta: false,
+    url: API_V2_URL,
   }),
 );
 
 // Unstable API server routes. Order matters for these two.
-app.get(`/api/v2-beta/openapi.json`, (c) => c.json(openApiDocument));
+app.get(`/api/v2-beta/openapi.json`, (c) => c.json(withApiUrl(openApiDocument, API_V2_URL)));
 // Shadows the download routes that tRPC defines since tRPC-to-openapi doesn't support their return types.
 app.route(`/api/v2-beta`, downloadRoute);
 app.use(`/api/v2-beta/*`, async (c) =>
   openApiTrpcServerHandler(c, {
-    isBeta: true,
+    url: API_V2_BETA_URL,
   }),
 );
 
