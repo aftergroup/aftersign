@@ -88,11 +88,18 @@ Documenso is an open-source document signing platform built as a **monorepo** us
 
 ## API Architecture
 
-### API V1 (Deprecated)
+### Our API and its address
+
+Our API is V1, at `/api/v1/*`. Upstream calls the same API V2, and that name stays in the code. It still answers at
+`/api/v2/*` for programs that already use it, and `/api/v2/openapi.json` describes it with that address. Upstream's own
+V1 keeps its routes below `/api/v1/documents`, `/api/v1/templates`, `/api/v1/zapier` and `/api/v1/me`. When merging a
+new upstream version, check that no new V2 route starts with one of these.
+
+### Upstream API V1 (Deprecated)
 
 - **Location**: `packages/api/v1/`
 - **Framework**: ts-rest (contract-based REST)
-- **Mount**: `/api/v1/*`
+- **Mount**: `/api/v1/{documents,templates,zapier,me}`
 - **Auth**: API Token (Bearer header)
 - **Status**: Deprecated but maintained
 
@@ -102,22 +109,22 @@ Documenso is an open-source document signing platform built as a **monorepo** us
 - `GET/POST/DELETE /api/v1/templates/*`
 - Recipients and fields nested under documents
 
-### API V2 (Current)
+### Upstream API V2, our V1 (Current)
 
 - **Location**: `packages/trpc/server/`
 - **Framework**: tRPC with trpc-to-openapi
-- **Mount**: `/api/v2/*`, `/api/v2-beta/*`
+- **Mount**: `/api/v1/*`, also `/api/v2/*` and `/api/v2-beta/*`
 - **Auth**: API Token or Session Cookie
 - **Status**: Active
 
 **Routes** (action-based pattern):
 
-- `GET/POST /api/v2/document/*` - Document operations
-- `GET/POST /api/v2/template/*` - Template operations
-- `GET/POST /api/v2/envelope/*` - Envelope operations (multi-document)
-- `GET/POST /api/v2/folder/*` - Folder management
-- `GET/POST /api/v2/{team,organisation,webhook,token}/*` - Team and organisation management
-- `GET/POST /api/v2/admin/*` - Instance administration
+- `GET/POST /api/v1/document/*` - Document operations
+- `GET/POST /api/v1/template/*` - Template operations
+- `GET/POST /api/v1/envelope/*` - Envelope operations (multi-document)
+- `GET/POST /api/v1/folder/*` - Folder management
+- `GET/POST /api/v1/{team,organisation,webhook,token}/*` - Team and organisation management
+- `GET/POST /api/v1/admin/*` - Instance administration
 
 **Token access**: an API token has a scope (`DOCUMENTS` < `TEAM` < `ORGANISATION` < `ADMIN`). A route that manages more
 than documents sets `tokenAccess` in its meta, with the scope it needs and where the request names its target.
@@ -257,9 +264,9 @@ Browser
    ▼
 Hono Server (apps/remix/server/)
    │
-   ├──▶ /api/v1/* ──▶ ts-rest handlers (packages/api/)
+   ├──▶ /api/v1/{documents,templates,zapier,me} ──▶ ts-rest handlers (packages/api/)
    │
-   ├──▶ /api/v2/* ──▶ tRPC OpenAPI handlers (packages/trpc/)
+   ├──▶ /api/v1/*, /api/v2/* ──▶ tRPC OpenAPI handlers (packages/trpc/)
    │
    ├──▶ /api/trpc/* ──▶ tRPC handlers (packages/trpc/)
    │

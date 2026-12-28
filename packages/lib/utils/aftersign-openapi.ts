@@ -14,7 +14,7 @@ export const brandOpenApiDocument = <T extends object>(document: T): T => {
       .replace(/ See https:\/\/docs\.documenso\.com\/\S+ for the migration guide\./g, '')
       .replace(
         /For more details, see https:\/\/docs\.documenso\.com[\w/-]*\./g,
-        `API V2 replaces it: ${NEXT_PUBLIC_WEBAPP_URL()}/api/v2/openapi.json.`,
+        `The current API replaces it: ${NEXT_PUBLIC_WEBAPP_URL()}/api/v1/openapi.json.`,
       )
       .replace(/Documenso/g, 'Aftersign');
   });
